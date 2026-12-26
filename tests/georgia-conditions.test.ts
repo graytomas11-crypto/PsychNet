@@ -52,27 +52,35 @@ const catalog = async () => ({
   lsd: false,
   psilocybin: false,
 })
-const xml = [11, 12, 13, 14, 15]
-  .map(
-    (n) =>
-      '<DIV8 N="1308.' +
-      n +
-      '">' +
-      (n === 11
-        ? [
-            ['Lysergic acid diethylamide', '7315'],
-            ['Psilocybin', '7437'],
-            ['Ibogaine', '7260'],
-            ['Dimethyltryptamine', '7435'],
-            ['Mescaline', '7381'],
-            ['3,4-methylenedioxymethamphetamine', '7405'],
-          ]
-            .map(([name, id]) => '<TR><TD>' + name + '</TD><TD>' + id + '</TD></TR>')
-            .join('')
-        : '') +
-      '</DIV8>',
-  )
-  .join('')
+const xml =
+  '<DIV5 N="1308" TYPE="PART"><HEAD>PART 1308—SCHEDULES OF CONTROLLED SUBSTANCES</HEAD>' +
+  [11, 12, 13, 14, 15]
+    .map(
+      (n) =>
+        '<DIV8 N="1308.' +
+        n +
+        '"><HEAD>Schedule ' +
+        ['I', 'II', 'III', 'IV', 'V'][n - 11] +
+        '.</HEAD>' +
+        (n === 11
+          ? [
+              ['Lysergic acid diethylamide', '7315'],
+              ['Psilocybin', '7437'],
+              ['Ibogaine', '7260'],
+              ['5-methoxy-N,N-dimethyltryptamine', '7431'],
+              ['Dimethyltryptamine', '7435'],
+              ['Mescaline', '7381'],
+              ['3,4-methylenedioxymethamphetamine', '7405'],
+            ]
+              .map(([name, id]) => '<TR><TD>' + name + '</TD><TD>' + id + '</TD></TR>')
+              .join('')
+          : n === 13
+            ? '<TR><TD>Ketamine and its isomers</TD><TD>7285</TD></TR>'
+            : '') +
+        '</DIV8>',
+    )
+    .join('') +
+  '</DIV5>'
 const raw = async (url: string) => {
   if (url.endsWith('/titles.json'))
     return JSON.stringify({ titles: [{ number: 21, up_to_date_as_of: day }] })
@@ -136,7 +144,10 @@ test('One FDA or DEA signal requires review and cannot qualify the other product
   assert.equal(r.conditions.lsd.dea, false)
   const c = await georgiaConditions(
     read,
-    async (url) => (url.includes('.xml?') ? xml + ' crystalline polymorph psilocybin' : raw(url)),
+    async (url) =>
+      url.includes('.xml?')
+        ? xml.replace('</DIV5>', '<P>crystalline polymorph psilocybin</P></DIV5>')
+        : raw(url),
     catalog,
   )
   assert.equal(c.partial, true)

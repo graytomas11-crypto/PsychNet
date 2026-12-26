@@ -3,6 +3,13 @@ on:
   schedule:
     - cron: '37 9 * * *'
   workflow_dispatch:
+    inputs:
+      verify_federal_backup:
+        description: "Exercise a federal timeout and publish only a successful live backup check"
+        type: boolean
+        default: false
+env:
+  VERIFY_FEDERAL_BACKUP: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_federal_backup || false }}
 permissions:
   contents: write
 concurrency:
@@ -41,6 +48,7 @@ jobs:
           test -f "$RUNNER_TEMP/live/current.json" && test ! -L "$RUNNER_TEMP/live/current.json"
           node_modules/.bin/tsx scripts/updates/check.ts restore "$RUNNER_TEMP/live/current.json"
       - name: Refresh independent feeds
+        if: env.VERIFY_FEDERAL_BACKUP != 'true'
         shell: bash
         run: |
           for feed in research bills federal laws; do
@@ -48,16 +56,20 @@ jobs:
             if ! timeout 300 node_modules/.bin/tsx "scripts/updates/$feed.ts"; then
               echo "::warning::Failed $feed, retaining its original timestamps"
               cp "$RUNNER_TEMP/$feed.previous" "public/updates/$feed.json"
+              if [[ "$feed" == federal ]]; then
+                node_modules/.bin/tsx scripts/updates/federal.ts interrupted
+              fi
             fi
           done
       - name: Reject invalid or incomplete updates
+        if: env.VERIFY_FEDERAL_BACKUP != 'true'
         run: node_modules/.bin/tsx scripts/updates/check.ts publish "$RUNNER_TEMP/live/current.json"
-      - name: Count failed state checks
+      - name: Count pending state and federal checks
         id: inspect
         run: node_modules/.bin/tsx scripts/updates/retry-laws.ts inspect
       - &publish
         name: Publish only the validated data branch
-        if: github.job == 'refresh' || steps.recover.outputs.recovered != '0'
+        if: (github.job == 'refresh' && env.VERIFY_FEDERAL_BACKUP != 'true') || (github.job != 'refresh' && steps.recover.outputs.recovered > 0)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -80,7 +92,7 @@ jobs:
       - *node
       - *install
       - *restore
-      - name: Retry only unavailable state documents
+      - name: Retry only unavailable state and federal checks
         id: recover
         run: node_modules/.bin/tsx scripts/updates/retry-laws.ts
       - name: Validate recovered records

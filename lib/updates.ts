@@ -26,7 +26,11 @@ const check = {
   status: z.enum(['ok', 'unavailable', 'stale', 'partial']),
   note: z.string().max(900).optional(),
 }
+const scheduleSource = z.enum(['ecfr', 'ecfr-title', 'govinfo'])
 const federal = z.object({
+  source: scheduleSource.optional(),
+  volumeAmended: z.iso.date().optional(),
+  deaCompared: z.iso.date().optional(),
   ...check,
   asOf: z.iso.date(),
   compounds: z.record(
@@ -88,6 +92,7 @@ const georgiaEvidence = z.object({
   deaRules: z.number().int().positive(),
   deaThrough: z.iso.date(),
   ecfr: z.iso.date(),
+  scheduleSource: scheduleSource.optional(),
   usc: z.iso.date(),
   exception: z.string().max(120).optional(),
 })
@@ -174,6 +179,15 @@ export type Check = Pick<Snapshot['federal'], 'status' | 'checkedAt'>
 export type BillItem = z.infer<typeof bill>
 export function parseUpdates(raw: unknown) {
   const item = shape.parse(raw)
+  const f = item.federal
+  if (
+    f.asOf > new Date().toISOString().slice(0, 10) ||
+    (f.source === 'govinfo' ? !f.volumeAmended || f.volumeAmended > f.asOf : !!f.volumeAmended) ||
+    (f.deaCompared &&
+      (!f.source || f.source === 'ecfr' || !f.checkedAt || f.deaCompared > f.checkedAt.slice(0, 10))) ||
+    (f.status === 'ok' && slugs.some((s) => !f.compounds[s]))
+  )
+    throw Error('Invalid federal schedule evidence')
   for (const code of allStates) {
     if (!item.laws.states[code]?.sources.length || !item.bills.states[code])
       throw Error('Missing state ' + code)

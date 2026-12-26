@@ -1,3 +1,5 @@
+import { federalText, versioner } from './schedule'
+import { govInfoUrl } from './govinfo'
 import { resolveEdition, type Link, type Edition } from './editions'
 import { illinoisPage, readSection, type Section, type Reading } from './sections'
 import type { Verification } from '../../lib/updates'
@@ -183,7 +185,11 @@ function reuse(read: (url: string) => Promise<string>) {
   }
 }
 const download = reuse(async (url) => lawText(await fetchBytes(url)))
-const rawIndex = reuse(async (url) => (await fetchBytes(url)).toString('utf8'))
+const rawIndex = reuse(async (url) =>
+  url === govInfoUrl || url.startsWith(versioner)
+    ? federalText(url)
+    : (await fetchBytes(url)).toString('utf8'),
+)
 export function registered(source: Source, page: Page) {
   return source.resolver
     ? source.resolver === page.resolver || (!page.resolver && page.url === source.url)

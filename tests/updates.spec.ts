@@ -9,7 +9,12 @@ const route = process.env.PAGES_URL ? './updates/' : '/updates'
 test('research, daily law checks and bill actions are filterable and sourced', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
-  const received = live ? page.waitForResponse((r) => r.url() === dailyURL && r.status() === 200) : null
+  // The hosted build reads the public feed even during local release checks.
+  // Compare the schedule date to the actual response, never a bundled fixture.
+  const received =
+    live || process.env.LIVE_PAGES === '1'
+      ? page.waitForResponse((r) => r.url() === dailyURL && r.status() === 200)
+      : null
   expect((await page.goto(route))?.status()).toBe(200)
   const panel = page.locator('.watch')
   const response = received ? await received : null
@@ -45,9 +50,26 @@ test('research, daily law checks and bill actions are filterable and sourced', a
   }
   await panel.getByRole('button', { name: 'Laws', exact: true }).click()
   await expect(panel.locator('.law-results > li')).toHaveCount(50)
+  const block = panel.locator('.fed-block')
+  const f = data.federal
+  await expect(block).toHaveAttribute('data-source', f.source ?? 'ecfr')
+  await expect(block).toHaveAttribute('data-status', f.status)
+  await expect(block).toHaveAttribute('data-checked', f.checkedAt!)
+  await expect(block).toContainText(f.asOf)
+  if (f.source === 'govinfo')
+    await expect(block.locator('a[href^="https://www.govinfo.gov/"]')).toHaveCount(1)
+  if (f.deaCompared) await expect(block).toContainText(f.deaCompared)
   for (const slug of slugs) {
     await compound.selectOption(slug)
     await expect(panel.locator('.fed-block li a')).toHaveAttribute('href', /^https:\/\/www.ecfr.gov\//)
+    const federalEntry = f.compounds[slug]
+    if (federalEntry) {
+      await expect(block.locator('li a')).toHaveAttribute('href', federalEntry.url)
+      await expect(block.locator('li a')).toHaveText(
+        federalEntry.term + ' · Schedule ' + federalEntry.schedule,
+      )
+      if (federalEntry.relation) await expect(block).toContainText(federalEntry.relation)
+    }
     const rows = await panel.locator('.law-results > li').evaluateAll((nodes) =>
       nodes.map((n) => ({
         state: n.querySelector('strong')?.textContent,

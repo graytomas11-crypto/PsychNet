@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useSyncExternalStore } from 'react'
 import { asset, livePages } from './hosting'
-import { dailyURL, feeds, newest, parseUpdates, type Snapshot } from './updates'
+import { dailyURL, feeds, newest, outdated, parseUpdates, type Snapshot } from './updates'
 
 type Loaded = {
   data: Snapshot | null
@@ -41,7 +41,13 @@ async function read() {
   if (livePages) {
     try {
       const data = parseUpdates(await json(dailyURL))
-      if (state.data && newest(data) < newest(state.data)) throw Error('Older download')
+      if (
+        state.data &&
+        (newest(data) < newest(state.data) ||
+          data.federal.asOf < state.data.federal.asOf ||
+          data.federal.checkedAt! < state.data.federal.checkedAt!)
+      )
+        throw Error('Older download')
       emit({ data, origin: 'daily', busy: false })
       return data
     } catch {
@@ -67,7 +73,9 @@ async function read() {
 // One common URL for every visitor. Selections, ZIPs and queries never enter it.
 export function currentData(force = false) {
   if (pending) return pending
-  if (!force && Date.now() - lastRead < (state.origin === 'daily' ? 3600000 : 300000))
+  const federal = state.data?.federal
+  const freshDaily = state.origin === 'daily' && federal?.status === 'ok' && !outdated(federal.checkedAt)
+  if (!force && Date.now() - lastRead < (freshDaily ? 3600000 : 300000))
     return Promise.resolve(state.data)
   lastRead = Date.now()
   pending = read().finally(() => {

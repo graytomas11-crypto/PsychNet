@@ -1,5 +1,7 @@
 // Later runners sometimes reach state servers that timed out on the first
 // runner. Request only missing readings and only URLs in the trusted registry.
+import { readFederal, refreshFederal, retainFederal, saveFederal } from './federal'
+import { federalText, type Federal, type Read } from './schedule'
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -82,23 +84,78 @@ export async function recover(feed: Feed, read = checkEdition) {
   return recovered
 }
 
+export function pendingFederal(record: Federal) {
+  return record.status !== 'ok' || !record.checkedAt
+}
+
+export async function retryFederal(record: Federal, read?: Read) {
+  if (!pendingFederal(record)) return record
+  const next = await refreshFederal(record, read)
+  if (pendingFederal(next) || (record.checkedAt && next.checkedAt! <= record.checkedAt)) return record
+  return next
+}
+
+// Opt-in rehearsal in a disposable checkout only. No fabricated entry,
+// timestamp or failed reading can reach the public data branch.
+async function interrupted(): Promise<never> {
+  throw Error('Simulated federal schedule timeout')
+}
+async function verifyRead(url: string) {
+  if (url.includes('?part=1308')) return interrupted()
+  return federalText(url)
+}
+
 async function main() {
   const feed: Feed = JSON.parse(await readFile(file, 'utf8'))
-  const count = missing(feed)
   const inspect = process.argv[2] === 'inspect'
-  const recovered = inspect ? 0 : await recover(feed)
-  const remaining = missing(feed)
-  if (recovered) await writeFile(file, JSON.stringify(feed) + '\n')
-  console.log('Missing law documents:', count, 'Recovered:', recovered, 'Remaining:', remaining)
-  if (!inspect && remaining)
-    console.warn(
-      '::warning::Some state documents are still unavailable. See the individual check dates.',
+  const verify = process.env.VERIFY_FEDERAL_BACKUP === 'true'
+  const previous = await readFederal()
+  let federal = previous
+  if (verify) {
+    console.log('Controlled federal outage. All other feeds remain unchanged.')
+    federal = inspect ? await refreshFederal(previous, interrupted) : retainFederal(previous)
+    if (
+      federal.status !== 'stale' ||
+      federal.checkedAt !== previous.checkedAt ||
+      federal.asOf !== previous.asOf
     )
+      throw Error('An outage must preserve the previous timestamps')
+  }
+  const count = verify ? 0 : missing(feed)
+  const initial = pendingFederal(federal)
+  const recoveredLaws = inspect || verify ? 0 : await recover(feed)
+  if (recoveredLaws) await writeFile(file, JSON.stringify(feed) + '\n')
+  let federalRecovered = false
+  if (!inspect && initial) {
+    federal = await retryFederal(federal, verify ? verifyRead : undefined)
+    federalRecovered = !pendingFederal(federal)
+    if (federalRecovered) {
+      if (verify && federal.source !== 'govinfo' && federal.source !== 'ecfr-title')
+        throw Error('No validated backup')
+      await saveFederal(federal)
+    }
+  }
+  const remaining = (verify ? 0 : missing(feed)) + Number(pendingFederal(federal))
+  const recovered = recoveredLaws + Number(federalRecovered)
+  console.log(
+    'Missing state documents:',
+    count,
+    'Recovered:',
+    recoveredLaws,
+    'Federal:',
+    initial ? (federalRecovered ? 'recovered' : 'pending') : 'current',
+    'Remaining:',
+    remaining,
+  )
+  if (!inspect && remaining)
+    console.warn('::warning::Some legal sources are still unavailable. See the individual check dates.')
   if (process.env.GITHUB_OUTPUT)
     await appendFile(
       process.env.GITHUB_OUTPUT,
       'missing=' + remaining + '\nrecovered=' + recovered + '\n',
     )
+  if (verify && remaining && process.env.GITHUB_JOB === 'last_attempt')
+    throw Error('Federal backup test did not recover. No data published.')
 }
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
   main().catch((e) => {

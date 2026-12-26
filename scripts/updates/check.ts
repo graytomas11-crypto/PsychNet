@@ -55,6 +55,7 @@ async function run() {
   const d = await validateData(raw)
   if (op === 'publish') {
     const previous = parseUpdates(JSON.parse(await readFile(file, 'utf8')))
+    if (d.federal.asOf < previous.federal.asOf) throw Error('Federal edition regression')
     const keys = feeds.filter(
       (name) => Date.parse(d[name].checkedAt!) > Date.parse(previous[name].checkedAt!),
     )

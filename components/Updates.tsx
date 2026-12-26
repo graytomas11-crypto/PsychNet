@@ -167,13 +167,52 @@ function Papers({ data, slug, limit }: { data: Snapshot; slug: string; limit: nu
 function Federal({ data, slug }: { data: Snapshot; slug: string }) {
   const f = data.federal
   return (
-    <div className="fed-block">
+    <div
+      className="fed-block"
+      data-source={f.source ?? 'ecfr'}
+      data-checked={f.checkedAt}
+      data-status={f.status}
+    >
       <div className="meta-row">
         <h3>Federal schedules</h3>
         {stamp(f)}
       </div>
       <div className="feed-note">
-        21 CFR Part 1308 through {f.asOf}. A federal listing is separate from the state rules below.
+        {f.source === 'govinfo' ? (
+          <>
+            21 CFR Part 1308 ·{' '}
+            {ext(
+              'https://www.govinfo.gov/bulkdata/ECFR/title-21/ECFR-title21.xml',
+              'GovInfo backup (XML)',
+            )}
+            . Latest Title 21 amendment dated {f.asOf}.{' '}
+            {f.volumeAmended !== f.asOf && <>DEA volume amended {f.volumeAmended}. </>}
+          </>
+        ) : (
+          <>
+            21 CFR Part 1308 through {f.asOf}.{' '}
+            {f.source === 'ecfr-title'
+              ? ext(
+                  'https://www.ecfr.gov/api/versioner/v1/full/' + f.asOf + '/title-21.xml',
+                  'Full eCFR backup (XML)',
+                )
+              : ext('https://www.ecfr.gov/current/title-21/chapter-II/part-1308', 'eCFR')}
+          </>
+        )}{' '}
+        {f.deaCompared && (
+          <>
+            Eight drug codes matched the{' '}
+            {ext(
+              'https://www.deadiversion.usdoj.gov/schedules/orangebook/d_cs_drugcode.pdf',
+              'DEA list (PDF)',
+            )}{' '}
+            dated {f.deaCompared}.{' '}
+          </>
+        )}
+        A federal listing is separate from the state rules below.
+        {f.status === 'stale' && (
+          <p>Showing the last verified schedules. PsychNet will retry automatically.</p>
+        )}
       </div>
       <ul>
         {(slug ? [slug] : slugs).map((s) => {
@@ -320,8 +359,11 @@ function ReviewEvidence({ source }: { source: LawSource }) {
             </p>
             <p>
               Federal Register · {evidence.deaRules} DEA rules from 2026-01-01 through{' '}
-              {evidence.deaThrough}. Federal schedules through {evidence.ecfr}. U.S. Code through{' '}
-              {evidence.usc}
+              {evidence.deaThrough}.{' '}
+              {evidence.scheduleSource === 'govinfo'
+                ? 'GovInfo Title 21 amendment dated'
+                : 'Federal schedules through'}{' '}
+              {evidence.ecfr}. U.S. Code through {evidence.usc}
               {evidence.exception ? ' excluding ' + evidence.exception : ''}.
             </p>
           </div>

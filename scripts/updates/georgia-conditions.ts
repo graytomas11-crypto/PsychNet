@@ -1,5 +1,5 @@
 import { fdaProducts } from './fda-products'
-import { entries } from './federal'
+import { readSchedule } from './schedule'
 import { georgiaIndex } from './georgia-code'
 import type { Link } from './editions'
 import type { GeorgiaEvidence } from '../../lib/updates'
@@ -7,7 +7,6 @@ import type { GeorgiaEvidence } from '../../lib/updates'
 type Read = (url: string) => Promise<string>
 const signed = 'https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download'
 const code = 'https://uscode.house.gov/us/usc/t21/s812/'
-const ecfr = 'https://www.ecfr.gov/api/versioner/v1/'
 const register = 'https://www.federalregister.gov/api/v1/documents.json?'
 const targets = {
   lsd: {
@@ -184,14 +183,13 @@ export async function georgiaConditions(get: Read, raw: Read, screen = fdaProduc
   const body = await get(signed)
   actConditions(body, await get(georgiaIndex))
   const today = new Date().toISOString().slice(0, 10)
-  const cfrDate = JSON.parse(await raw(ecfr + 'titles.json')).titles.find(
-    (t: { number: number }) => t.number === 21,
-  )?.up_to_date_as_of
-  if (typeof cfrDate !== 'string' || !validDate(cfrDate, 14))
-    throw Error('Missing or stale DEA schedule')
-  const xml = await raw(ecfr + 'full/' + cfrDate + '/title-21.xml?part=1308&chapter=II')
-  const table = entries(xml)
-  if (!table.lsd || !table.psilocybin) throw Error('Missing federal entry')
+  const {
+    xml,
+    compounds: table,
+    asOf: cfrDate,
+    url: scheduleUrl,
+    source: scheduleSource,
+  } = await readSchedule(raw)
   const usc = await get(code)
   const { asOf, exception } = statute(usc)
   const registerResult = await rules(raw, today)
@@ -221,6 +219,7 @@ export async function georgiaConditions(get: Read, raw: Read, screen = fdaProduc
     deaRules: registerResult.count,
     deaThrough: today,
     ecfr: cfrDate,
+    scheduleSource,
     usc: asOf,
     exception,
   }
@@ -244,7 +243,7 @@ export async function georgiaConditions(get: Read, raw: Read, screen = fdaProduc
       },
       {
         title: '21 CFR Part 1308 · schedules checked',
-        url: ecfr + 'full/' + cfrDate + '/title-21.xml?part=1308&chapter=II',
+        url: scheduleUrl,
       },
       { title: 'U.S. House · 21 U.S.C. § 812', url: code },
       ...registerResult.links,
