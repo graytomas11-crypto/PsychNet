@@ -4,7 +4,15 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import statutes from '../../data/statutes.json'
-import { checkEdition, summarize, registeredEditions, type Source, type Feed } from './laws'
+import {
+  checkEdition,
+  readGuide,
+  summarize,
+  registered,
+  registeredEditions,
+  type Source,
+  type Feed,
+} from './laws'
 
 const registry: Record<string, Source[]> = statutes
 const file = 'public/updates/laws.json'
@@ -12,14 +20,17 @@ type Page = Feed['states'][string]['sources'][number]
 function needsRead(page: Page) {
   return !page.checkedAt || page.status === 'stale' || page.status === 'unavailable'
 }
+function pendingCheck(p: Page) {
+  return needsRead(p) || Boolean(p.guide && needsRead(p.guide))
+}
 function missing(feed: Feed) {
   return Object.values(feed.states)
     .flatMap((state) => state.sources)
-    .filter(needsRead).length
+    .filter(pendingCheck).length
 }
 
 export async function recover(feed: Feed, read = checkEdition) {
-  const pending = Object.entries(feed.states).filter(([, state]) => state.sources.some(needsRead))
+  const pending = Object.entries(feed.states).filter(([, state]) => state.sources.some(pendingCheck))
   let recovered = 0
   async function worker() {
     while (pending.length) {
@@ -28,13 +39,28 @@ export async function recover(feed: Feed, read = checkEdition) {
       if (!sources || state.sources.length !== sources.length)
         throw Error('Registry changed for ' + code)
       for (const [index, old] of state.sources.entries()) {
-        if (!needsRead(old)) continue
+        if (!pendingCheck(old)) continue
         const source = sources[index]
-        const known = registeredEditions(source).some(
-          (s) => old.url === s.url || old.url === s.section?.copy,
-        )
+        const known = registeredEditions(source).some((s) => registered(s, old))
         if (!known) throw Error('Unexpected registration for ' + code)
-        const next = await read(source, [old])
+        if (!needsRead(old) && old.guide) {
+          const next = await readGuide(source, old.guide)
+          if (
+            !needsRead(next) &&
+            next.checkedAt &&
+            (!old.guide.checkedAt || old.guide.checkedAt < next.checkedAt)
+          ) {
+            old.guide = next
+            recovered++
+          }
+          continue
+        }
+        // A recovery must not overwrite a successful guide check.
+        const next = await read(
+          old.guide && !needsRead(old.guide) ? { ...source, guide: undefined } : source,
+          [old],
+        )
+        if (old.guide && !needsRead(old.guide)) next.guide = old.guide
         if (needsRead(next) || !next.checkedAt || (old.checkedAt && old.checkedAt >= next.checkedAt)) {
           console.warn('Still unavailable', code, source.title)
           continue

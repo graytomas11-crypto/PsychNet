@@ -111,7 +111,13 @@ test('Document comparison ignores common date banners and rendering counters', (
 })
 
 test('Annual editions advance only when readable and never silently roll back', async () => {
-  const source = statutes.CO[0]
+  const source = {
+    title: '2026 code',
+    kind: 'edition',
+    anchor: 'psiloc',
+    url: 'https://example.org/2026/code',
+    annual: 2026,
+  }
   const content = 'Test text for statute. '.repeat(24) + 'Psilocybin'
   const prior = await checkEdition(source, [], async () => content, 2026)
   const current = await checkEdition(source, [prior], async () => content + ' LSD', 2027)

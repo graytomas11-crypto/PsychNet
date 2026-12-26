@@ -86,6 +86,23 @@ const laws = z.object({
             url,
             changedAt: time.nullish(),
             verification: verification.optional(),
+            guide: z
+              .object({
+                ...check,
+                title: z.string().min(1).max(200),
+                url,
+                changedAt: time.nullish(),
+                matches: z.array(slug),
+                digest: z.string().optional(),
+                terms: z.record(slug, z.string()).optional(),
+              })
+              .optional(),
+            resolver: z
+              .string()
+              .regex(/^[A-Z0-9]{2,12}$/)
+              .optional(),
+            edition: z.string().max(20).optional(),
+            related: z.object({ title: z.string().min(1).max(200), url }).optional(),
             matches: z.array(slug),
             terms: z.record(slug, z.string()).optional(),
             digest: z.string().optional(),

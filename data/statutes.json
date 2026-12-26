@@ -1,10 +1,21 @@
 {
   "AK": [
     {
-      "anchor": "psiloc",
-      "kind": "guidance",
-      "title": "Alaska Department of Health · Psychedelics",
-      "url": "https://health.alaska.gov/en/education/next-move/get-the-facts/psychedelics/"
+      "title": "Alaska Legislature · AS 11.71.010–090 · Controlled substance offenses",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=11.71.010&secEnd=11.71.090",
+      "kind": "code",
+      "anchor": "sec. 11.71.010.",
+      "requires": [
+        "schedule iia",
+        "schedule iva",
+        "sec. 11.71.090."
+      ],
+      "note": "These provisions refer to schedules. The health department separately describes individual substances, including ayahuasca.",
+      "guide": {
+        "title": "Health department · psychedelic education",
+        "url": "https://health.alaska.gov/en/education/next-move/get-the-facts/psychedelics/",
+        "anchor": "psiloc"
+      }
     },
     {
       "anchor": "psiloc",
@@ -33,22 +44,47 @@
   ],
   "AL": [
     {
-      "anchor": "psiloc",
-      "kind": "guidance",
-      "title": "Alabama Department of Public Health · Controlled substances guidance",
-      "url": "https://www.alabamapublichealth.gov/pharmacy/controlled-substances.html"
+      "title": "Alabama Administrative Code · 420-7-2-.01 · Authority and updates",
+      "url": "https://admincode.alaleg.gov/api/rule/420-7-2-.01",
+      "kind": "code",
+      "anchor": "the alabama controlled substances list",
+      "requires": [
+        "420-7-2-.01",
+        "shall be published annually"
+      ],
+      "guide": {
+        "title": "Public health department · explanatory guide",
+        "url": "https://www.alabamapublichealth.gov/pharmacy/controlled-substances.html",
+        "anchor": "psiloc"
+      }
     },
     {
-      "anchor": "psiloc",
-      "kind": "republication",
-      "title": "Alabama Administrative Code · 420-7-2-A, Cornell LII",
-      "url": "https://www.law.cornell.edu/regulations/alabama/Ala-Admin-Code-420-ch-420-7-2-app-Effective-6-14-2025-Controlled-Substances-List"
+      "title": "Alabama Administrative Code · 420-7-2-A · Controlled substances list",
+      "url": "https://admincode.alaleg.gov/api/rule/420-7-2-A",
+      "kind": "code",
+      "anchor": "psilocybin",
+      "requires": [
+        "420-7-2-a",
+        "ketamine",
+        "statutory authority"
+      ],
+      "note": "State appendix. Check the amendment history for individual effective dates."
     },
     {
-      "anchor": "esketamine",
-      "kind": "guidance",
-      "title": "Alabama Board of Medical Examiners · Ketamine position statement and guidelines",
-      "url": "https://www.albme.gov/uploads/pdfs/Ketamine_Position_Statement_and_Guidelines-_Jan_15_26_Revised.pdf"
+      "title": "Alabama Board of Medical Examiners · 540-X-4-.06 · Prescribing requirements",
+      "url": "https://admincode.alaleg.gov/api/rule/540-X-4-.06",
+      "kind": "code",
+      "anchor": "all prescriptions for controlled substances shall meet",
+      "requires": [
+        "540-x-4-.06",
+        "medical examiners"
+      ],
+      "note": "This rule covers controlled prescriptions generally. The Board’s ketamine guidance addresses clinical practice separately.",
+      "guide": {
+        "title": "Board guidance · ketamine and esketamine",
+        "url": "https://www.albme.gov/uploads/pdfs/Ketamine_Position_Statement_and_Guidelines-_Jan_15_26_Revised.pdf",
+        "anchor": "esketamine"
+      }
     }
   ],
   "AR": [
@@ -69,33 +105,44 @@
   ],
   "CA": [
     {
+      "title": "California Board of Pharmacy · HSC § 11054",
+      "url": "https://www.pharmacy.ca.gov/laws_regs/lawbook.pdf#page=634",
+      "kind": "code",
       "anchor": "psiloc",
-      "kind": "republication",
-      "title": "California HSC § 11054 · Public.Law",
-      "url": "https://california.public.law/codes/health_and_safety_code_section_11054"
+      "resolver": "CA1"
     },
     {
+      "title": "California Board of Pharmacy · HSC § 11056",
+      "url": "https://www.pharmacy.ca.gov/laws_regs/lawbook.pdf#page=643",
+      "kind": "code",
       "anchor": "ketamine",
-      "kind": "republication",
-      "title": "California HSC § 11056 · Public.Law",
-      "url": "https://california.public.law/codes/health_and_safety_code_section_11056"
+      "resolver": "CA3"
     }
   ],
   "CO": [
     {
-      "anchor": "psiloc",
-      "kind": "edition",
-      "title": "Colorado Revised Statutes · Title 18, 2026",
+      "title": "Colorado Revised Statutes · Title 18",
       "url": "https://olls.info/crs/crs2026-title-18.htm",
-      "annual": 2026
+      "kind": "code",
+      "anchor": "psiloc",
+      "resolver": "CO"
     }
   ],
   "CT": [
     {
+      "title": "Connecticut eRegulations · RCSA §§ 21a-243-1–18 · Designation of controlled drugs",
+      "url": "https://eregulations.ct.gov/eRegsPortal/Browse/getDocument?guid=%7BC070229E-0000-C373-B432-8C31713B6892%7D",
+      "kind": "code",
       "anchor": "psiloc",
-      "kind": "guidance",
-      "title": "Connecticut DCP · Drug schedules enforcement guide, December 2026",
-      "url": "https://portal.ct.gov/-/media/dcp/drug_control/pdf/controlleddrugschedulesviolationspenaltiespdf.pdf"
+      "requires": [
+        "ketamine"
+      ],
+      "resolver": "CT",
+      "guide": {
+        "title": "Consumer Protection · enforcement guide",
+        "url": "https://portal.ct.gov/-/media/dcp/drug_control/pdf/controlleddrugschedulesviolationspenaltiespdf.pdf",
+        "anchor": "psiloc"
+      }
     }
   ],
   "DE": [
@@ -119,7 +166,20 @@
       "anchor": "psiloc",
       "kind": "edition",
       "title": "Georgia Code · Title 16, 2025 supplement",
-      "url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t16-ch12-17-%28v14b%29-pdf.pdf"
+      "url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t16-ch12-17-%28v14b%29-pdf.pdf",
+      "note": "2025 supplement. See the separately monitored 2026 amendment. Later revisions may apply."
+    },
+    {
+      "title": "Georgia · HB 382 (2026) · § 16-13-25 amendment",
+      "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download",
+      "kind": "enactment",
+      "anchor": "psilocybin",
+      "requires": [
+        "16-13-25",
+        "lysergic acid diethylamide",
+        "section 8."
+      ],
+      "note": "Sections 2 and 3 have conditions in section 8. This check does not establish whether those conditions have been met."
     }
   ],
   "HI": [
@@ -184,24 +244,36 @@
       }
     },
     {
-      "anchor": "controlled substances",
-      "kind": "guidance",
-      "title": "Illinois Sentencing Policy Advisory Council · Controlled substances overview",
-      "url": "https://spac.illinois.gov/content/dam/soi/en/web/spac/documents/101s/controlled-substances-101.pdf"
+      "title": "Illinois Controlled Substances Act · 720 ILCS 570/402 · Possession",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K402.htm",
+      "kind": "code",
+      "anchor": "720 ilcs 570/402",
+      "requires": [
+        "sec. 402.",
+        "possess a controlled",
+        "(source: p.a."
+      ],
+      "guide": {
+        "title": "Sentencing council · background guide",
+        "url": "https://spac.illinois.gov/content/dam/soi/en/web/spac/documents/101s/controlled-substances-101.pdf",
+        "anchor": "controlled substances"
+      }
     }
   ],
   "IN": [
     {
+      "title": "Indiana Board of Pharmacy · 856 IAC 2-2-2",
+      "url": "https://iar.iga.in.gov/code/current/856/2#856-2-2-2",
+      "kind": "code",
       "anchor": "psiloc",
-      "kind": "republication",
-      "title": "Indiana Administrative Code 856 IAC 2-2-2 · Cornell LII",
-      "url": "https://www.law.cornell.edu/regulations/indiana/856-IAC-2-2-2"
+      "resolver": "IN1"
     },
     {
+      "title": "Indiana Board of Pharmacy · 856 IAC 2-2-4",
+      "url": "https://iar.iga.in.gov/code/current/856/2#856-2-2-4",
+      "kind": "code",
       "anchor": "ketamine",
-      "kind": "republication",
-      "title": "Indiana Administrative Code 856 IAC 2-2-4 · Cornell LII",
-      "url": "https://www.law.cornell.edu/regulations/indiana/856-IAC-2-2-4"
+      "resolver": "IN3"
     }
   ],
   "KS": [
@@ -244,18 +316,18 @@
   ],
   "MD": [
     {
+      "title": "Maryland Criminal Law § 5-402",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcr&section=5-402",
+      "kind": "code",
       "anchor": "federal government",
-      "kind": "edition",
-      "title": "Maryland Criminal Law § 5-402 · 2026 edition",
-      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Google/gcr/5-402.pdf",
-      "annual": 2026
+      "resolver": "MD1"
     },
     {
+      "title": "Maryland Criminal Law § 5-404",
+      "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcr&section=5-404",
+      "kind": "code",
       "anchor": "federal government",
-      "kind": "edition",
-      "title": "Maryland Criminal Law § 5-404 · 2026 edition",
-      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Google/gcr/5-404.pdf",
-      "annual": 2026
+      "resolver": "MD3"
     }
   ],
   "ME": [
@@ -298,10 +370,25 @@
   ],
   "MS": [
     {
+      "title": "Mississippi · § 41-29-113 · Schedule I",
+      "url": "https://billstatus.ls.state.ms.us/documents/2026/html/SB/2100-2199/SB2117SG.htm",
+      "kind": "code",
       "anchor": "psiloc",
-      "kind": "edition",
-      "title": "Mississippi Uniform Controlled Substances Law · March 2023 edition",
-      "url": "https://pmp.mbp.ms.gov/sites/default/files/2023-09/Article%203-%20Uniform%20Controlled%20Substances%20Law%20%28Schedule%20Control%20Substance%29.pdf"
+      "resolver": "MS1"
+    },
+    {
+      "title": "Mississippi · § 41-29-117 · Schedule III",
+      "url": "https://billstatus.ls.state.ms.us/documents/2023/html/HB/0001-0099/HB0004SG.htm",
+      "kind": "code",
+      "anchor": "ketamine",
+      "resolver": "MS3"
+    },
+    {
+      "title": "Mississippi · SB 2056 · Conditional scheduling",
+      "url": "https://billstatus.ls.state.ms.us/documents/2026/html/SB/2001-2099/SB2056SG.htm",
+      "kind": "code",
+      "anchor": "psiloc",
+      "resolver": "MSP"
     }
   ],
   "MT": [
@@ -364,10 +451,19 @@
   ],
   "NJ": [
     {
-      "anchor": "psiloc",
-      "kind": "enactment",
-      "title": "New Jersey P.L. 2024, ch. 73 · § 24:21-5 amendment",
-      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL24/73_.HTM"
+      "title": "New Jersey Legislature · N.J.S.A. 24:21-5 · Schedule I",
+      "url": "https://lis.njleg.state.nj.us/nxt/gateway.dll/statutes/1/22086/22536",
+      "kind": "code",
+      "anchor": "24:21-5 schedule i.",
+      "requires": [
+        "psiloc",
+        "24:21-3",
+        "l.1970, c.226"
+      ],
+      "related": {
+        "title": "2024 amendment · P.L. 2024, chapter 73",
+        "url": "https://pub.njleg.state.nj.us/Bills/2024/PL24/73_.HTM"
+      }
     }
   ],
   "NM": [
@@ -375,7 +471,15 @@
       "anchor": "psiloc",
       "kind": "enactment",
       "title": "New Mexico Medical Psilocybin Act",
-      "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0219.pdf"
+      "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0219.pdf",
+      "note": "Original enactment, including the schedule amendment. See the separately monitored implementation rule. Check the current statute for later changes."
+    },
+    {
+      "title": "New Mexico Department of Health · 7.35.3 NMAC · Medical psilocybin program",
+      "url": "https://www.nmhealth.org/publication/view/rules/9940/",
+      "kind": "rule",
+      "anchor": "medical psilocybin",
+      "resolver": "NM3"
     }
   ],
   "NV": [
@@ -470,16 +574,18 @@
   ],
   "TN": [
     {
-      "anchor": "ketamine",
-      "kind": "republication",
-      "title": "Tennessee Rule 0940-06-01-.03 · Cornell LII",
-      "url": "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-0940-06-01-.03"
+      "title": "Tennessee Rule 0940-06-01-.01",
+      "url": "https://s3.amazonaws.com/publications.tnsosfiles.com/rules/0940/0940-06/0940-06-01.20261220.pdf#page=1",
+      "kind": "code",
+      "anchor": "psiloc",
+      "resolver": "TN1"
     },
     {
-      "anchor": "psiloc",
-      "kind": "republication",
-      "title": "Tennessee Rule 0940-06-01-.01 · Cornell LII",
-      "url": "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-0940-06-01-.01"
+      "title": "Tennessee Rule 0940-06-01-.03",
+      "url": "https://s3.amazonaws.com/publications.tnsosfiles.com/rules/0940/0940-06/0940-06-01.20261220.pdf#page=21",
+      "kind": "code",
+      "anchor": "ketamine",
+      "resolver": "TN3"
     }
   ],
   "TX": [
@@ -492,10 +598,11 @@
   ],
   "UT": [
     {
+      "title": "Utah Code · Chapter 58-37",
+      "url": "https://le.utah.gov/xcode/Title58/Chapter37/C58-37_2026050620260701.pdf",
+      "kind": "code",
       "anchor": "psiloc",
-      "kind": "edition",
-      "title": "Utah Code Ch. 58-37 · July 2026 edition",
-      "url": "https://le.utah.gov/xcode/Title58/Chapter37/C58-37_2026050620260701.pdf"
+      "resolver": "UT"
     }
   ],
   "VA": [

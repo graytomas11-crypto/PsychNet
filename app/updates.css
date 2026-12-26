@@ -354,3 +354,9 @@
     font-size: 12.5px;
   }
 }
+
+.guide-source {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: 0.8rem;
+  margin-top: 0.7rem;
+}

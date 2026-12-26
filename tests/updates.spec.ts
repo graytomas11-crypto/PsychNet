@@ -175,3 +175,57 @@ test('Alaska and Illinois show their official sections and dated comparison copi
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   }
 })
+
+test('Primary law sources, edition notes and agency guide matches stay separate', async ({ page }) => {
+  if (process.env.LIVE_PAGES === '1' && !live) await page.route(dailyURL, (r) => r.abort())
+  const fetched = live ? page.waitForResponse((r) => r.url() === dailyURL && r.status() === 200) : null
+  await page.goto(route + '?view=laws')
+  const watch = page.locator('.watch')
+  await expect(watch).toHaveAttribute('data-origin', live ? 'daily' : 'bundled')
+  const laws = parseUpdates(
+    fetched
+      ? await (await fetched).json()
+      : Object.fromEntries(
+          feeds.map((name) => [
+            name,
+            JSON.parse(readFileSync('public/updates/' + name + '.json', 'utf8')),
+          ]),
+        ),
+  ).laws
+  const documents = allStates.flatMap((code) => laws.states[code].sources)
+  const guides = documents.flatMap((d) => (d.guide ? [d.guide] : []))
+  expect(guides.length).toBe(5)
+  expect(documents.length).toBeGreaterThanOrEqual(78)
+  await expect(watch).toContainText('of ' + documents.length + ' monitored documents')
+  const cards = watch.locator('.law-source')
+  await expect(cards).toHaveCount(documents.length)
+  const rows = await cards.evaluateAll((items) =>
+    items.map((item) => ({
+      law: item.querySelector('h3 a')?.getAttribute('href'),
+      guide: item.querySelector('.guide-source a')?.getAttribute('href'),
+      related: item.querySelector('.related-source a')?.getAttribute('href'),
+      text: item.textContent,
+    })),
+  )
+  for (const d of documents) {
+    const r = rows.find((row) => row.law === d.url)
+    expect(r, d.title).toBeDefined()
+    expect(r?.guide).toEqual(d.guide?.url)
+    expect(r?.related).toEqual(d.related?.url)
+    if (d.note) expect(r?.text).toContain(d.note)
+  }
+  const state = watch.getByRole('combobox', { name: 'Jurisdiction' })
+  const compound = watch.getByRole('combobox', { name: 'Compound' })
+  await watch.getByRole('combobox', { name: 'State documents' }).selectOption('direct')
+  await page.setViewportSize({ width: 320, height: 740 })
+  for (const [code, slug, label] of [
+    ['AK', 'ayahuasca', 'Ayahuasca'],
+    ['AL', 'esketamine', 'Esketamine'],
+  ]) {
+    await state.selectOption(code)
+    await compound.selectOption(slug)
+    await expect(watch.locator('.guide-source')).toContainText('Named in guidance · ' + label)
+    await expect(watch.locator('.law-source .hit-list span')).toHaveCount(0)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  }
+})

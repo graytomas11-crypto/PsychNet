@@ -1,3 +1,4 @@
+import { resolveEdition, type Link, type Edition } from './editions'
 import { illinoisPage, readSection, type Section, type Reading } from './sections'
 import type { Verification } from '../../lib/updates'
 import { execFile, execFileSync } from 'node:child_process'
@@ -14,6 +15,11 @@ export type Source = {
   url: string
   kind: string
   anchor: string
+  resolver?: string
+  requires?: string[]
+  related?: Link
+  guide?: Link & { anchor: string }
+  note?: string
   annual?: number
   section?: Section
 }
@@ -27,6 +33,10 @@ type Page = Pick<Source, 'title' | 'url'> & {
   terms?: Record<string, string>
   note?: string
   verification?: Verification
+  resolver?: string
+  edition?: string
+  guide?: Page
+  related?: Link
 }
 type State = { checkedAt: string | null; status: Status; sources: Page[]; note?: string }
 export type Feed = { checkedAt: string; states: Record<string, State> }
@@ -100,10 +110,10 @@ export function lawText(data: Buffer) {
     .trim()
 }
 
-async function download(url: string) {
+async function fetchBytes(url: string) {
   if (new URL(url).hostname === 'www.ilga.gov') {
     try {
-      return lawText(await illinoisPage(url))
+      return await illinoisPage(url)
     } catch {
       /* Retry against the system's normal HTTPS chain below. */
     }
@@ -132,10 +142,46 @@ async function download(url: string) {
     ],
     { encoding: 'buffer', maxBuffer, timeout: 55000 },
   )
-  // The Alaska Legislature print view uses legacy single-byte punctuation.
-  if (new URL(url).hostname === 'www.akleg.gov' && stdout.toString('utf8').includes('\uFFFD'))
-    return lawText(Buffer.from(new TextDecoder('windows-1252').decode(stdout)))
-  return lawText(stdout)
+  // Older legislature HTML sometimes uses single-byte punctuation.
+  if (
+    ['www.akleg.gov', 'olls.info', 'billstatus.ls.state.ms.us'].includes(new URL(url).hostname) &&
+    stdout.subarray(0, 4).toString() !== '%PDF' &&
+    stdout.toString('utf8').includes('\uFFFD')
+  )
+    return Buffer.from(new TextDecoder('windows-1252').decode(stdout))
+  return stdout
+}
+
+// Reuse shared PDFs and indexes only within this run. Failed requests are
+// evicted. Never reuse a previous day's content as a successful fetch.
+function reuse(read: (url: string) => Promise<string>) {
+  const seen = new Map<string, Promise<string>>()
+  return (url: string) => {
+    if (
+      ![
+        'www.pharmacy.ca.gov',
+        's3.amazonaws.com',
+        'drxya2s1hkmtl.cloudfront.net',
+        'billstatus.lbo.ms.gov',
+      ].includes(new URL(url).hostname)
+    )
+      return read(url)
+    const prior = seen.get(url)
+    if (prior) return prior
+    const item = read(url).catch((error) => {
+      seen.delete(url)
+      throw error
+    })
+    seen.set(url, item)
+    return item
+  }
+}
+const download = reuse(async (url) => lawText(await fetchBytes(url)))
+const rawIndex = reuse(async (url) => (await fetchBytes(url)).toString('utf8'))
+export function registered(source: Source, page: Page) {
+  return source.resolver
+    ? source.resolver === page.resolver || (!page.resolver && page.url === source.url)
+    : page.url === source.url || page.url === source.section?.copy
 }
 
 // Filter recurring site chrome, including the WV rendering timer and MA weather.
@@ -215,13 +261,28 @@ async function compareCopies(
   }
 }
 
-export async function checkSource(source: Source, previous?: Page, get = download): Promise<Page> {
+export async function checkSource(
+  source: Source,
+  previous?: Page,
+  get = download,
+  raw = rawIndex,
+): Promise<Page> {
   if (source.section) return compareCopies(source, source.section, previous, get)
-  const { title, url, kind, anchor } = source
+  const { kind, anchor, resolver } = source
   try {
-    const text = await get(url)
-    // An HTTP 200 may be a challenge, JS shell, or generic landing page.
-    if (text.length < 300 || !text.toLowerCase().includes(anchor)) throw Error('Expected text absent')
+    const read: Edition = resolver
+      ? await resolveEdition(resolver, source, get, raw, lawText)
+      : { title: source.title, url: source.url, body: await get(source.url) }
+    const text = read.body
+    if (previous?.edition && (!read.edition || read.edition < previous.edition))
+      throw Error('The publisher returned an older edition')
+    // Require expected section markers, not just an HTTP success or one name.
+    const normalized = text.toLowerCase()
+    if (
+      text.length < 300 ||
+      ![anchor, ...(source.requires ?? [])].every((term) => normalized.includes(term))
+    )
+      throw Error('Expected text absent')
     const terms = matchedTerms(text)
     const digest = documentDigest(text)
     const checkedAt = new Date().toISOString()
@@ -231,21 +292,41 @@ export async function checkSource(source: Source, previous?: Page, get = downloa
         ? checkedAt
         : previous?.changedAt
       : undefined
-    const note = notes[kind]
+    const note = read.note ?? source.note ?? notes[kind]
     return {
-      title,
-      url,
+      title: read.title,
+      url: read.url,
+      resolver,
+      edition: read.edition,
+      related: read.related ?? source.related,
       digest,
       checkedAt,
       changedAt,
       matches: Object.keys(terms),
       terms,
-      status: note ? 'partial' : 'ok',
+      status: read.partial || notes[kind] ? 'partial' : 'ok',
       note,
     }
-  } catch {
-    if (previous?.checkedAt && previous.url === url) return { ...previous, status: 'stale' }
-    return { title, url, checkedAt: null, status: 'unavailable', matches: [], note: notes[kind] }
+  } catch (error) {
+    if (resolver)
+      console.warn(
+        'Could not verify',
+        resolver,
+        String((error as Error).message)
+          .split('\n')[0]
+          .slice(0, 130),
+      )
+    if (previous?.checkedAt && registered(source, previous))
+      return { ...previous, resolver, status: 'stale' }
+    return {
+      title: source.title,
+      url: source.url,
+      resolver,
+      checkedAt: null,
+      status: 'unavailable',
+      matches: [],
+      note: notes[kind],
+    }
   }
 }
 
@@ -266,6 +347,13 @@ export function registeredEditions(source: Source, year = new Date().getUTCFullY
   return editions
 }
 
+// Keep agency guidance searchable and dated, separate from legal text.
+// Never merge a guide's compound names or its freshness into the law.
+export async function readGuide(source: Source, prior?: Page, get = download) {
+  if (!source.guide) throw Error('Missing guidance registration')
+  return checkSource({ ...source.guide, kind: 'guidance' }, prior, get)
+}
+
 export async function checkEdition(
   source: Source,
   history: Page[] = [],
@@ -273,9 +361,13 @@ export async function checkEdition(
   year = new Date().getUTCFullYear(),
 ) {
   const editions = registeredEditions(source, year)
-  const before = history.find((p) => editions.some((s) => p.url === s.url || p.url === s.section?.copy))
+  const before = history.find((p) => editions.some((s) => registered(s, p)))
   for (const edition of editions) {
     const result = await checkSource(edition, before, get)
+    if (source.guide) {
+      const guide = before?.guide ?? history.find((p) => p.url === source.guide?.url)
+      result.guide = await readGuide(source, guide, get)
+    }
     // If the newest previously verified edition is offline, preserve it
     // instead of silently reverting to an older legal text.
     if (result.checkedAt || edition === source) return result

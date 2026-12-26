@@ -8,7 +8,7 @@ export type Section = { number: string; schedule: string; copy: string; minimum:
 export type Reading = { body: string; digest: string; asOf?: string }
 
 // The Illinois server sometimes omits the Sectigo OV R40 intermediate.
-// Supply that public issuer only for these two requests. It cannot serve as
+// Supply that public issuer only for these three requests. It cannot serve as
 // a trust anchor. The chain must reach a built-in Node root, and HTTPS must
 // verify the site name and validity dates. No global trust store changes.
 export async function illinoisPage(url: string) {
@@ -18,7 +18,7 @@ export async function illinoisPage(url: string) {
     target.username ||
     target.password ||
     target.search ||
-    !/^\/Documents\/legislation\/ilcs\/documents\/072005700K20[48]\.htm$/.test(target.pathname)
+    !/^\/Documents\/legislation\/ilcs\/documents\/072005700K(?:20[48]|402)\.htm$/.test(target.pathname)
   )
     throw Error('Unknown Illinois source')
   const intermediate = await readFile(new URL('./sectigo-ov-r40.pem', import.meta.url), 'utf8')

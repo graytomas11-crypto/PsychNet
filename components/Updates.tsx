@@ -217,13 +217,32 @@ function LawCoverage({ data }: { data: Snapshot }) {
   const readable = [...documents.values()].filter(
     (r) => (r.status === 'ok' || r.status === 'partial') && !outdated(r.checkedAt),
   )
+  const guides = [...documents.values()].flatMap((d) => (d.guide ? [d.guide] : []))
+  const fresh = guides.filter((g) => !outdated(g.checkedAt) && ['ok', 'partial'].includes(g.status))
   const partial = readable.filter((r) => r.status === 'partial').length
   return (
     <>
       {readable.length} of {documents.size} monitored documents readable nationwide in the past 48 hours
-      {partial > 0 && ` · ${partial} partial ${partial === 1 ? 'check' : 'checks'}`}. Includes guidance
-      and dated editions. Check each source and its date.
+      {partial > 0 && ` · ${partial} partial ${partial === 1 ? 'check' : 'checks'}`}. Check source dates
+      and effective dates separately.
+      {guides.length > 0 &&
+        ' Agency guides checked separately · ' + fresh.length + ' of ' + guides.length + '.'}
     </>
+  )
+}
+
+function Guidance({ guide, slug }: { guide: NonNullable<LawSource['guide']>; slug: string }) {
+  const names = guide.matches.filter((s) => !slug || slug === s).map(nameOf)
+  const fresh = !outdated(guide.checkedAt) && ['ok', 'partial'].includes(guide.status)
+  return (
+    <div className="feed-note guide-source">
+      <strong>Agency guidance only</strong> · {ext(guide.url, guide.title)}
+      <div>
+        {fresh ? 'Guide read · ' + isoDay(guide.checkedAt) : stamp(guide)}
+        {guide.changedAt ? ' · Edit detected ' + isoDay(guide.changedAt) : ''}
+      </div>
+      {names.length > 0 && <div>Named in guidance · {names.join(', ')}</div>}
+    </div>
   )
 }
 
@@ -261,9 +280,18 @@ function Laws({
   selection?: Selection
 }) {
   const keep = (r: LawSource) => {
-    if (selection === 'changes') return Boolean(r.changedAt)
-    if (selection === 'limited') return r.status !== 'ok' || outdated(r.checkedAt)
-    return selection === 'all' || r.matches.some((s) => !slug || s === slug)
+    if (selection === 'changes') return Boolean(r.changedAt || r.guide?.changedAt)
+    if (selection === 'limited')
+      return (
+        r.status !== 'ok' ||
+        outdated(r.checkedAt) ||
+        Boolean(
+          r.guide && (outdated(r.guide.checkedAt) || ['unavailable', 'stale'].includes(r.guide.status)),
+        )
+      )
+    return (
+      selection === 'all' || [...r.matches, ...(r.guide?.matches ?? [])].some((s) => !slug || s === slug)
+    )
   }
   const keys = code ? [code] : allStates
   const rows = keys.filter((k) => data.laws.states[k]?.sources.some(keep))
@@ -308,6 +336,11 @@ function Laws({
                       </div>
                       <SectionComparison source={r} />
                       {r.note && <div className="feed-note">{r.note}</div>}
+                      {r.related && (
+                        <div className="feed-note related-source">
+                          Related source · {ext(r.related.url, r.related.title)}
+                        </div>
+                      )}
                       {matched.length > 0 ? (
                         <div className="hit-list">
                           {matched.map((s) => (
@@ -328,6 +361,7 @@ function Laws({
                               'match in the scanned text.'}
                         </div>
                       )}
+                      {r.guide && <Guidance guide={r.guide} slug={slug} />}
                     </div>
                   )
                 })}
