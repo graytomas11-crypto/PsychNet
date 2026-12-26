@@ -1,52 +1,14 @@
-import { dailyURL } from '../lib/updates'
+import { test } from './read-only'
+import { isDirectory } from './read-policy'
 import { readFile } from 'node:fs/promises'
-import { test as base, expect, type Page } from '@playwright/test'
+import { expect, type Page, type Request } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const pages = Boolean(process.env.PAGES_URL?.trim())
 
 const live = pages && process.env.LIVE_PAGES === '1'
-function isDirectory(target: URL) {
-  if (target.protocol !== 'https:') return false
-  const path = target.hostname + target.pathname
-  return (
-    path === 'unitedstates.github.io/congress-legislators/legislators-current.csv' ||
-    path === 'tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/identify' ||
-    path ===
-      'tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4/query' ||
-    /^raw\.githubusercontent\.com\/openstates\/people\/main\/data\/[a-z]{2}\/(municipalities|legislature)\/[\w-]+\.yml$/.test(
-      path,
-    )
-  )
-}
-// Surface each browser failure once, with the page where it occurred.
-// A public Pages verification is read-only, including the civic draft workflow.
-const test = base.extend({
-  page: async ({ page, baseURL, context }, runTest) => {
-    const errors = new Set<string>()
-    page.on('pageerror', (error) => errors.add(new URL(page.url()).pathname + ' — ' + error.message))
-    if (live) await page.addInitScript(() => localStorage.setItem('psychnet.hosted.v1', 'off'))
-    if (pages && baseURL) {
-      const origin = new URL(baseURL).origin
-      await context.route(/^https?:/, async (route) => {
-        const request = route.request()
-        const target = new URL(request.url())
-        if (
-          (target.origin !== origin && !(live && (isDirectory(target) || target.href === dailyURL))) ||
-          !['GET', 'HEAD'].includes(request.method()) ||
-          /Test Person|Our town|disclose personal|depression|ketamine/i.test(
-            decodeURIComponent(target.search),
-          )
-        ) {
-          errors.add('Blocked ' + request.method() + ' ' + target.origin + target.pathname)
-          return route.abort()
-        }
-        return route.continue()
-      })
-    }
-    await runTest(page)
-    expect([...errors], 'Unexpected page errors or network requests').toEqual([])
-  },
+test.beforeEach(async ({ page }) => {
+  if (live) await page.addInitScript(() => localStorage.setItem('psychnet.hosted.v1', 'off'))
 })
 
 async function visit(page: Page, path: string) {
@@ -54,6 +16,40 @@ async function visit(page: Page, path: string) {
   const route = pages ? '.' + path.replace(/\/?$/, '/') : path
   const response = await page.goto(route)
   expect(response?.status(), 'Loading ' + route).toBe(200)
+  // The static shell can render before the offline question handlers are attached.
+  if (pages && !live && path === '/') await page.waitForLoadState('networkidle')
+}
+
+// A fresh browser downloads these files on the first local inference. Require
+// completed, direct GETs before checking the resulting bill or civic text.
+function watchLocalModel(page: Page) {
+  const files = ['tinybert.onnx', 'vocab.txt', 'ort-wasm-simd-threaded.wasm']
+  const pending = new Set(
+    files.map((name) => new URL('ai/v1/' + name, test.info().project.use.baseURL).href),
+  )
+  const successful = new Set<Request>()
+  if (live) {
+    page.on('response', (response) => {
+      const req = response.request()
+      if (
+        pending.has(req.url()) &&
+        req.method() === 'GET' &&
+        !req.redirectedFrom() &&
+        response.status() === 200
+      )
+        successful.add(req)
+    })
+    page.on('requestfinished', (req) => {
+      if (successful.has(req)) pending.delete(req.url())
+    })
+  }
+  return async () => {
+    // Match the app's 22-second limit in lib/ai/rank.ts.
+    if (live)
+      await expect
+        .poll(() => [...pending], { timeout: 22000, message: 'Model files still missing' })
+        .toEqual([])
+  }
 }
 
 async function checkDownload(page: Page, filename: string) {
@@ -147,6 +143,7 @@ test('map by pointer and keyboard, fallback state, ZIP and policy export', async
 test('reviewed bill and new pasted clauses stay separate', async ({ page }) => {
   await visit(page, '/policy')
   const form = page.locator('#bills')
+  const checkModel = watchLocalModel(page)
   await form.getByRole('button', { name: 'Summarize bill' }).click()
   await expect(form.locator('li')).toHaveCount(3)
   await expect(form).toContainText('Senate Health Committee')
@@ -156,6 +153,7 @@ test('reviewed bill and new pasted clauses stay separate', async ({ page }) => {
       'The department shall report annually. It shall not disclose personal information. The department may adopt rules.',
     )
   await form.getByRole('button', { name: 'Summarize bill' }).click()
+  await checkModel()
   await expect(form.locator('li')).toHaveCount(3)
   if (live) await expect(form).toContainText('On-device AI · TinyBERT', { timeout: 30000 })
   await expect(form).toContainText('must not disclose')
@@ -169,6 +167,7 @@ test('draft an email and phone script with local personal details and no deliver
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await visit(page, '/civic')
+  const checkModel = watchLocalModel(page)
   await page.getByLabel('ZIP code', { exact: true }).fill('97201')
   await page.getByLabel('Find representatives').click()
   if (live) {
@@ -200,6 +199,7 @@ test('draft an email and phone script with local personal details and no deliver
     ])
     expect(request.postData()).not.toMatch(/Test Person|Our town/)
   }
+  await checkModel()
   const message = page.getByRole('textbox', { name: 'Message', exact: true })
   await expect(message).toHaveValue(/Our town needs clear evidence/)
   await expect(message).toHaveValue(

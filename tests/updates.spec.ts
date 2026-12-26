@@ -1,4 +1,5 @@
-import { test, expect } from '@playwright/test'
+import { test } from './read-only'
+import { expect } from '@playwright/test'
 import { allStates, slugs, dailyURL, parseUpdates, newest } from '../lib/updates'
 import { readFileSync } from 'node:fs'
 import { feeds } from '../lib/updates'

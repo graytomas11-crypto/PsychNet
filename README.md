@@ -198,7 +198,24 @@ do
 done
 ```
 
-The separate browser suite switches off hosted AI to exercise local fallback. It permits read-only requests to the daily feed and specific Census and public roster URLs. It checks on-device inference, citations, a representative lookup, draft creation, a blocked model, unavailable directories and unexpected network requests. After publishing, verify the public deployment with `LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e`. Office changes or provider outages can require reviewing the expected results.
+### Read-only checks on both public hosts
+
+The full browser suite runs 19 tests on each live site, including all five update tests. Use both modes to exercise bundled snapshots during simulated network failure and to compare live results across all 500 state and compound pairs. Keep the optional hosted-generation test separate because it intentionally submits requests to the model.
+
+```sh
+set -e
+for origin in https://graytomas11-crypto.github.io https://psychnet.graysontomas.chatgpt.site
+do
+  for updates in 0 1
+  do
+    PLAYWRIGHT_CHANNEL=chrome LIVE_PAGES=1 LIVE_UPDATES="$updates" REQUIRE_MATCHES=1 PAGES_URL="$origin/PsychNet/" npm run test:e2e -- --workers=1
+  done
+done
+```
+
+The shared test fixture permits only same-origin reads, the daily feed and approved public directories. It checks for private query text, prevents service workers from bypassing request interception and blocks all writes. The browser tests disable hosted generation in their isolated contexts to exercise local inference. Bill and outreach checks require completed downloads of the model, vocabulary and WebAssembly runtime within the app’s 22-second inference window before inspecting the output. Office changes or provider outages can require reviewing the expected results.
+
+The ChatGPT host injects a [browser protection script](https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/). Its request must also be blocked. For that host alone, the test verifies the script response, the initiating stack in the same child document, the request shape, and both Playwright and Chromium network failures before counting a confirmed block. A path match alone cannot satisfy the check. A changed script or unexplained write fails the suite. Review the evidence before changing any rule. The report includes counts without challenge values or payloads. The fixture has no effect on site visitors.
 
 The public project uses [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Publish only the contents of `out/`, including `.nojekyll`, at the root of the separate `gh-pages` branch. Keep source code on `main`. Changing `main` alone does not publish a new website. Review the output and verify the live URL after each release. To roll back, revert the relevant deployment commit on `gh-pages`.
 
