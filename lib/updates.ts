@@ -80,6 +80,8 @@ const georgiaEvidence = z.object({
   fdaExport: z.iso.date(),
   latestSubmission: z.iso.date(),
   reportDate: z.iso.date(),
+  directDatabase: z.boolean().optional(),
+  lastMonthly: z.iso.date().optional(),
   products: z.number().int().positive(),
   applications: z.number().int().positive(),
   withoutProducts: z.number().int().nonnegative(),

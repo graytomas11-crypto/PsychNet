@@ -43,6 +43,7 @@ const catalog = async () => ({
   asOf: day,
   latestSubmission: day,
   latestReport: day,
+  directDatabase: false,
   reportUrl: 'https://www.accessdata.fda.gov/',
   applications: 30000,
   products: 52000,

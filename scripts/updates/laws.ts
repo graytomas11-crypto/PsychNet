@@ -293,8 +293,22 @@ export async function checkSource(
     const earlier = previous?.conditions
     const evidence = read.conditions
     if (earlier && evidence) {
-      for (const field of ['fdaExport', 'reportDate', 'ecfr', 'usc', 'deaThrough'] as const)
+      for (const field of ['fdaExport', 'latestSubmission', 'ecfr', 'usc', 'deaThrough'] as const)
         if (evidence[field] < earlier[field]) throw Error('Older federal evidence')
+      // Compare like publications. Keep the most recent monthly observation
+      // visible when the FDA database uses a different reporting calendar.
+      const lastMonthly = earlier.directDatabase ? earlier.lastMonthly : earlier.reportDate
+      if (evidence.directDatabase) {
+        if (earlier.directDatabase && evidence.reportDate < earlier.reportDate)
+          throw Error('Older FDA data files')
+        if (lastMonthly && lastMonthly > evidence.reportDate) evidence.lastMonthly = lastMonthly
+        if (
+          (earlier.lsd.fda && !evidence.lsd.fda) ||
+          (earlier.psilocybin.fda && !evidence.psilocybin.fda)
+        )
+          throw Error('Retaining prior FDA alert pending monthly confirmation')
+      } else if (lastMonthly && evidence.reportDate < lastMonthly)
+        throw Error('Older FDA monthly report')
     }
     const digest = documentDigest(text)
     const checkedAt = new Date().toISOString()

@@ -214,6 +214,7 @@ export async function georgiaConditions(get: Read, raw: Read, screen = fdaProduc
     fdaExport: fda.asOf,
     latestSubmission: fda.latestSubmission,
     reportDate: fda.latestReport,
+    directDatabase: fda.directDatabase,
     products: fda.products,
     applications: fda.applications,
     withoutProducts: fda.missing,
@@ -235,7 +236,12 @@ export async function georgiaConditions(get: Read, raw: Read, screen = fdaProduc
       { title: 'Georgia · § 8(a) and (b), signed act', url: signed + '#page=6' },
       { title: 'Legislative Counsel · Act 476 effective dates', url: georgiaIndex + '#page=18' },
       { title: 'Drugs@FDA · application data', url: fda.url },
-      { title: 'FDA · latest monthly report checked', url: fda.reportUrl },
+      {
+        title: fda.directDatabase
+          ? 'FDA · product and submission tables'
+          : 'FDA · latest monthly report checked',
+        url: fda.reportUrl,
+      },
       {
         title: '21 CFR Part 1308 · schedules checked',
         url: ecfr + 'full/' + cfrDate + '/title-21.xml?part=1308&chapter=II',

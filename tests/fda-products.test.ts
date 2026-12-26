@@ -144,3 +144,30 @@ test('FDA month rollover checks the earlier report and accepts a new month witho
     /Missing FDA monthly/,
   )
 })
+
+test('A blocked monthly viewer requires verified FDA tables and still reports candidates', async () => {
+  const latestReport = '2026-12-18'
+  const reportUrl = 'https://www.fda.gov/drugs/drug-approvals-and-databases/drugsfda-data-files'
+  const blocked = async () => 'Access error'
+  const run = (
+    backup: (read: (name: string) => void) => Promise<{ latestReport: string; reportUrl: string }>,
+  ) => screenProducts(manifest, async () => fixture(), blocked, now, backup)
+  const direct = await run(async (read) => {
+    read('MM120')
+    return { latestReport, reportUrl }
+  })
+  assert.equal(direct.directDatabase, true)
+  assert.equal(direct.reportUrl, reportUrl)
+  assert.equal(direct.lsd, true)
+  assert.equal(direct.psilocybin, false)
+  await assert.rejects(
+    run(async () => ({ latestReport: '2026-12-17', reportUrl })),
+    /Outdated/,
+  )
+  await assert.rejects(
+    run(async () => {
+      throw Error('both failed')
+    }),
+    /both failed/,
+  )
+})

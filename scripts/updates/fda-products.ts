@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
+import { fdaDatabase } from './fda-secondary'
 
 const run = promisify(execFile)
 const day = 86400000
@@ -118,6 +119,7 @@ export async function screenProducts(
   load: (url: string) => Promise<unknown>,
   report: (url: string) => Promise<string>,
   now = Date.now(),
+  fallback?: typeof fdaDatabase,
 ) {
   const { export_date: asOf, total_records, partitions } = catalog.parse(metadata)
   const today = new Date(now).toISOString().slice(0, 10)
@@ -138,12 +140,7 @@ export async function screenProducts(
     // hosts, paths or filenames supplied by upstream data.
     const sequence = (n: number) => String(n).padStart(4, '0')
     const url =
-      root +
-      'drug-drugsfda-' +
-      sequence(index + 1) +
-      '-of-' +
-      sequence(partitions.length) +
-      '.json.zip'
+      root + 'drug-drugsfda-' + sequence(index + 1) + '-of-' + sequence(partitions.length) + '.json.zip'
     if (part.file !== url) throw Error('Unexpected FDA partition')
     const file = z
       .object({
@@ -203,30 +200,45 @@ export async function screenProducts(
 
   let latestReport = '',
     reportUrl = ''
-  const month = new Date(latestSubmission.slice(0, 7) + '-01')
-  while (month.getTime() <= now) {
-    reportUrl =
-      'https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=reportsSearch.process&rptName=0&reportSelectMonth=' +
-      (month.getUTCMonth() + 1) +
-      '&reportSelectYear=' +
-      month.getUTCFullYear()
-    const recent = monthly(await report(reportUrl), month.toISOString().slice(0, 7), read)
-    // Before its first decision the new month has a complete report header
-    // but no tbody. An empty historical month is not adequate coverage.
-    if (
-      !recent &&
-      (month.toISOString().slice(0, 7) !== today.slice(0, 7) || Number(today.slice(-2)) > 7)
-    )
-      throw Error('Empty FDA approval report')
-    if (recent > latestReport) latestReport = recent
-    month.setUTCMonth(month.getUTCMonth() + 1)
+  let directDatabase = false
+  try {
+    const month = new Date(latestSubmission.slice(0, 7) + '-01')
+    while (month.getTime() <= now) {
+      reportUrl =
+        'https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=reportsSearch.process&rptName=0&reportSelectMonth=' +
+        (month.getUTCMonth() + 1) +
+        '&reportSelectYear=' +
+        month.getUTCFullYear()
+      const recent = monthly(await report(reportUrl), month.toISOString().slice(0, 7), read)
+      // Before its first decision the new month has a complete report header
+      // but no tbody. An empty historical month is not adequate coverage.
+      if (
+        !recent &&
+        (month.toISOString().slice(0, 7) !== today.slice(0, 7) || Number(today.slice(-2)) > 7)
+      )
+        throw Error('Empty FDA approval report')
+      if (recent > latestReport) latestReport = recent
+      month.setUTCMonth(month.getUTCMonth() + 1)
+    }
+    if (latestReport < latestSubmission || latestReport > today)
+      throw Error('FDA monthly reports incomplete')
+  } catch (error) {
+    // Some networks can read the complete FDA exports but receive an HTML
+    // error from the CDER viewer. Validate the direct product and action
+    // tables instead. Never treat an error page as an empty drug list.
+    if (!fallback) throw error
+    const alternative = await fallback(read)
+    if (alternative.latestReport < latestSubmission || alternative.latestReport > today)
+      throw Error('Outdated supplemental FDA actions')
+    directDatabase = true
+    latestReport = alternative.latestReport
+    reportUrl = alternative.reportUrl
   }
-  if (latestReport < latestSubmission || latestReport > today)
-    throw Error('FDA monthly reports incomplete')
   return {
     asOf,
     latestSubmission,
     latestReport,
+    directDatabase,
     reportUrl,
     applications: applications.size,
     products,
@@ -281,6 +293,8 @@ export async function fdaProducts() {
         return JSON.parse(stdout.toString('utf8'))
       },
       async (url) => (await get(url, 3_000_000)).toString('utf8'),
+      Date.now(),
+      fdaDatabase,
     )
   } finally {
     await rm(dir, { force: true, recursive: true })

@@ -303,7 +303,20 @@ function ReviewEvidence({ source }: { source: LawSource }) {
               Drugs@FDA export dated {evidence.fdaExport} · {evidence.products.toLocaleString('en-US')}{' '}
               product rows in {evidence.applications.toLocaleString('en-US')} applications.{' '}
               {evidence.withoutProducts} applications had no product rows. Latest submission status dated{' '}
-              {evidence.latestSubmission}. Latest monthly report entry dated {evidence.reportDate}.
+              {evidence.latestSubmission}.{' '}
+              {evidence.directDatabase ? (
+                <>
+                  Monthly viewer unavailable. The FDA product and submission files were checked instead.
+                  Latest approval entry dated {evidence.reportDate}.
+                  {evidence.lastMonthly
+                    ? ' The last successful monthly reading included entries through ' +
+                      evidence.lastMonthly +
+                      '.'
+                    : ''}
+                </>
+              ) : (
+                <>Latest monthly report entry dated {evidence.reportDate}.</>
+              )}
             </p>
             <p>
               Federal Register · {evidence.deaRules} DEA rules from 2026-01-01 through{' '}
