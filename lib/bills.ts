@@ -1,3 +1,5 @@
+import { enabled, generate, modelName } from './ai/generator'
+import { generateSummary } from './ai/legislation'
 import { rank } from './ai/rank'
 import { complete } from './llm'
 import { unsafe, refusal } from './safety'
@@ -61,13 +63,15 @@ function simplify(text: string) {
 }
 export async function readBill(text: string, id?: string): Promise<Reading | { error: string }> {
   const known = bills.find((b) => b.text === text)
-  if (known)
+  if (known) {
+    const written = enabled() ? await generateSummary(known.summary, true, generate) : null
     return {
-      bullets: known.summary,
-      mode: 'Reviewed excerpt',
+      bullets: written ?? known.summary,
+      mode: written ? modelName + ' · Reviewed source' : 'Reviewed excerpt',
       url: known.url,
       status: known.status + ' · Checked ' + known.asOf,
     }
+  }
   if (unsafe(text)) return { error: refusal }
   const [meta, generated] = await Promise.all([
     id ? lookup(id) : null,
@@ -116,10 +120,22 @@ export async function readBill(text: string, id?: string): Promise<Reading | { e
     shortlist.map((item) => item.s),
   )
   const selected = order ? order.map((i) => shortlist[i]) : shortlist
-  const bullets = selected
+  const clausesToRead = selected
     .slice(0, 3)
     .sort((a, b) => a.i - b.i)
-    .map(({ s }) => simplify(s))
+    .map(({ s }) => s)
+  if (enabled() && clausesToRead.length === 3) {
+    const written = await generateSummary(clausesToRead, false, generate)
+    if (written)
+      return {
+        bullets: written,
+        mode: modelName + ' · Check against input',
+        status,
+        url: meta?.url,
+        note,
+      }
+  }
+  const bullets = clausesToRead.map(simplify)
   if (!bullets.length || bullets.some((b) => b.length > 900))
     return {
       error:

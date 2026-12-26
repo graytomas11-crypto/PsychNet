@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Search, MapPinned } from 'lucide-react'
 import states from '@/data/states.json'
@@ -11,6 +11,15 @@ const stateInfo = (code: string) => profiles.find((p) => p.code === code)
 const federal = stateInfo('US')!
 const small = ['MA', 'RI', 'NJ', 'VT', 'NH', 'CT', 'DC', 'DE', 'MD', 'HI']
 export default function MapLookup() {
+  const prefix = useId()
+  // Keep the map and its legend identical. Patterns distinguish each tier
+  // without depending on hue or on the user noticing small shifts in gray.
+  const fill = (key: string) => 'url(#' + prefix + '-' + key + ')'
+  const swatch = (key: string) => (
+    <svg className="tier-swatch" width="16" height="16" viewBox="0 0 22 22" aria-hidden="true">
+      <rect width="22" height="22" rx="2" fill={fill(key)} />
+    </svg>
+  )
   const [code, setCode] = useState('OR')
   const [zip, setZip] = useState('')
   const [issue, setIssue] = useState('')
@@ -34,6 +43,43 @@ export default function MapLookup() {
           <span className="text-sm muted">{hover || name}</span>
         </div>
         <svg className="us-map" viewBox="-5 -5 985 620" role="group" aria-label="Choose a U.S. state">
+          <defs>
+            <pattern id={prefix + '-regulated'} width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#eeeeee" />
+            </pattern>
+            <pattern id={prefix + '-enacted'} width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#bfbfbf" />
+              <rect y="3" width="8" height="2" fill="#454545" />
+            </pattern>
+            <pattern
+              id={prefix + '-municipal'}
+              width="8"
+              height="8"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(35)"
+            >
+              <rect width="8" height="8" fill="#505050" />
+              <rect width="2" height="8" fill="#bfbfbf" />
+            </pattern>
+            <pattern id={prefix + '-legislation'} width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#505050" />
+              <circle cx="4" cy="4" r="2.1" fill="#eeeeee" />
+            </pattern>
+            <pattern
+              id={prefix + '-prohibited'}
+              width="10"
+              height="10"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <rect width="10" height="10" fill="#aaaaaa" />
+              <rect x="4" width="2" height="10" fill="#383838" />
+              <rect y="4" width="10" height="2" fill="#383838" />
+            </pattern>
+            <pattern id={prefix + '-unknown'} width="8" height="8" patternUnits="userSpaceOnUse">
+              <rect width="8" height="8" fill="#303030" />
+            </pattern>
+          </defs>
           {[...states]
             .sort((a, b) => Number(a.code === code) - Number(b.code === code))
             .map((s) => {
@@ -43,7 +89,7 @@ export default function MapLookup() {
                 <g key={s.code}>
                   <path
                     d={s.d}
-                    fill={tiers[status].color}
+                    fill={fill(status)}
                     role="button"
                     tabIndex={0}
                     aria-label={s.name + ' · ' + tiers[status].title}
@@ -62,12 +108,15 @@ export default function MapLookup() {
                   >
                     <title>{s.name + ' · ' + tiers[status].title}</title>
                   </path>
+                  {selected && <path className="state-outline" d={s.d} fill="none" aria-hidden="true" />}
                   {!small.includes(s.code) && (
                     <text
                       x={s.center[0]}
                       y={s.center[1] + 5}
                       textAnchor="middle"
-                      fill={['unknown', 'legislation', 'enacted'].includes(status) ? '#1c3c34' : 'white'}
+                      className={
+                        ['regulated', 'enacted', 'prohibited'].includes(status) ? 'light-land' : ''
+                      }
                     >
                       {s.code}
                     </text>
@@ -77,9 +126,9 @@ export default function MapLookup() {
             })}
         </svg>
         <div className="legend">
-          {Object.values(tiers).map((s) => (
+          {Object.entries(tiers).map(([key, s]) => (
             <span key={s.title}>
-              <i style={{ backgroundColor: s.color }} />
+              {swatch(key)}
               {s.title}
             </span>
           ))}
@@ -138,7 +187,7 @@ export default function MapLookup() {
         <div aria-live="polite" className="mt-6 border-t border-[#dce2dc] pt-5">
           <h2>{name}</h2>
           <span className="tier">
-            <i style={{ backgroundColor: tier.color }} />
+            {swatch(profile?.tier ?? 'unknown')}
             {tier.title}
           </span>
           <p className="text-[15px] mb-4">

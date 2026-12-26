@@ -1,4 +1,5 @@
 'use client'
+import ModelControl from './ModelControl'
 import { submitRequest } from '@/lib/transport'
 import { pagesBase, livePages } from '@/lib/hosting'
 
@@ -382,6 +383,9 @@ export default function Civic() {
           <FilePenLine size={22} className="text-[#145442]" />
           {draft ? 'Review your draft' : 'Write your message'}
         </h2>
+        <div className="mb-5">
+          <ModelControl />
+        </div>
         <form hidden={!!draft} onSubmit={generate}>
           <fieldset disabled={!!pending} className="min-w-0 space-y-5">
             <label className="block">
@@ -435,8 +439,7 @@ export default function Civic() {
             </label>
             <p className="muted text-sm">
               Your name and note stay in this browser while drafting.{' '}
-              {livePages &&
-                'On-device AI matches your concern to a request and a follow-up question. Review both before sending.'}
+              {livePages && 'Review the request and follow-up question before sending.'}
               {!pagesBase &&
                 'A configured AI provider may receive the office details, topic and format.'}
             </p>
@@ -462,11 +465,13 @@ export default function Civic() {
         {draft && recipient && (
           <div className="space-y-4">
             <p className="muted text-sm">
-              {draft.mode === 'ranked'
-                ? 'On-device AI · TinyBERT'
-                : draft.mode === 'assisted'
-                  ? 'AI-assisted draft'
-                  : 'Local template'}{' '}
+              {draft.mode.startsWith('Qwen')
+                ? draft.mode
+                : draft.mode === 'ranked'
+                  ? 'On-device AI · TinyBERT'
+                  : draft.mode === 'assisted'
+                    ? 'AI-assisted draft'
+                    : 'Local template'}{' '}
               · {recipient.name}
             </p>
             {practice && (

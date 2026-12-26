@@ -1,3 +1,5 @@
+import { enabled, generate, modelName } from '../ai/generator'
+import { groundedClaims, synthesize } from '../ai/research'
 import { rank } from '../ai/rank'
 import { studies } from '../content'
 import type { Answer, Claim } from '../types'
@@ -17,12 +19,18 @@ function result(claims: Claim[], mode: string): Answer {
 }
 export async function answer(question: string): Promise<Answer> {
   if (unsafe(question)) return empty(refusal)
-  const candidates = retrieve(question)
+  const retrieved = retrieve(question)
+  const candidates = enabled() ? groundedClaims(retrieved) : retrieved
   if (!candidates.length) return empty(abstain)
   const order = await rank(
     question,
     candidates.map((c) => c.text),
   )
+  if (enabled()) {
+    const selected = order ? order.slice(0, 3).map((i) => candidates[i]) : candidates.slice(0, 3)
+    const written = await synthesize(question, selected, generate)
+    if (written) return result(written, modelName)
+  }
   if (order)
     return result(
       order.slice(0, 3).map((i) => candidates[i]),

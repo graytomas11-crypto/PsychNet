@@ -1,4 +1,5 @@
 'use client'
+import ModelControl from './ModelControl'
 import { submitRequest } from '@/lib/transport'
 import { pagesBase, livePages } from '@/lib/hosting'
 import { useState } from 'react'
@@ -45,6 +46,9 @@ export default function BillReader({ initial = bills[0].id }: { initial?: string
       <p className="muted mt-2 mb-6">
         Read a selected provision in plain English or paste text from another bill.
       </p>
+      <div className="mb-5">
+        <ModelControl />
+      </div>
       <div className="panel grid gap-8 lg:grid-cols-2">
         <form onSubmit={submit} className="min-w-0">
           <fieldset disabled={pending} className="space-y-4 min-w-0">

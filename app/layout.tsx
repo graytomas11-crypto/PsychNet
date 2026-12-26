@@ -5,7 +5,11 @@ import { Logo, Navigation } from '@/components/Navigation'
 import '@fontsource-variable/dm-sans/standard.css'
 import '@fontsource-variable/source-serif-4/standard.css'
 import '@fontsource-variable/source-serif-4/standard-italic.css'
+import '@fontsource-variable/space-grotesk/index.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
 import './globals.css'
+import './monochrome.css'
+import './inside.css'
 
 export const metadata: Metadata = {
   title: { default: 'PsychNet · Science Explorer', template: '%s · PsychNet' },

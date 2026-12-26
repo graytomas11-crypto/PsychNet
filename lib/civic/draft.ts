@@ -1,3 +1,5 @@
+import { enabled, generate, modelName } from '../ai/generator'
+import { writeRequest } from '../ai/outreach'
 import { rank } from '../ai/rank'
 import { livePages } from '../hosting'
 import { compose } from './compose'
@@ -66,7 +68,16 @@ export async function createDraft({ office, format, angle }: DraftInput, localNo
       // A model without JSON support still gets a working local draft.
     }
   }
-  if (livePages) ai = middle.safeParse(await compose({ office, format, angle }, rank, localNote)).data
+  if (enabled())
+    ai = middle.safeParse(
+      await writeRequest(
+        { angle, format, level, committee, focus: focus[angle], concern: localNote },
+        generate,
+      ),
+    ).data
+  const generated = livePages && !!ai
+  if (livePages && !generated)
+    ai = middle.safeParse(await compose({ office, format, angle }, rank, localNote)).data
   const action = {
     Local: 'host a public discussion with residents and health professionals about',
     State: 'ask for public testimony on',
@@ -85,6 +96,6 @@ export async function createDraft({ office, format, angle }: DraftInput, localNo
   return {
     subject: `${angle} and psychedelic research in ${district}`,
     body,
-    mode: ai ? (livePages ? 'ranked' : 'assisted') : 'template',
+    mode: generated ? modelName : ai ? (livePages ? 'ranked' : 'assisted') : 'template',
   }
 }

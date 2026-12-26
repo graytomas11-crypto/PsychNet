@@ -3,6 +3,9 @@ import { copyFile, mkdir, readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 
 export async function buildAI(root = 'out') {
+  await mkdir(root + '/ai/v2', { recursive: true })
+  await copyFile('node_modules/@wllama/wllama/esm/wasm/wllama.wasm', root + '/ai/v2/wllama.wasm')
+  await copyFile('node_modules/@wllama/wllama/LICENCE', root + '/ai/v2/LICENSE.txt')
   const dest = root + '/ai/v1'
   await mkdir(dest, { recursive: true })
   for (const [file, hash] of Object.entries({

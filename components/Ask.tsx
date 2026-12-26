@@ -1,4 +1,5 @@
 'use client'
+import ModelControl from './ModelControl'
 import { submitRequest } from '@/lib/transport'
 import { pagesBase, livePages } from '@/lib/hosting'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -50,18 +51,18 @@ export default function Ask({ provider }: { provider: boolean }) {
         <div className="wrap hero-inner">
           <div
             className="hero-art"
-            style={{ backgroundImage: 'url(' + pagesBase + '/field-study.png)' }}
+            style={{ backgroundImage: 'url(' + pagesBase + '/field-study-silver.png)' }}
             aria-hidden
           />
           <div className="hero-copy">
             <div className="kicker">
-              <span />
+              <span aria-hidden />
               Science Explorer
             </div>
             <h1>
-              Explore psychedelic <em>science</em>
+              Psychedelic <em>science</em>
             </h1>
-            <p>Ask a question and get answers grounded in cited research.</p>
+            <p>Ask questions. Explore compounds. Trace every answer to its source.</p>
             <form
               className="question"
               onSubmit={(e) => {
@@ -97,11 +98,7 @@ export default function Ask({ provider }: { provider: boolean }) {
                 </button>
               ))}
             </div>
-            {livePages && (
-              <small className="block mt-3 muted">
-                AI ranks cited passages on your device. Your question stays private.
-              </small>
-            )}
+            <ModelControl />
             {provider && <small>Questions may go to a model provider. Omit personal details.</small>}
           </div>
         </div>
@@ -110,7 +107,7 @@ export default function Ask({ provider }: { provider: boolean }) {
         {working && (
           <p className="mt-6" role="status">
             {livePages
-              ? 'Checking the evidence… The first AI search loads a model on this device.'
+              ? 'Checking your question against the research library…'
               : 'Searching the evidence…'}
           </p>
         )}

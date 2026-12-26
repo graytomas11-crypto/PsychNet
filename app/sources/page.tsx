@@ -35,9 +35,9 @@ export default function Sources() {
             conclusions.
           </p>
           <p>
-            Research Q&amp;A matches compounds and topic tags. An optional model can select from those
-            passages. Each answer uses the stored wording and citation links. Some questions will have no
-            match.
+            Research Q&amp;A matches compounds and topic tags to cited evidence. Generated findings use
+            reviewed phrases linked to the matching study. Questions outside this library may have no
+            supported answer.
           </p>
           <p>
             Trial participation and regulatory approval are distinct. This collection may miss newer
@@ -55,6 +55,19 @@ export default function Sources() {
             <>
               <h2 className="text-[26px] mt-7">AI and privacy</h2>
               <p>
+                Choose “Enable generative AI” to download{' '}
+                <a className="underline" href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">
+                  Qwen2.5
+                </a>{' '}
+                from Hugging Face (429 MB) and a 10 MB runtime. Both run in your browser. Use “Remove
+                model” to clear the saved model.
+              </p>
+              <p>
+                Qwen writes findings within source-specific wording limits and simplifies selected bill
+                clauses. It can also write a request and question from your issue and note. Check
+                summaries against the original text and review drafts before use.
+              </p>
+              <p>
                 On a supported device,{' '}
                 <a
                   href="https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2"
@@ -62,9 +75,9 @@ export default function Sources() {
                 >
                   TinyBERT
                 </a>{' '}
-                ranks cited passages, bill clauses and civic requests in your browser. The first use
-                loads up to 20 MB. Your questions, bill text and notes stay on this device. If the model
-                cannot load, results use local search or templates.
+                ranks cited passages, bill clauses and civic requests in your browser. The lighter
+                ranking model and runtime use up to 20 MB. Your questions, bill text and notes stay on
+                this device. If the model cannot load, results use local search or templates.
               </p>
               <p>
                 The representative finder sends a ZIP area point to the{' '}

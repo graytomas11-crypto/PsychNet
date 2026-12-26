@@ -5,13 +5,11 @@ import { ArrowUpRight, ChevronDown, LayoutGrid, List, SlidersHorizontal, Bookmar
 import Link from 'next/link'
 import Image from 'next/image'
 import { Save, useSaves } from './Saves'
-import structures from '@/data/structures.json'
 
 export type Entry = { slug: string; name: string; category: string }
 export function Structure({ slug, name }: { slug: string; name: string }) {
-  const info = structures[slug as keyof typeof structures]
   return (
-    <div className="structure" style={{ backgroundColor: info.bg, color: info.ink }}>
+    <div className="structure">
       <Image
         unoptimized
         width={240}
@@ -81,6 +79,9 @@ export default function Explorer({
         {filtered.map((e) => (
           <article className="compound" key={e.slug}>
             <Link className="compound-link" href={'/compounds/' + e.slug}>
+              <span className="plate-index" aria-hidden>
+                {String(entries.indexOf(e) + 1).padStart(2, '0')}
+              </span>
               <Structure {...e} />
               <div className="card-copy">
                 <h3>

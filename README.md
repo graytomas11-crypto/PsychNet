@@ -4,11 +4,17 @@
 
 PsychNet is a public-facing, open-source reference app for psychedelic research, U.S. psilocybin policy and individual civic outreach. It provides educational and civic information only. It does not provide medical or legal advice.
 
-The [public site](https://graytomas11-crypto.github.io/PsychNet/) runs a small neural language model on your device and looks up elected officials from public sources. Ask a question such as **MDMA for PTSD**, or enter **97201** in [Civic Action](https://graytomas11-crypto.github.io/PsychNet/civic/). Verify district boundaries and officeholders before contacting anyone. The application never sends mail or makes calls.
+The [public site](https://graytomas11-crypto.github.io/PsychNet/) offers generative AI on your device and looks up elected officials from public sources. Ask a question such as **MDMA for PTSD**, or enter **97201** in [Civic Action](https://graytomas11-crypto.github.io/PsychNet/civic/). Verify district boundaries and officeholders before contacting anyone. The application never sends mail or makes calls.
 
 ### How the live edition works
 
-- **AI and privacy.** The first supported question, custom bill or draft loads [MS MARCO TinyBERT](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2) and ONNX Runtime from the project site, about 20 MB before compression. A Web Worker runs the cross-encoder with WebAssembly SIMD. It scores question–passage pairs, ranks provisions for plain-language editing and matches a concern to a request and follow-up question. Source text, links and available wording stay constrained by the application. The model has no open-ended text generation or outbound API access. Questions, bill text, sender names and personal notes stay in the tab. If the model is unavailable, the result shows local search, simplified clauses or a template. Stored bill excerpts retain their reviewed summaries.
+Select **Enable generative AI** on [Science Explorer](https://graytomas11-crypto.github.io/PsychNet/), the [Bill simplifier](https://graytomas11-crypto.github.io/PsychNet/policy/#bills) or [Civic Action](https://graytomas11-crypto.github.io/PsychNet/civic/). Wait for **Qwen2.5** to appear before submitting. The result identifies the method actually used.
+
+- **Generative mode.** A single opt-in downloads the [Qwen2.5 0.5B Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/tree/9217f5db79a29953eb74d5343926648285ec7e67) Q4_0 file from Hugging Face (429 MB) and [wllama](https://github.com/ngxson/wllama) from the site (about 10 MB). The app verifies the model size and SHA-256 digest before running it with WebAssembly. The browser can store the file in origin-private storage. Select **Remove model** to unload it and delete its local copy. Private browsing, storage quotas, WebAssembly features, RAM and slow connections can limit availability. Reloading checks an existing local file without automatically starting another large download.
+- **Research.** [TinyBERT](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2) ranks retrieved passages. Qwen writes a finding for each using a grammar built from reviewed, compatible phrases tied to the exact study digest. The app validates all segments and source order, then attaches the original citation links. New studies need matching reviewed language in `lib/ai/evidence.ts` before generative mode can use them. Unsupported questions abstain.
+- **Bills.** The model rewrites three selected provisions using source-preserving language options. For known excerpts it starts from reviewed summaries. For custom text, three eligible clauses of at most 300 characters each and 610 combined are needed. Checks protect actors, dates and negations. Long, unsupported or unchanged outputs fall back to basic mode. Check the original text for omitted provisions. Pasted text alone cannot establish legislative status.
+- **Civic drafts.** Qwen writes the request and follow-up question using office level, issue, optional committee and the resident’s concern. The app adds recipient, district, signature and personal note locally. Check every draft before use. The app does not submit messages.
+- **Privacy and fallback.** The download host receives a file request. Prompts, bill text, names and notes stay in the browser on the public site. The lighter mode downloads up to 20 MB of ranking assets from the site. If generation fails, results can show TinyBERT, local search, simplified clauses, a reviewed excerpt or a template. These methods have different coverage and can miss important context.
 - **ZIP lookup.** The browser resolves a ZIP locally and sends area coordinates to [Census TIGERweb](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer). It matches district records to the [Congress Legislators roster](https://github.com/unitedstates/congress-legislators), [Open States](https://github.com/openstates/people) and its indexed mayor records. GitHub receives asset and public roster requests, which may reveal an approximate area or office. [GitHub Pages logs request information](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). ZIP points cannot identify a household's district reliably. Results can be partial or stale, especially after elections. Missing offices can be entered manually.
 - **Coverage and refresh.** State candidates come from the [Open States bulk roster](https://open.pluralpolicy.com/data/legislator-csv/) for all 50 states and DC. The browser checks individual live roles. A network outage can show a dated state snapshot up to 30 days old. Removed records or mismatched roles are excluded. Refresh candidate names, terms and office contacts with `npx tsx scripts/refresh-officials.ts` before release and after office changes. Review changes to `public/officials/`. Local matches require an indexed city, a matching incorporated place and a current mayor role. See `lib/civic/local.ts` for the separate municipal index refresh. Rebuild and publish after refreshing.
 - **Hosting.** GitHub Pages serves static files. The live build requires no credentials, subscription, inference service or metered backend. GitHub Pages [usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and public data service availability apply.
@@ -44,14 +50,14 @@ The legal profiles are an editorial snapshot. A municipality’s enforcement pri
 
 ## Code map
 
-- `app/` holds the Next.js App Router pages and API route handlers. All external API calls run on the server.
+- `app/` holds the Next.js App Router pages and API route handlers. Secret-bearing API calls run on the server. The public build handles model inference in the browser.
 - `components/` contains the accessible map and equivalent state picker, research question form, compound grid and list, saved profiles, source filters, bill reader and outreach editor.
 - `lib/rag/` normalizes English synonyms, matches topic tags and ranks curated passages. `lib/safety.ts` and `lib/llm.ts` implement shared safety rules and OpenAI-compatible chat completions.
 - `lib/civic/` implements the ZIP index, OpenStates adapter, directory links, draft validation and mailto builder. `lib/bills.ts` handles bill text and LegiScan metadata. `lib/brief.ts` renders linked PDFs with pdf-lib.
 - `data/` holds the reviewed library, state geometry, structures and postal indexes. `scripts/` contains the ingestion and optional PostgreSQL workflows. `schema.sql` defines nine tables and vector indexes.
 - `tests/` contains unit and HTTP handler checks, a disposable in-memory database test and the production browser suite.
 
-The interface uses React, TypeScript, Tailwind CSS, Lucide, self-hosted DM Sans and Source Serif 4. Bookmarks persist in local storage on the current device. The service has no account system, delivery queue or analytics integration.
+The interface uses React, TypeScript, Tailwind CSS, Lucide, self-hosted DM Sans, Space Grotesk, IBM Plex Mono and Source Serif 4. Bookmarks persist in local storage on the current device. The service has no account system, delivery queue or analytics integration.
 
 ## Optional configuration
 
@@ -139,6 +145,12 @@ npm run build:live
 LIVE_PAGES=1 PAGES_URL=http://127.0.0.1:3456/PsychNet/ npm run test:e2e
 ```
 
+To include the full generative smoke test in a clean Chrome profile, add `LIVE_GENERATION=1`. This explicitly downloads and runs the real model. The browser test checks generation, exact source URLs, the refusal path, three bill bullets, a personalized unsent draft, and model removal. If local storage is available it also checks cache reuse after reload.
+
+```sh
+PLAYWRIGHT_CHANNEL=chrome LIVE_GENERATION=1 LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e
+```
+
 The live checks permit read-only requests to specific Census and public roster URLs. They exercise real inference, citations, a representative lookup, draft creation, a blocked model and unavailable directories. They also check for unexpected network requests. After publishing, verify the public deployment with `LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e`. Office changes or provider outages can require reviewing the expected results.
 
 The public project uses [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Publish only the contents of `out/`, including `.nojekyll`, at the root of the separate `gh-pages` branch. Keep source code on `main`. Changing `main` alone does not publish a new website. Review the output and verify the live URL after each release. To roll back, revert the relevant deployment commit on `gh-pages`.
@@ -155,8 +167,9 @@ Original project code is under the [MIT license](LICENSE). See the [bundled thir
 
 - [GeoNames postal data](https://www.geonames.org/) was filtered and rearranged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - U.S. boundaries use a simplified Albers projection derived from [U.S. Atlas](https://github.com/topojson/us-atlas) and U.S. Census data. The [license notice](data/us-atlas-LICENSE.txt) is included.
-- Molecular diagrams were rendered with RDKit from [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) structure records linked in `data/structures.json`. The decorative [botanical illustration](public/field-study.png) was generated with the built-in imagegen tool using [this prompt](ARTWORK.md). It is unsuitable for species identification.
+- Molecular diagrams were rendered with RDKit from [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) structure records linked in `data/structures.json`. The decorative [botanical illustration](public/field-study-silver.png) was generated with the built-in imagegen tool using [this prompt](ARTWORK.md). It is unsuitable for species identification.
 - Fontsource distributes both fonts under the SIL Open Font License. Lucide and other packages retain their respective licenses.
 
 - The [TinyBERT checkpoint and vocabulary](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2/tree/81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc) use the [Apache 2.0 license](data/ai/LICENSE). The build verifies both assets. The ONNX file is the original quantized `model_qint8_arm64.onnx` renamed to `tinybert.onnx`. ONNX Runtime Web uses the [MIT license](data/ai/onnxruntime-LICENSE).
 - The public state and city indexes are derived from [Open States People](https://github.com/openstates/people) under CC0.
+- Qwen model weights are downloaded directly from the [upstream model repository](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF). The repository distributes the inference code and model identifier. The original weights remain on Hugging Face.
