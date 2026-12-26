@@ -246,6 +246,83 @@ function Guidance({ guide, slug }: { guide: NonNullable<LawSource['guide']>; slu
   )
 }
 
+function ReviewEvidence({ source }: { source: LawSource }) {
+  const evidence = source.conditions
+  const links = source.citations
+  if (!links?.length) return null
+  const current =
+    source.status !== 'stale' && source.status !== 'unavailable' && !outdated(source.checkedAt)
+  const triggers = [
+    ['lsd', '§ 2 · Lysergide tartrate', '§ 8(a)'],
+    ['psilocybin', '§ 3 · Crystalline polymorph psilocybin', '§ 8(b)'],
+  ] as const
+  return (
+    <div className="law-evidence">
+      {evidence && (
+        <>
+          <div className="condition-checks">
+            {triggers.map(([key, name, section]) => {
+              const result = evidence[key]
+              const review = result.fda || result.dea || result.schedule
+              return (
+                <section key={key} className="condition" aria-label={name}>
+                  <h4>{name}</h4>
+                  <p>
+                    {section} ·{' '}
+                    {!current
+                      ? 'Last known check'
+                      : review
+                        ? 'Possible match needs review'
+                        : 'No effective date verified'}
+                  </p>
+                  <dl>
+                    <dt>FDA</dt>
+                    <dd>{result.fda ? 'Candidate name found' : 'No candidate name found'}</dd>
+                    <dt>DEA</dt>
+                    <dd>{result.dea ? 'Possible matching rule' : 'No matching rule found'}</dd>
+                    <dt>Schedules</dt>
+                    <dd>{result.schedule ? 'Listing needs review' : 'Parent substance only'}</dd>
+                  </dl>
+                </section>
+              )
+            })}
+          </div>
+          <div className="feed-note">
+            A parent listing or a pending application cannot establish that a product qualifies. The
+            screen can miss names and recent actions.
+          </div>
+        </>
+      )}
+      <details className="law-records">
+        <summary>
+          {current ? 'Sources and scope' : 'Previous sources and scope'} · {links.length} records
+        </summary>
+        {evidence && (
+          <div className="feed-note">
+            <p>
+              Drugs@FDA export dated {evidence.fdaExport} · {evidence.products.toLocaleString('en-US')}{' '}
+              product rows in {evidence.applications.toLocaleString('en-US')} applications.{' '}
+              {evidence.withoutProducts} applications had no product rows. Latest submission status dated{' '}
+              {evidence.latestSubmission}. Latest monthly report entry dated {evidence.reportDate}.
+            </p>
+            <p>
+              Federal Register · {evidence.deaRules} DEA rules from 2026-01-01 through{' '}
+              {evidence.deaThrough}. Federal schedules through {evidence.ecfr}. U.S. Code through{' '}
+              {evidence.usc}
+              {evidence.exception ? ' excluding ' + evidence.exception : ''}.
+            </p>
+          </div>
+        )}
+        <div className="law-references">
+          {links.map((record) => (
+            <div key={record.url}>{ext(record.url, record.title)}</div>
+          ))}
+        </div>
+      </details>
+    </div>
+  )
+}
+
 function SectionComparison({ source }: { source: LawSource }) {
   const v = source.verification
   if (!v) return null
@@ -328,7 +405,12 @@ function Laws({
                 {state.sources.filter(keep).map((r, index) => {
                   const matched = r.matches.filter((s) => !slug || slug === s)
                   return (
-                    <div key={index} className="law-source" data-verification={r.verification?.result}>
+                    <div
+                      key={r.resolver ?? index}
+                      className="law-source"
+                      data-verification={r.verification?.result}
+                      data-monitor={r.resolver}
+                    >
                       <h3>{ext(r.url, r.title)}</h3>
                       <div className="feed-note">
                         {stamp(r)}
@@ -336,6 +418,7 @@ function Laws({
                       </div>
                       <SectionComparison source={r} />
                       {r.note && <div className="feed-note">{r.note}</div>}
+                      <ReviewEvidence source={r} />
                       {r.related && (
                         <div className="feed-note related-source">
                           Related source · {ext(r.related.url, r.related.title)}

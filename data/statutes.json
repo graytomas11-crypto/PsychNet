@@ -164,22 +164,22 @@
   "GA": [
     {
       "anchor": "psiloc",
-      "kind": "edition",
+      "kind": "code",
       "title": "Georgia Code · Title 16, 2025 supplement",
       "url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t16-ch12-17-%28v14b%29-pdf.pdf",
-      "note": "2025 supplement. See the separately monitored 2026 amendment. Later revisions may apply."
+      "resolver": "GACODE"
     },
     {
       "title": "Georgia · HB 382 (2026) · § 16-13-25 amendment",
       "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download",
-      "kind": "enactment",
+      "kind": "code",
       "anchor": "psilocybin",
       "requires": [
         "16-13-25",
         "lysergic acid diethylamide",
         "section 8."
       ],
-      "note": "Sections 2 and 3 have conditions in section 8. This check does not establish whether those conditions have been met."
+      "resolver": "GA382"
     }
   ],
   "HI": [
@@ -469,10 +469,10 @@
   "NM": [
     {
       "anchor": "psiloc",
-      "kind": "enactment",
+      "kind": "code",
       "title": "New Mexico Medical Psilocybin Act",
       "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0219.pdf",
-      "note": "Original enactment, including the schedule amendment. See the separately monitored implementation rule. Check the current statute for later changes."
+      "resolver": "NM219"
     },
     {
       "title": "New Mexico Department of Health · 7.35.3 NMAC · Medical psilocybin program",

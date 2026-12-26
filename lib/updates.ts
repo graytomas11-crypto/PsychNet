@@ -72,6 +72,24 @@ const verification = z.object({
   result: z.enum(['match', 'different', 'official-only', 'copy-only']),
 })
 export type Verification = z.infer<typeof verification>
+// These are review signals. The monitor never infers an effective date.
+const signals = z.object({ fda: z.boolean(), dea: z.boolean(), schedule: z.boolean() })
+const georgiaEvidence = z.object({
+  lsd: signals,
+  psilocybin: signals,
+  fdaExport: z.iso.date(),
+  latestSubmission: z.iso.date(),
+  reportDate: z.iso.date(),
+  products: z.number().int().positive(),
+  applications: z.number().int().positive(),
+  withoutProducts: z.number().int().nonnegative(),
+  deaRules: z.number().int().positive(),
+  deaThrough: z.iso.date(),
+  ecfr: z.iso.date(),
+  usc: z.iso.date(),
+  exception: z.string().max(120).optional(),
+})
+export type GeorgiaEvidence = z.infer<typeof georgiaEvidence>
 const laws = z.object({
   checkedAt: time,
   states: z.record(
@@ -97,6 +115,13 @@ const laws = z.object({
                 terms: z.record(slug, z.string()).optional(),
               })
               .optional(),
+            retryable: z.boolean().optional(),
+            citations: z
+              .array(z.object({ title: z.string().min(1).max(220), url }))
+              .min(1)
+              .max(16)
+              .optional(),
+            conditions: georgiaEvidence.optional(),
             resolver: z
               .string()
               .regex(/^[A-Z0-9]{2,12}$/)
@@ -150,6 +175,16 @@ export function parseUpdates(raw: unknown) {
   for (const code of allStates) {
     if (!item.laws.states[code]?.sources.length || !item.bills.states[code])
       throw Error('Missing state ' + code)
+  }
+  for (const source of item.laws.states.GA.sources) {
+    if (source.resolver !== 'GA382' || source.status !== 'ok') continue
+    const evidence = source.conditions
+    if (
+      !evidence ||
+      !source.citations?.length ||
+      [evidence.lsd, evidence.psilocybin].some((s) => s.fda || s.dea || s.schedule)
+    )
+      throw Error('Inconsistent Georgia review status')
   }
   for (const name of slugs) if (!item.research.compounds[name]) throw Error('Missing compound ' + name)
   for (const feed of feeds) {

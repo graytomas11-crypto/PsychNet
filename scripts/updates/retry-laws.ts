@@ -18,7 +18,12 @@ const registry: Record<string, Source[]> = statutes
 const file = 'public/updates/laws.json'
 type Page = Feed['states'][string]['sources'][number]
 function needsRead(page: Page) {
-  return !page.checkedAt || page.status === 'stale' || page.status === 'unavailable'
+  return (
+    Boolean(page.retryable) ||
+    !page.checkedAt ||
+    page.status === 'stale' ||
+    page.status === 'unavailable'
+  )
 }
 function pendingCheck(p: Page) {
   return needsRead(p) || Boolean(p.guide && needsRead(p.guide))

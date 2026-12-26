@@ -229,3 +229,38 @@ test('Primary law sources, edition notes and agency guide matches stay separate'
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   }
 })
+
+test('Georgia conditions and New Mexico session checks show their evidence on mobile', async ({
+  page,
+}) => {
+  if (process.env.LIVE_PAGES === '1' && !live) await page.route(dailyURL, (r) => r.abort())
+  await page.setViewportSize({ width: 320, height: 740 })
+  await page.goto(route + '?view=laws&state=GA')
+  const watch = page.locator('.watch')
+  await expect(watch).toHaveAttribute('data-origin', live ? 'daily' : 'bundled')
+  const monitor = watch.locator('[data-monitor="GA382"]')
+  await expect(monitor).toContainText('July 1, 2026')
+  await expect(monitor.locator('.condition')).toHaveCount(2)
+  await expect(monitor.locator('.condition').first()).toContainText('Lysergide tartrate')
+  await expect(monitor.locator('.condition').last()).toContainText('Crystalline polymorph psilocybin')
+  for (const [key, expected] of [
+    ['GACODE', 8],
+    ['GA382', 8],
+    ['NM219', 7],
+  ] as const) {
+    if (key === 'NM219') await watch.getByRole('combobox', { name: 'Jurisdiction' }).selectOption('NM')
+    const source = watch.locator('[data-monitor="' + key + '"]')
+    await source.locator('summary').click()
+    const refs = source.locator('.law-references a')
+    expect(await refs.count()).toBeGreaterThanOrEqual(expected)
+    await expect(refs.first()).toBeVisible()
+    expect(
+      (await refs.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')))).every((url) =>
+        url?.startsWith('https://'),
+      ),
+    ).toBe(true)
+    if (key === 'GA382') await expect(source.locator('details')).toContainText('Drugs@FDA')
+    if (key === 'NM219') await expect(source).toContainText('special session')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  }
+})

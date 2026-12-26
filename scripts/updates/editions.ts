@@ -1,3 +1,7 @@
+import { newMexico } from './new-mexico'
+import { georgiaCode } from './georgia-code'
+import { georgiaConditions } from './georgia-conditions'
+import type { GeorgiaEvidence } from '../../lib/updates'
 import { california } from './california'
 import { mississippi } from './mississippi'
 import { rule } from './rules'
@@ -9,6 +13,9 @@ export type Edition = Link & {
   related?: Link
   note?: string
   partial?: boolean
+  citations?: Link[]
+  conditions?: GeorgiaEvidence
+  retryable?: boolean
 }
 type Read = (url: string) => Promise<string>
 type Clean = (html: Buffer) => string
@@ -29,6 +36,9 @@ export async function resolveEdition(
   raw: Read,
   clean: Clean,
 ): Promise<Edition> {
+  if (id === 'NM219') return newMexico(get, raw)
+  if (id === 'GACODE') return georgiaCode(get, raw)
+  if (id === 'GA382') return georgiaConditions(get, raw)
   if (id === 'CA1' || id === 'CA3') return california(id === 'CA1' ? '11054' : '11056', get)
   if (['IN1', 'IN3', 'TN1', 'TN3'].includes(id)) return rule(id, get, raw, clean)
   if (['MS1', 'MS3', 'MSP'].includes(id)) return mississippi(id, get, raw, clean)

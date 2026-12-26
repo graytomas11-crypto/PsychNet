@@ -33,6 +33,9 @@ type Page = Pick<Source, 'title' | 'url'> & {
   terms?: Record<string, string>
   note?: string
   verification?: Verification
+  conditions?: Edition['conditions']
+  citations?: Link[]
+  retryable?: boolean
   resolver?: string
   edition?: string
   guide?: Page
@@ -159,6 +162,9 @@ function reuse(read: (url: string) => Promise<string>) {
   return (url: string) => {
     if (
       ![
+        'www.legis.ga.gov',
+        'gov.georgia.gov',
+        'www.nmhealth.org',
         'www.pharmacy.ca.gov',
         's3.amazonaws.com',
         'drxya2s1hkmtl.cloudfront.net',
@@ -284,6 +290,12 @@ export async function checkSource(
     )
       throw Error('Expected text absent')
     const terms = matchedTerms(text)
+    const earlier = previous?.conditions
+    const evidence = read.conditions
+    if (earlier && evidence) {
+      for (const field of ['fdaExport', 'reportDate', 'ecfr', 'usc', 'deaThrough'] as const)
+        if (evidence[field] < earlier[field]) throw Error('Older federal evidence')
+    }
     const digest = documentDigest(text)
     const checkedAt = new Date().toISOString()
     const comparable = previous?.digest?.startsWith('v1:')
@@ -299,6 +311,9 @@ export async function checkSource(
       resolver,
       edition: read.edition,
       related: read.related ?? source.related,
+      citations: read.citations,
+      conditions: read.conditions,
+      retryable: read.retryable,
       digest,
       checkedAt,
       changedAt,
