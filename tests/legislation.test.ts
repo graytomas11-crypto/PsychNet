@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import bills from '../data/bills.json'
 import { generateSummary } from '../lib/ai/legislation'
 import { unsafe } from '../lib/safety'
+import { schemaFor } from '../lib/ai/generator'
 
 const clauses = [
   'The department shall report annually.',
@@ -24,21 +25,11 @@ test('all four vetted excerpts allow varied, bounded prose with the safety filte
         true,
         async (instruction, payload, grammar, limit) => {
           assert.match(instruction, /exceptions/)
-          assert.equal(limit, 210)
+          assert.equal(limit, 320)
           assert.ok(!unsafe(payload))
-          const lines = grammar.split('\n')
-          assert.equal(lines.length, 4)
-          assert.match(lines[0], /REFUSE/)
-          // Fixtures exercise the boundaries of the constrained language. The
-          // actual model is tested separately with the browser inference engine.
-          return lines
-            .slice(1)
-            .map((line) =>
-              [...line.matchAll(/\(([^()]+)\)/g)]
-                .map((match) => JSON.parse(match[1].split(' | ').at(end)!))
-                .join(''),
-            )
-            .join('\n')
+          assert.equal(grammar.kind, 'bill')
+          assert.equal(grammar.rows.length, 3)
+          return grammar.rows.map((line) => line.map((opts) => opts.at(end)).join('')).join('\n')
         },
       )
       assert.ok(result)
@@ -115,8 +106,9 @@ test('rejects untrusted instructions and handles grammar delimiters as data', as
   const valid = [...example.slice(0, 2), literal]
   assert.deepEqual(
     await generateSummary([...clauses.slice(0, 2), literal], false, async (_s, _p, grammar) => {
-      assert.equal(grammar.split('\n').length, 4)
-      assert.ok(grammar.includes(JSON.stringify(literal)))
+      assert.equal(grammar.kind, 'bill')
+      assert.ok(!JSON.stringify(schemaFor(grammar)).includes('label reads'))
+      assert.ok(!_p.includes('label reads'))
       return valid.join('\n')
     }),
     valid,

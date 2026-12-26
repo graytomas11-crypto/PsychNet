@@ -783,6 +783,233 @@ const passages: Array<[string, string, string[][]]> = [
       ['as possible psychological harms.', 'among potential psychological risks.'],
     ],
   ],
+  [
+    '32896230',
+    'Ayahuasca is a plant preparation with roots in Indigenous Amazonian traditions. An analysis of 102 samples found that concentrations of active compounds varied.',
+    [
+      [
+        'Ayahuasca is a plant preparation rooted in Indigenous Amazonian traditions.',
+        'Ayahuasca has a history as a botanical preparation in Indigenous Amazonian communities.',
+      ],
+      [
+        'Chemical analysis of 102 samples showed that concentrations of active compounds varied.',
+        'Researchers measured varying concentrations of active compounds across 102 samples.',
+      ],
+    ],
+  ],
+  [
+    '29903051',
+    'In a randomized trial of 29 people with treatment-resistant depression, 64% in the ayahuasca group and 27% in the placebo group met the response criterion at one week. The study did not establish lasting benefit.',
+    [
+      [
+        'In a trial of 29 people with treatment-resistant depression,',
+        'A randomized study of 29 people with treatment-resistant depression found that',
+      ],
+      [
+        '64% of the ayahuasca group and 27% of the placebo group met the study’s response threshold at one week.',
+        'the one-week response rate was 64% with ayahuasca and 27% with placebo.',
+      ],
+      ['Longer-term benefits remain uncertain.', 'The short study did not establish lasting benefit.'],
+    ],
+  ],
+  [
+    '29903051',
+    'In the 29-person ayahuasca trial for treatment-resistant depression, the groups did not differ significantly in remission at seven days. A response can mean improvement without remission.',
+    [
+      [
+        'In a 29-person trial of ayahuasca for treatment-resistant depression,',
+        'In a placebo-controlled ayahuasca trial involving 29 people with treatment-resistant depression,',
+      ],
+      [
+        'the difference in remission rates at day seven was not statistically significant.',
+        'researchers found no statistically significant difference in remission after one week.',
+      ],
+      ['Symptoms can improve without reaching remission.'],
+    ],
+  ],
+  [
+    '32638916',
+    'In ayahuasca, monoamine oxidase inhibitors (MAOIs) can slow the breakdown of DMT. A review of 16 papers found too little evidence to establish whether the compounds have synergistic effects.',
+    [
+      [
+        'In ayahuasca, monoamine oxidase inhibitors (MAOIs) can slow DMT breakdown.',
+        'Ayahuasca can contain monoamine oxidase inhibitors (MAOIs) that slow the breakdown of DMT.',
+      ],
+      [
+        'A review of 16 papers could not establish whether the compounds act synergistically.',
+        'A review of 16 papers left it unclear whether the combined effect exceeds the sum of the individual effects.',
+      ],
+    ],
+  ],
+  [
+    '35301934',
+    'A review of controlled ayahuasca trials identified nausea, vomiting, headaches and temporary cardiovascular changes among common side effects. These small studies cannot rule out rare harms.',
+    [
+      [
+        'A review of controlled ayahuasca trials identified',
+        'In controlled ayahuasca studies, a safety review listed',
+      ],
+      [
+        'nausea, vomiting, headache and temporary cardiovascular changes among common side effects.',
+        'headache, nausea, vomiting and temporary cardiovascular changes among common adverse events.',
+      ],
+      ['The studies were too small to rule out rare harms.'],
+    ],
+  ],
+  [
+    '9924842',
+    'A paper on drug interactions warns that ayahuasca and SSRI antidepressants together could cause severe serotonin toxicity. The paper gives no estimate of its frequency.',
+    [
+      ['A paper on drug interactions warns that', 'An analysis of potential interactions cautions that'],
+      [
+        'combining ayahuasca with an SSRI antidepressant could cause severe serotonin toxicity.',
+        'ayahuasca and SSRI antidepressants together may lead to severe serotonin toxicity.',
+      ],
+      ['The authors did not estimate the frequency of this interaction.'],
+    ],
+  ],
+  [
+    '42838215',
+    '5-MeO-DMT and N,N-DMT are different tryptamines. A systematic review found differences in receptor activity, how the body handles them and the experiences people report.',
+    [
+      [
+        '5-MeO-DMT and N,N-DMT are distinct tryptamines.',
+        'N,N-DMT and 5-MeO-DMT are different tryptamine compounds.',
+      ],
+      [
+        'A systematic review found differences in receptor activity, processing in the body and reported experiences.',
+        'A review found that they differ in receptor activity, how the body handles them and the experiences people describe.',
+      ],
+    ],
+  ],
+  [
+    '41879760',
+    'In a phase 2b trial of 81 adults with treatment-resistant depression, scores at day eight improved by 15.5 points more with GH001, a 5-MeO-DMT formulation, than with placebo. Only the first week was placebo-controlled.',
+    [
+      [
+        'In a phase 2b trial of 81 adults with treatment-resistant depression,',
+        'In a randomized phase 2b study of 81 adults with treatment-resistant depression,',
+      ],
+      [
+        'depression scores improved by 15.5 points more with GH001 (5-MeO-DMT) than with placebo by day eight.',
+        'the day-eight improvement in depression scores was 15.5 points greater with GH001 (5-MeO-DMT) than with placebo.',
+      ],
+      ['The placebo comparison lasted one week.', 'Only the first week was placebo-controlled.'],
+    ],
+  ],
+  [
+    '42931733',
+    'A phase 2b trial in 193 adults with treatment-resistant depression found greater improvement at day 29 in two 5-MeO-DMT groups than in a lower-exposure comparison group. All three groups received psychological support and 5-MeO-DMT.',
+    [
+      [
+        'In a 193-person trial of 5-MeO-DMT for treatment-resistant depression,',
+        'In a trial involving 193 adults with treatment-resistant depression,',
+      ],
+      [
+        'two 5-MeO-DMT groups showed greater improvement at day 29 than a group receiving less of the same drug.',
+        'depression scores at day 29 improved more in two 5-MeO-DMT groups than in a group receiving less of the same drug.',
+      ],
+      ['All three groups received psychological support.'],
+    ],
+  ],
+  [
+    '42931733',
+    'In a trial of 193 adults with treatment-resistant depression, 73% to 85% of participants across the three 5-MeO-DMT groups reported adverse events. Most events were mild or moderate, and all groups received the drug.',
+    [
+      [
+        'In a 193-person trial of 5-MeO-DMT for treatment-resistant depression,',
+        'In a 5-MeO-DMT trial involving 193 adults with treatment-resistant depression,',
+      ],
+      [
+        'adverse event rates ranged from 73% to 85% across the three groups.',
+        '73% to 85% of participants in each group reported adverse events.',
+      ],
+      ['Most events were mild or moderate. Every group received the drug.'],
+    ],
+  ],
+  [
+    '35149998',
+    '5-MeO-DMT activates the serotonin receptors 5-HT1A and 5-HT2A. It binds more strongly to 5-HT1A. Reported effects include changes in how people perceive sound and time.',
+    [
+      [
+        '5-MeO-DMT activates serotonin receptors 5-HT1A and 5-HT2A,',
+        'The tryptamine 5-MeO-DMT acts at 5-HT1A and 5-HT2A serotonin receptors,',
+      ],
+      ['with stronger binding to 5-HT1A.', 'with greater affinity for 5-HT1A.'],
+      ['People have reported changes in their perception of sound and time.'],
+    ],
+  ],
+  [
+    '20942780',
+    'Monoamine oxidase A inhibitors can interfere with the breakdown of 5-MeO-DMT. A pharmacology review warns of possible serotonin toxicity with this interaction.',
+    [
+      [
+        'Monoamine oxidase A inhibitors can slow the breakdown of 5-MeO-DMT.',
+        'The body can break down 5-MeO-DMT more slowly in the presence of monoamine oxidase A inhibitors.',
+      ],
+      [
+        'A pharmacology review warns that this interaction may cause serotonin toxicity.',
+        'A review identified serotonin toxicity as a possible risk of this interaction.',
+      ],
+    ],
+  ],
+  [
+    'fda-spravato-2026',
+    'The FDA guide lists contraindications to Spravato (esketamine) including aneurysmal vascular disease, arteriovenous malformation and a history of bleeding in the brain.',
+    [
+      [
+        'The FDA medication guide for Spravato (esketamine) lists',
+        'For Spravato (esketamine), the FDA identifies',
+      ],
+      [
+        'aneurysmal vascular disease, arteriovenous malformation and prior bleeding in the brain as contraindications.',
+        'arteriovenous malformation, a history of bleeding in the brain and aneurysmal vascular disease among the contraindications.',
+      ],
+    ],
+  ],
+  [
+    '40601310',
+    'A trial analysis of 378 adults with treatment-resistant depression found 5.1 and 6.8 points more improvement in depression scores at day 28 in the two esketamine groups than with placebo. The study tested nasal spray without an oral antidepressant.',
+    [
+      [
+        'In a trial analysis of 378 adults with treatment-resistant depression,',
+        'Among 378 adults included in an analysis of treatment-resistant depression,',
+      ],
+      [
+        'depression scores improved by 5.1 and 6.8 points more in the two esketamine groups than with placebo by day 28.',
+        'the two esketamine groups showed 5.1 and 6.8 points more improvement in depression scores than placebo at day 28.',
+      ],
+      ['The trial tested esketamine nasal spray without an oral antidepressant.'],
+    ],
+  ],
+  [
+    '40601310',
+    'In a trial of esketamine nasal spray for treatment-resistant depression, common adverse events included nausea, dissociation, dizziness and headache.',
+    [
+      [
+        'In a trial of esketamine nasal spray for treatment-resistant depression,',
+        'In a study of esketamine nasal spray for treatment-resistant depression,',
+      ],
+      [
+        'nausea, dissociation, dizziness and headache were common adverse events.',
+        'common adverse events included dizziness, headache, nausea and dissociation.',
+      ],
+    ],
+  ],
+  [
+    'fda-spravato-2025',
+    'Esketamine is the S form of ketamine. Racemic ketamine contains both mirror-image forms. Esketamine blocks NMDA receptors, but how it improves depression remains unclear.',
+    [
+      [
+        'Esketamine is the S form of ketamine. Racemic ketamine contains both mirror-image forms.',
+        'Racemic ketamine contains two mirror-image forms. Esketamine is the S form.',
+      ],
+      [
+        'Esketamine blocks NMDA receptors, but its antidepressant mechanism remains uncertain.',
+        'Esketamine blocks NMDA receptors. How it improves depression remains unclear.',
+      ],
+    ],
+  ],
 ]
 
 export function phrasing(id: string, text: string): string[][] | undefined {

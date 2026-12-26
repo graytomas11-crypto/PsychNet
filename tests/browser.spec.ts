@@ -24,6 +24,7 @@ const test = base.extend({
   page: async ({ page, baseURL, context }, runTest) => {
     const errors = new Set<string>()
     page.on('pageerror', (error) => errors.add(new URL(page.url()).pathname + ' — ' + error.message))
+    if (live) await page.addInitScript(() => localStorage.setItem('psychnet.hosted.v1', 'off'))
     if (pages && baseURL) {
       const origin = new URL(baseURL).origin
       await context.route(/^https?:/, async (route) => {
@@ -105,6 +106,19 @@ test('compound class, layout, bookmarks across reload, dossier and PDF', async (
   await page.getByRole('button', { name: /Save.* LSD/ }).click()
   await page.getByRole('link', { name: /Saved/ }).click()
   await expect(page.getByText('No saved compounds yet')).toBeVisible()
+})
+
+test('expanded profiles have distinct evidence and printable references', async ({ page }) => {
+  for (const [slug, label] of [
+    ['ayahuasca', 'Ayahuasca'],
+    ['5-meo-dmt', '5-MeO-DMT'],
+    ['esketamine', 'Esketamine'],
+  ]) {
+    await visit(page, '/compounds/' + slug)
+    await expect(page.locator('h1')).toContainText(label)
+    await expect(page.locator('a.cite').first()).toBeVisible()
+    await checkDownload(page, 'PsychNet-' + slug + '.pdf')
+  }
 })
 
 test('map by pointer and keyboard, fallback state, ZIP and policy export', async ({ page }) => {
@@ -209,7 +223,13 @@ test('sources filter by topic, ID and document type', async ({ page }) => {
   await expect(page.locator('article')).toHaveCount(1)
   await page.getByLabel('Search sources').fill('')
   await page.getByLabel('Source type').selectOption('regulatory')
-  await expect(page.locator('article')).toHaveCount(3)
+  await expect(page.locator('article')).toHaveCount(4)
+  await expect(
+    page
+      .locator('article h3')
+      .filter({ hasText: /Spravato/i })
+      .first(),
+  ).toBeVisible()
 })
 const paths = [
   '/',

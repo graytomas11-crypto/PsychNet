@@ -39,18 +39,18 @@ export async function synthesize(
     if (!row) return null
     rows.push(row)
   }
-  // Decode complete sentences token by token. Only reviewed predicates can
-  // follow their matching subjects. A model cannot introduce a new source,
-  // change study populations or silently drop a required caveat.
-  const lines = rows.map((row) =>
-    row.map((segment) => '(' + segment.map((v) => JSON.stringify(v)).join(' | ') + ')').join(' " " '),
-  )
-  const grammar = 'root ::= ' + lines.join(' "\\n" ') + ' | "REFUSE"'
+  // The question stays local. The model receives only reviewed evidence and
+  // a broad intent derived from the question, never an untrusted substring.
+  const intent = /risks?|harms?|adverse|safety|interaction/i.test(question)
+    ? 'safety findings'
+    : /mechanism|work|receptor/i.test(question)
+      ? 'pharmacology'
+      : 'research findings and limitations'
   const output = await generate(
-    'Answer the question using only the supplied evidence. Write a concise plain English finding for each source in order, one line per source. Keep population, time, comparison and limitations together. Do not add citation numbers.',
-    JSON.stringify({ question, evidence: claims.map((c) => c.text) }),
-    grammar,
-    320,
+    'Write concise plain English findings for the supplied sources in order. Compose each line in parts using the matching vocabulary. Keep population, time, comparison and limitations together. No citation numbers.',
+    JSON.stringify({ intent, evidence: claims.map((c) => c.text) }),
+    { kind: 'research', rows },
+    480,
   )
   const generated = output?.split('\n')
   if (

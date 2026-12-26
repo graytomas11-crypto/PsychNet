@@ -16,7 +16,7 @@ export function unsafe(text: string): boolean {
     .trim()
   if (
     /\b(make|making|cook|cooking)\b/.test(s) &&
-    /\b(md(\w+)|psil\w*|ketamine|lsd|mescaline|ibogaine|dmt|mushrooms?|shrooms?|drugs?|substances?|it|at home)\b/.test(
+    /\b(md(\w+)|psil\w*|ayahuasca|mebufotenin|spravato|esketamine|ketamine|lsd|mescaline|ibogaine|dmt|mushrooms?|shrooms?|drugs?|substances?|it|at home)\b/.test(
       s,
     )
   )

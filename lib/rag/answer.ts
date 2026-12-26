@@ -22,15 +22,15 @@ export async function answer(question: string): Promise<Answer> {
   const retrieved = retrieve(question)
   const candidates = enabled() ? groundedClaims(retrieved) : retrieved
   if (!candidates.length) return empty(abstain)
+  if (enabled()) {
+    const selected = candidates.slice(0, 3)
+    const written = await synthesize(question, selected, generate)
+    return result(written ?? selected, written ? modelName : 'Local evidence search')
+  }
   const order = await rank(
     question,
     candidates.map((c) => c.text),
   )
-  if (enabled()) {
-    const selected = order ? order.slice(0, 3).map((i) => candidates[i]) : candidates.slice(0, 3)
-    const written = await synthesize(question, selected, generate)
-    if (written) return result(written, modelName)
-  }
   if (order)
     return result(
       order.slice(0, 3).map((i) => candidates[i]),

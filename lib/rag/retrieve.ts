@@ -6,7 +6,14 @@ const normalize = (s: string) =>
     .toLowerCase()
     .replace(/post[ -]?traumatic stress disorder/g, 'ptsd')
     .replace(/magic mushrooms?|shrooms?/g, 'psilocybin')
-    .replace(/dimethyltryptamine/g, 'dmt')
+    // Keep 5-MeO-DMT distinct from N,N-DMT when punctuation is stripped.
+    .replace(/[‐‑–]/g, '-')
+    .replace(
+      /\b(?:5[\s-]*(?:meo|methoxy)[\s-]*(?:n\s*,\s*n[\s-]*)?(?:dimethyltryptamine|dmt)|mebufotenin)\b/g,
+      '5meodmt',
+    )
+    .replace(/\b(?:n\s*,\s*n[\s-]*)?(?:dimethyltryptamine|dmt)\b/g, 'dmt')
+    .replace(/\bspravato\b/g, 'esketamine')
     .replace(/lysergic acid diethylamide/g, 'lsd')
     .replace(/\b(ecstasy|molly)\b/g, 'mdma')
     .replace(/\bdepressive\b/g, 'depression')
@@ -24,7 +31,7 @@ const normalize = (s: string) =>
 const words = (s: string) =>
   normalize(s)
     .split(/ +/)
-    .map((w) => (w.length > 4 ? w.replace(/s$/, '') : w))
+    .map((w) => (w === '5meodmt' ? '5-meo-dmt' : w.length > 4 ? w.replace(/s$/, '') : w))
 const ignore = new Set(
   words(`the what are have has had did does do why when how which is can could might may will would
 or and but between although like of from it its us you we they them i me in on a s an to with for by at
@@ -54,6 +61,15 @@ export function retrieve(question: string): Claim[] {
     ...new Set(tokens.filter((w) => w && !ignore.has(w) && !names.some((c) => c.slug === w))),
   ]
   if (topic.some((w) => !glossary.has(w))) return []
+  if (!topic.length && names.length > 1) {
+    // A joint record is more informative than two separate summaries.
+    const shared = indexed.find(
+      (row) =>
+        row.keys.has('comparison') &&
+        names.every((n) => row.compounds.includes(n.slug) || row.tags.includes(n.slug)),
+    )
+    if (shared) return [{ text: shared.text, sources: [shared.id] }]
+  }
   if (!topic.length && names.length && !/trials?|stud(y|ies)|evidence|research/i.test(question)) {
     return names.map((c) => ({ text: c.summary, sources: c.summarySources }))
   }

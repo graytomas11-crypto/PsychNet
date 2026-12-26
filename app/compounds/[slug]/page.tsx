@@ -38,9 +38,11 @@ export default async function Compound({ params }: Params) {
               rel="noreferrer"
               href={structure.url}
             >
-              <span className="text-xl font-medium">{structure.formula}</span>
+              <span className={slug === 'ayahuasca' ? 'text-sm font-medium' : 'text-xl font-medium'}>
+                {structure.formula}
+              </span>
               <span className="text-link">
-                PubChem <ArrowUpRight size={16} />
+                {slug === 'ayahuasca' ? 'PubMed' : 'PubChem'} <ArrowUpRight size={16} />
               </span>
             </a>
           </div>

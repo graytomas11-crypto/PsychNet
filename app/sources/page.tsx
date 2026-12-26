@@ -53,31 +53,48 @@ export default function Sources() {
           </a>
           {livePages && (
             <>
-              <h2 className="text-[26px] mt-7">AI and privacy</h2>
+              <h2 id="ai" className="text-[26px] mt-7">
+                AI and privacy
+              </h2>
               <p>
-                Choose “Enable generative AI” to download{' '}
-                <a className="underline" href="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF">
-                  Qwen2.5
+                Hosted AI is on by default for supported requests. Select “Hosted AI” to turn it off
+                before submitting. The free{' '}
+                <a href="https://aihorde.net/" className="underline" rel="noreferrer">
+                  AI Horde
                 </a>{' '}
-                from Hugging Face (429 MB) and a 10 MB runtime. Both run in your browser. Use “Remove
-                model” to clear the saved model.
+                network uses volunteer servers that can read model prompts. The service sees your IP
+                address. Hosted mode is for people over 13. Read the{' '}
+                <a className="underline" href="https://aihorde.net/terms/" rel="noreferrer">
+                  terms
+                </a>{' '}
+                and{' '}
+                <a className="underline" href="https://aihorde.net/privacy/" rel="noreferrer">
+                  privacy policy
+                </a>
+                .
               </p>
               <p>
-                Qwen writes findings within source-specific wording limits and simplifies selected bill
-                clauses. It can also write a request and question from your issue and note. Check
-                summaries against the original text and review drafts before use.
+                Your question, pasted bill, ZIP, name, recipient and personal note stay out of AI
+                requests. Llama receives reviewed research and a topic category, reviewed legislative
+                language or editing choices for a pasted bill, or a general issue, office level, format
+                and emphasis for a draft. Those categories can reveal sensitive interests.
               </p>
               <p>
-                On a supported device,{' '}
+                The browser verifies each generated finding against reviewed wording before adding
+                citation links. Bill summaries cover three selected provisions. Check the original for
+                exceptions and review every draft. A busy or unavailable service can return local results
+                instead. Each result identifies its method.
+              </p>
+              <p>
+                Turning hosted AI off enables local search and templates, with optional on-device ranking
+                by{' '}
                 <a
-                  href="https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2"
                   className="underline"
+                  href="https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2"
                 >
                   TinyBERT
                 </a>{' '}
-                ranks cited passages, bill clauses and civic requests in your browser. The lighter
-                ranking model and runtime use up to 20 MB. Your questions, bill text and notes stay on
-                this device. If the model cannot load, results use local search or templates.
+                (up to 20 MB from this site). No generative model download is needed.
               </p>
               <p>
                 The representative finder sends a ZIP area point to the{' '}

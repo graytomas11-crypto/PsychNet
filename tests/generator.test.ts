@@ -5,7 +5,7 @@ import { unsafe } from '../lib/safety'
 import { phrasing } from '../lib/ai/evidence'
 import { groundedClaims, synthesize } from '../lib/ai/research'
 import { writeRequest } from '../lib/ai/outreach'
-import { enabled, generate } from '../lib/ai/generator'
+import { enabled, generate, decode, schemaFor, hostedCompletion, model, url } from '../lib/ai/generator'
 
 test('reviewed passages retain citations, punctuation and safety across wording alternatives', async () => {
   for (const study of studies) {
@@ -65,10 +65,10 @@ test('unknown digests, unreviewed additions, reordered passages and injected cit
     assert.equal(await synthesize('What did the trial find?', claims, async () => text), null)
   }
   assert.equal(enabled(), false)
-  assert.equal(await generate('test', 'test', 'test', 5), null)
+  assert.equal(await generate('test', 'test', { kind: 'letter' }, 5), null)
 })
 
-test('the civic model sees a limited issue and concern, and unsafe or unrelated output is discarded', async () => {
+test('the civic model sees categories only, and unsafe or unrelated output is discarded', async () => {
   const input = {
     angle: 'Personal liberty',
     level: 'State',
@@ -78,8 +78,9 @@ test('the civic model sees a limited issue and concern, and unsafe or unrelated 
   } as const
   const good = 'Please hold a legislative hearing on privacy.\nHow can residents submit testimony?'
   const result = await writeRequest(input, async (_system, payload) => {
-    assert.deepEqual(Object.keys(JSON.parse(payload)).sort(), ['concern', 'issue'])
-    assert.match(payload, /patient privacy/)
+    assert.deepEqual(Object.keys(JSON.parse(payload)).sort(), ['emphasis', 'issue'])
+    assert.match(payload, /privacy and consent/)
+    assert.ok(!payload.includes('patient privacy'))
     return good
   })
   assert.deepEqual(result, { request: good.split('\n')[0], question: good.split('\n')[1] })
@@ -96,4 +97,48 @@ test('the civic model sees a limited issue and concern, and unsafe or unrelated 
       throw Error('must refuse before inference')
     })),
   )
+})
+
+test('hosted generation validates every field, refuses spoofed text and omits private spans', async (t) => {
+  const secret = 'Our personal representative'
+  const plan = { kind: 'bill' as const, rows: [[[secret], ['must', 'has to']]] }
+  assert.equal(JSON.stringify(schemaFor(plan)).includes(secret), false)
+  assert.equal(decode(plan, { line1part2: 'can' }), null)
+  assert.equal(decode(plan, { line1part2: 'must', extra: 'false' }), null)
+  assert.equal(decode(plan, {}), null)
+  const mock = t.mock.method(globalThis, 'fetch', async (target: string, options: RequestInit) => {
+    assert.equal(target, url)
+    assert.equal(options.credentials, 'omit')
+    assert.equal(options.referrerPolicy, 'no-referrer')
+    assert.ok(!String(options.body).includes(secret))
+    return Response.json({
+      model,
+      usage: { completion_tokens: 5 },
+      choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ line1part2: 'must' }) } }],
+    })
+  })
+  assert.equal(
+    await hostedCompletion('test', '{}', plan, 100, new AbortController().signal),
+    secret + 'must',
+  )
+  assert.equal(mock.mock.callCount(), 1)
+  mock.mock.restore()
+})
+
+test('only reviewed evidence and fixed topic labels go to hosted research', async () => {
+  const source = studies[0]
+  const claim = { text: source.chunks[0].text, sources: [source.id] }
+  let sent = ''
+  await synthesize(
+    'My private name is NeverSendThis. What did the trial find?',
+    [claim],
+    async (_system, payload, plan) => {
+      sent = payload + JSON.stringify(schemaFor(plan))
+      return null
+    },
+  )
+  assert.ok(sent.includes(claim.text.slice(0, 30)))
+  assert.ok(!sent.includes('NeverSendThis'))
+  for (const term of ['ayahuasca', 'esketamine', 'mebufotenin', 'Spravato', '5-MeO-DMT'])
+    assert.ok(unsafe('make ' + term))
 })

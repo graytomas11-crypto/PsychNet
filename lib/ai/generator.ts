@@ -1,229 +1,180 @@
-// The runtime and model are loaded only after a visitor opts in. No prompts
-// enter the download path, cache, page URL, application logs or analytics.
-import type { Wllama } from '@wllama/wllama'
-import { asset, livePages } from '../hosting'
+import { livePages } from '../hosting'
 import { safetyPrompt, unsafe } from '../safety'
 
-export const url =
-  'https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_0.gguf'
-const length = 428730208
-const digest = '7671c0c304e6ce5a7fc577bcb12aba01e2c155cc2efd29b2213c95b18edaf6ed'
-const key = 'psychnet.qwen.v1'
-type Status = 'off' | 'loading' | 'ready' | 'writing' | 'error'
-const initial = { phase: 'off' as Status, percent: 0, cached: false }
-let state = initial
+// AI Horde explicitly permits unauthenticated chat completions. The browser
+// only submits reviewed text, vocabulary choices or public category labels.
+// No login token, user prompt, pasted text, recipient or note goes to a worker.
+export const url = 'https://oai.aihorde.net/v1/chat/completions'
+export const model = 'koboldcpp/Llama-3.2-3B-Instruct'
+export const modelName = 'Llama 3.2 · AI Horde'
+const preference = 'psychnet.hosted.v1'
+type Status = 'ready' | 'writing' | 'off' | 'error'
+let phase: Status = 'ready'
+let active: AbortController | undefined
 const listeners = new Set<() => void>()
-let engine: Wllama | undefined, download: AbortController | undefined
-let current: AbortController | undefined
-let attemptedRestore = false
-export const getState = () => state
-export const getServerState = () => initial
 export function subscribe(callback: () => void) {
   listeners.add(callback)
   return () => {
     listeners.delete(callback)
   }
 }
-function publish(phase: Status, percent = 0, cached = state.cached) {
-  state = { phase, percent, cached }
-  listeners.forEach((cb) => cb())
+export const getServerState = (): Status => 'ready'
+export const getState = () => phase
+function publish(next: Status) {
+  phase = next
+  listeners.forEach((fn) => fn())
 }
-const noop = () => {}
-async function getFile(
-  cache: FileSystemDirectoryHandle | undefined,
-  controller: AbortController,
-  restore: boolean,
-) {
-  const stored = await cache
-    ?.getFileHandle(key)
-    .then((h) => h.getFile())
-    .catch(() => undefined)
-  if (!stored && restore) return
-  const { sha256 } = await import('@noble/hashes/sha2.js')
-  const hash = sha256.create()
-  const response = stored
-    ? new Response(stored)
-    : await fetch(url, {
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-        signal: controller.signal,
-        cache: 'no-store',
-      })
-  if (!response.ok || !response.body) throw Error('Download unavailable')
-  const reader = response.body.getReader()
-  const blobs: Blob[] = []
-  let read = 0
+export function restoreGenerator() {
   try {
-    while (true) {
-      controller.signal.throwIfAborted()
-      const { value, done } = await reader.read()
-      if (done) break
-      read += value.byteLength
-      if (read > length) throw Error('Wrong file size')
-      hash.update(value)
-      if (!stored) blobs.push(new Blob([value as Uint8Array<ArrayBuffer>]))
-      const progress = Math.floor((100 * read) / length)
-      if (progress !== state.percent) publish('loading', progress, !!stored)
-    }
-  } finally {
-    await reader.cancel().catch(noop)
-  }
-  if (
-    read !== length ||
-    Array.from(hash.digest(), (byte) => byte.toString(16).padStart(2, '0')).join('') !== digest
-  ) {
-    await cache?.removeEntry(key).catch(noop)
-    throw Error('Model integrity check failed')
-  }
-  const file = stored ?? new Blob(blobs)
-  let saved = !!stored
-  if (cache && !stored) {
-    try {
-      const handle = await cache.getFileHandle(key, { create: true })
-      const stream = await handle.createWritable()
-      await file.stream().pipeTo(stream, { signal: controller.signal })
-      saved = true
-    } catch {
-      /* Session-only if storage is full. */
-    }
-  }
-  return { file, saved }
-}
-
-export async function restoreGenerator() {
-  if (!livePages || attemptedRestore) return
-  attemptedRestore = true
-  try {
-    if (localStorage.getItem(key) === 'enabled') await enableGenerator(true)
+    if (localStorage.getItem(preference) === 'off') publish('off')
   } catch {
-    /* Storage is optional. */
+    /* private browsing */
   }
 }
-
-export async function enableGenerator(restore = false) {
-  if (!livePages || !['off', 'error'].includes(state.phase)) return
-  const controller = (download = new AbortController())
-  const timer = setTimeout(() => controller.abort(), 480000)
-  let instance: Wllama | undefined
-  publish('loading', 0, restore)
+export function setHosted(value: boolean) {
+  if (!value) active?.abort()
   try {
-    let cache: FileSystemDirectoryHandle | undefined
-    try {
-      cache = await navigator.storage.getDirectory()
-    } catch {
-      /* Session-only in private browsing. */
-    }
-    const data = await getFile(cache, controller, restore)
-    if (!data) {
-      publish('off', 0, false)
-      return
-    }
-    controller.signal.throwIfAborted()
-    const { Wllama } = await import('@wllama/wllama')
-    instance = new Wllama(
-      { default: new URL(asset('/ai/v2/wllama.wasm'), location.origin).href },
-      {
-        suppressNativeLog: true,
-        logger: { debug: noop, log: noop, warn: noop, error: noop },
-      },
-    )
-    instance.setCompat(null)
-    await instance.loadModel([data.file], {
-      n_ctx: 2048,
-      n_threads: 1,
-      n_gpu_layers: 0,
-      n_parallel: 1,
-      warmup: false,
-    })
-    controller.signal.throwIfAborted()
-    engine = instance
-    if (data.saved)
-      try {
-        localStorage.setItem(key, 'enabled')
-      } catch {}
-    publish('ready', 100, data.saved)
+    localStorage.setItem(preference, value ? 'on' : 'off')
   } catch {
-    await instance?.exit().catch(noop)
-    publish(controller.signal.aborted ? 'off' : 'error', 0, false)
-  } finally {
-    clearTimeout(timer)
-    download = undefined
+    /* tab only */
   }
+  publish(value ? 'ready' : 'off')
 }
-
 export function cancelGeneration() {
-  current?.abort()
-  download?.abort()
+  active?.abort()
 }
-export async function removeGenerator() {
-  if (state.phase !== 'ready' && state.phase !== 'error') return
-  const retiring = engine
-  engine = undefined
-  try {
-    localStorage.removeItem(key)
-  } catch {}
-  publish('off', 0, false)
-  try {
-    await (await navigator.storage.getDirectory()).removeEntry(key)
-  } catch {}
-  await retiring?.exit().catch(noop)
-}
-
 export function enabled() {
-  return livePages && state.phase === 'ready' && !!engine
+  return livePages && typeof window !== 'undefined' && phase !== 'off' && !active
 }
 
-export const modelName = 'Qwen2.5 · Generated on device'
+export type FormatPlan = { kind: 'research' | 'bill'; rows: string[][][] } | { kind: 'letter' }
 export type Generate = (
   system: string,
   payload: string,
-  grammar: string,
+  plan: FormatPlan,
   maxTokens: number,
 ) => Promise<string | null>
-export const generate: Generate = async (system, payload, grammar, maxTokens) => {
+
+type Field = { type: 'string'; enum?: string[] }
+// Mask fixed spans locally. Only variable spans supplied by the editorial
+// tables can reach the schema, never verbatim spans from a pasted bill.
+export function schemaFor(plan: FormatPlan) {
+  const properties: Record<string, Field> = {}
+  if (plan.kind === 'letter') {
+    properties.request = { type: 'string' }
+    properties.question = { type: 'string' }
+  } else {
+    plan.rows.forEach((row, i) =>
+      row.forEach((options, j) => {
+        if (options.length > 1)
+          properties['line' + (i + 1) + 'part' + (j + 1)] = { type: 'string', enum: options }
+      }),
+    )
+  }
+  return { type: 'object', properties, required: Object.keys(properties), additionalProperties: false }
+}
+export function decode(plan: FormatPlan, obj: unknown): string | null {
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null
+  const values = obj as Record<string, unknown>
+  const { required, properties } = schemaFor(plan)
+  if (Object.keys(values).length !== required.length || !required.length) return null
+  for (const field of required) {
+    const text = values[field]
+    const options = properties[field].enum
+    if (typeof text !== 'string' || !text.trim() || (options && !options.includes(text))) return null
+  }
+  if (plan.kind === 'letter') return values.request + '\n' + values.question
+  const join = plan.kind === 'bill' ? '' : ' '
+  return plan.rows
+    .map((row, i) =>
+      row
+        .map((options, j) =>
+          options.length === 1 ? options[0] : values['line' + (i + 1) + 'part' + (j + 1)],
+        )
+        .join(join),
+    )
+    .join('\n')
+}
+
+export async function hostedCompletion(
+  system: string,
+  payload: string,
+  plan: FormatPlan,
+  maxTokens: number,
+  signal: AbortSignal,
+) {
+  const schema = schemaFor(plan)
   if (
-    !enabled() ||
-    !engine ||
-    !grammar ||
+    !schema.required.length ||
+    schema.required.length > 24 ||
     payload.length > 4500 ||
-    !Number.isInteger(maxTokens) ||
-    maxTokens < 1 ||
-    maxTokens > 360
+    maxTokens > 512 ||
+    unsafe(payload)
   )
     return null
-  const controller = (current = new AbortController())
-  const timeout = setTimeout(() => controller.abort(), 100000)
-  publish('writing', 100)
+  const request = {
+    model,
+    horde: { conformance: 'best_effort' },
+    messages: [
+      {
+        role: 'system',
+        content:
+          safetyPrompt +
+          '\n' +
+          system +
+          ' Write only the requested JSON object. Use each specified field exactly once.',
+      },
+      { role: 'user', content: payload },
+    ],
+    response_format: { type: 'json_schema', json_schema: { name: plan.kind, strict: true, schema } },
+    max_tokens: maxTokens,
+    temperature: 0.3,
+  }
+  const res = await fetch(url, {
+    method: 'POST',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    cache: 'no-store',
+    redirect: 'error',
+    headers: {
+      'Content-Type': 'application/json',
+      'Client-Agent': 'PsychNet:2.0:github.com/graytomas11-crypto/PsychNet',
+    },
+    body: JSON.stringify(request),
+    signal,
+  })
+  if (!res.ok) return null
+  const body = await res.json()
+  const first = body.choices?.[0]
+  if (
+    body.model !== model ||
+    first?.finish_reason !== 'stop' ||
+    !(body.usage?.completion_tokens > 0) ||
+    typeof first.message?.content !== 'string' ||
+    first.message.content.length > 6000
+  )
+    return null
+  const result = decode(plan, JSON.parse(first.message.content))
+  if (!result || unsafe(result) || /REFUSE|https?:|www\.|<\||@/i.test(result)) return null
+  return result
+}
+
+export const generate: Generate = async (system, payload, plan, maxTokens) => {
+  if (!enabled()) return null
+  const controller = (active = new AbortController())
+  const timeout = setTimeout(() => controller.abort(), 40000)
+  let ok = false
+  publish('writing')
   try {
-    const response = await engine.createChatCompletion({
-      messages: [
-        { role: 'system', content: safetyPrompt + '\n' + system },
-        { role: 'user', content: payload.replaceAll('<', '＜').replaceAll('>', '＞') },
-      ],
-      temperature: 0.25,
-      top_p: 0.92,
-      cache_prompt: true,
-      grammar,
-      max_tokens: maxTokens,
-      abortSignal: controller.signal,
-    })
-    const choice = response.choices[0]
-    const output = choice?.message.content?.trim()
-    if (
-      controller.signal.aborted ||
-      !output ||
-      !response.usage?.completion_tokens ||
-      choice.finish_reason !== 'stop' ||
-      /REFUSE|https?:|www\.|<\||@/i.test(output) ||
-      unsafe(output)
-    )
-      return null
-    return output
+    const result = await hostedCompletion(system, payload, plan, maxTokens, controller.signal)
+    if (!result || controller.signal.aborted) return null
+    ok = true
+    return result
   } catch {
     return null
   } finally {
     clearTimeout(timeout)
-    current = undefined
-    publish('ready', 100)
+    active = undefined
+    if (getState() !== 'off') publish(ok ? 'ready' : 'error')
   }
 }

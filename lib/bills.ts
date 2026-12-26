@@ -115,10 +115,12 @@ export async function readBill(text: string, id?: string): Promise<Reading | { e
     ),
   }))
   const shortlist = ranked.sort((a, b) => b.score - a.score).slice(0, 24)
-  const order = await rank(
-    'What does this bill require, authorize or prohibit, who is responsible and when does it take effect?',
-    shortlist.map((item) => item.s),
-  )
+  const order = enabled()
+    ? null
+    : await rank(
+        'What does this bill require, authorize or prohibit, who is responsible and when does it take effect?',
+        shortlist.map((item) => item.s),
+      )
   const selected = order ? order.map((i) => shortlist[i]) : shortlist
   const clausesToRead = selected
     .slice(0, 3)

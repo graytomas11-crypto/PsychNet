@@ -453,5 +453,191 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "ayahuasca",
+    "name": "Ayahuasca",
+    "category": "Botanical preparation",
+    "summary": "Ayahuasca is a plant preparation with roots in Indigenous Amazonian traditions. Its composition varies. One small trial examined short-term changes in depression.",
+    "summarySources": [
+      "32896230",
+      "29903051"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "Some compounds in ayahuasca inhibit monoamine oxidase, an enzyme involved in breaking down DMT. How all the constituents interact remains unclear.",
+            "sources": [
+              "32638916"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "In a randomized study of 29 people, 64% of the ayahuasca group and 27% of the placebo group met the response threshold at one week. The difference in remission rates was not statistically significant.",
+            "sources": [
+              "29903051"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "The study focused on treatment-resistant depression. Its seven-day follow-up leaves the durability of any benefit uncertain.",
+            "sources": [
+              "29903051"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "Common effects in controlled trials included nausea, vomiting, headache and temporary cardiovascular changes.",
+            "sources": [
+              "35301934"
+            ]
+          },
+          {
+            "text": "An interaction with SSRI antidepressants could cause severe serotonin toxicity. Its frequency is unknown.",
+            "sources": [
+              "9924842"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "5-meo-dmt",
+    "name": "5-MeO-DMT",
+    "category": "Tryptamine psychedelic",
+    "summary": "5-MeO-DMT, also called mebufotenin, is distinct from N,N-DMT. Researchers are studying it in adults with treatment-resistant depression.",
+    "summarySources": [
+      "42838215",
+      "42931733"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "5-MeO-DMT activates two serotonin receptors, 5-HT1A and 5-HT2A. It binds more strongly to 5-HT1A.",
+            "sources": [
+              "35149998"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "In an 81-person phase 2b trial, depression scores improved 15.5 points more with GH001, a 5-MeO-DMT formulation, than with placebo at day eight. The placebo comparison lasted one week.",
+            "sources": [
+              "41879760"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "A separate trial in 193 adults found more improvement in treatment-resistant depression at day 29 in two groups than in a group receiving less of the same drug. All groups had psychological support.",
+            "sources": [
+              "42931733"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "In the larger trial, most participants reported adverse events. Most events were mild or moderate.",
+            "sources": [
+              "42931733"
+            ]
+          },
+          {
+            "text": "Monoamine oxidase A inhibitors can slow its breakdown and may raise the risk of serotonin toxicity.",
+            "sources": [
+              "20942780"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "esketamine",
+    "name": "Esketamine",
+    "category": "NMDA antagonist",
+    "summary": "Esketamine is one of two mirror-image forms of ketamine. The FDA lists treatment-resistant depression in adults as an indication for Spravato nasal spray.",
+    "summarySources": [
+      "fda-spravato-2025",
+      "fda-spravato-2026"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "Esketamine blocks NMDA receptors, which respond to glutamate. How it improves depression remains unclear.",
+            "sources": [
+              "fda-spravato-2025"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "In an analysis of 378 adults, the two esketamine groups improved by 5.1 and 6.8 points more than placebo on a depression scale by day 28. The study tested nasal spray without an oral antidepressant.",
+            "sources": [
+              "40601310"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "For treatment-resistant depression in adults, the FDA medication guide describes use alone or with an oral antidepressant. This indication is specific to Spravato.",
+            "sources": [
+              "fda-spravato-2026"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "A certified setting and monitoring are required because of risks including sedation, dissociation, slowed breathing and misuse.",
+            "sources": [
+              "fda-spravato-2026"
+            ]
+          },
+          {
+            "text": "Contraindications include aneurysmal vascular disease, arteriovenous malformation and prior bleeding in the brain.",
+            "sources": [
+              "fda-spravato-2026"
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

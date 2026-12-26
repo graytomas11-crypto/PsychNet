@@ -728,7 +728,8 @@
     "venue": "U.S. Food and Drug Administration",
     "year": 2026,
     "compounds": [
-      "ketamine"
+      "ketamine",
+      "esketamine"
     ],
     "kind": "regulatory",
     "abstract": "The FDA medication guide describes the use of esketamine nasal spray in adults with treatment-resistant depression. The restricted program requires monitoring in a certified healthcare setting because of risks including sedation, dissociation, slowed breathing and misuse.",
@@ -759,6 +760,18 @@
           "rems",
           "dissociation",
           "side effects"
+        ]
+      },
+      {
+        "text": "The FDA guide lists contraindications to Spravato (esketamine) including aneurysmal vascular disease, arteriovenous malformation and a history of bleeding in the brain.",
+        "tags": [
+          "contraindications",
+          "aneurysm",
+          "vascular disease",
+          "arteriovenous malformation",
+          "brain bleeding",
+          "hemorrhage",
+          "contraindicated"
         ]
       }
     ]
@@ -958,6 +971,7 @@
         "text": "Ayahuasca contains DMT and other active substances, including monoamine oxidase inhibitors (MAOIs). These compounds change how the body processes DMT, so studies of isolated DMT cannot be directly applied to ayahuasca.",
         "tags": [
           "ayahuasca",
+          "comparison",
           "maoi",
           "maois",
           "metabolism",
@@ -1136,6 +1150,405 @@
           "flashbacks",
           "psychological",
           "side effects"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32896230",
+    "title": "Chemical Composition of Traditional and Analog Ayahuasca",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32896230/",
+    "venue": "J Psychoactive Drugs",
+    "year": 2021,
+    "compounds": [
+      "ayahuasca"
+    ],
+    "kind": "study",
+    "abstract": "A chemical analysis of samples from different communities found that concentrations of active compounds varied. The authors describe Indigenous Amazonian traditions and distinguish traditional preparations from some contemporary analogues.",
+    "chunks": [
+      {
+        "text": "Ayahuasca is a plant preparation with roots in Indigenous Amazonian traditions. An analysis of 102 samples found that concentrations of active compounds varied.",
+        "tags": [
+          "composition",
+          "mixture",
+          "preparation",
+          "ingredients",
+          "variability",
+          "variable",
+          "plant",
+          "tradition",
+          "origin",
+          "history",
+          "indigenous",
+          "amazonian",
+          "cultural"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "29903051",
+    "title": "Rapid antidepressant effects of the psychedelic ayahuasca in treatment-resistant depression: a randomized placebo-controlled trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29903051/",
+    "venue": "Psychol Med",
+    "year": 2019,
+    "compounds": [
+      "ayahuasca"
+    ],
+    "kind": "study",
+    "abstract": "A randomized trial involving 29 patients with treatment-resistant depression compared ayahuasca with a placebo. At seven days the ayahuasca group had a higher response rate. The difference in remission rates did not reach statistical significance.",
+    "chunks": [
+      {
+        "text": "In a randomized trial of 29 people with treatment-resistant depression, 64% in the ayahuasca group and 27% in the placebo group met the response criterion at one week. The study did not establish lasting benefit.",
+        "tags": [
+          "depression",
+          "treatment-resistant depression",
+          "trd",
+          "efficacy",
+          "clinical trial",
+          "placebo",
+          "response",
+          "duration",
+          "evidence",
+          "limitations",
+          "antidepressant",
+          "randomized"
+        ]
+      },
+      {
+        "text": "In the 29-person ayahuasca trial for treatment-resistant depression, the groups did not differ significantly in remission at seven days. A response can mean improvement without remission.",
+        "tags": [
+          "depression",
+          "treatment-resistant depression",
+          "remission",
+          "significance",
+          "placebo",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32638916",
+    "title": "The pharmacological interaction of compounds in ayahuasca: a systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32638916/",
+    "venue": "Braz J Psychiatry",
+    "year": 2020,
+    "compounds": [
+      "ayahuasca"
+    ],
+    "kind": "review",
+    "abstract": "A systematic review examined how the compounds in ayahuasca may interact. The authors found support for reduced breakdown of DMT but insufficient evidence to determine whether the combined effects exceed the sum of the individual effects.",
+    "chunks": [
+      {
+        "text": "In ayahuasca, monoamine oxidase inhibitors (MAOIs) can slow the breakdown of DMT. A review of 16 papers found too little evidence to establish whether the compounds have synergistic effects.",
+        "tags": [
+          "mechanism",
+          "maoi",
+          "maois",
+          "monoamine oxidase",
+          "metabolism",
+          "pharmacology",
+          "interaction",
+          "breakdown",
+          "synergy",
+          "synergistic"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "35301934",
+    "title": "Ayahuasca, a potentially rapid acting antidepressant: focus on safety and tolerability",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35301934/",
+    "venue": "Expert Opin Drug Saf",
+    "year": 2022,
+    "compounds": [
+      "ayahuasca"
+    ],
+    "kind": "review",
+    "abstract": "A review evaluated adverse events reported in randomized trials of ayahuasca. Nausea, vomiting, headache and temporary cardiovascular changes were among the more frequent events. Small studies under supervision cannot rule out rare harms.",
+    "chunks": [
+      {
+        "text": "A review of controlled ayahuasca trials identified nausea, vomiting, headaches and temporary cardiovascular changes among common side effects. These small studies cannot rule out rare harms.",
+        "tags": [
+          "safety",
+          "risk",
+          "adverse events",
+          "side effects",
+          "cardiovascular",
+          "cardiac",
+          "nausea",
+          "vomiting",
+          "headache",
+          "limitations",
+          "heart"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "9924842",
+    "title": "Ayahuasca preparations and serotonin reuptake inhibitors: a potential combination for severe adverse interactions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9924842/",
+    "venue": "J Psychoactive Drugs",
+    "year": 1998,
+    "compounds": [
+      "ayahuasca"
+    ],
+    "kind": "review",
+    "abstract": "This paper describes a potential interaction between the monoamine oxidase inhibitors in ayahuasca and SSRI antidepressants. It warns about serotonin toxicity without estimating how frequently it occurs.",
+    "chunks": [
+      {
+        "text": "A paper on drug interactions warns that ayahuasca and SSRI antidepressants together could cause severe serotonin toxicity. The paper gives no estimate of its frequency.",
+        "tags": [
+          "safety",
+          "risk",
+          "interaction",
+          "drug interaction",
+          "ssri",
+          "ssris",
+          "antidepressant",
+          "medication",
+          "serotonin syndrome",
+          "serotonin toxicity",
+          "maoi",
+          "maois"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "42838215",
+    "title": "Pharmacological, clinical, and translational evidence for N,N-dimethyltryptamine, 5-methoxy-N,N-dimethyltryptamine, and zalsupindole: a systematic review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42838215/",
+    "venue": "Prog Neuropsychopharmacol Biol Psychiatry",
+    "year": 2026,
+    "compounds": [
+      "5-meo-dmt",
+      "dmt"
+    ],
+    "kind": "review",
+    "abstract": "A systematic review distinguished N,N-DMT and 5-MeO-DMT by their receptor activity, processing in the body and subjective effects. Most clinical evidence concerned depression. Other applications remain preliminary.",
+    "chunks": [
+      {
+        "text": "5-MeO-DMT and N,N-DMT are different tryptamines. A systematic review found differences in receptor activity, how the body handles them and the experiences people report.",
+        "tags": [
+          "comparison",
+          "differences",
+          "tryptamine",
+          "mechanism",
+          "pharmacology",
+          "receptor",
+          "metabolism",
+          "experience"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "41879760",
+    "title": "GH001 vs Placebo in Patients With Treatment-Resistant Depression: A Randomized Clinical Trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41879760/",
+    "venue": "JAMA Psychiatry",
+    "year": 2026,
+    "compounds": [
+      "5-meo-dmt"
+    ],
+    "kind": "study",
+    "abstract": "A phase 2b study randomized 81 adults with treatment-resistant depression to the mebufotenin formulation GH001 or placebo. The greater symptom improvement with GH001 was measured after one week. The later extension was open-label.",
+    "chunks": [
+      {
+        "text": "In a phase 2b trial of 81 adults with treatment-resistant depression, scores at day eight improved by 15.5 points more with GH001, a 5-MeO-DMT formulation, than with placebo. Only the first week was placebo-controlled.",
+        "tags": [
+          "depression",
+          "treatment-resistant depression",
+          "trd",
+          "efficacy",
+          "clinical trial",
+          "phase 2b",
+          "placebo",
+          "gh001",
+          "duration",
+          "response",
+          "randomized",
+          "limitation"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "42931733",
+    "title": "Single Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression: A Randomized Clinical Trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42931733/",
+    "venue": "JAMA",
+    "year": 2026,
+    "compounds": [
+      "5-meo-dmt"
+    ],
+    "kind": "study",
+    "abstract": "A randomized trial enrolled 193 adults with treatment-resistant depression. Both active groups improved more on a depression scale at day 29 than a group given a smaller amount of mebufotenin. All groups received psychological support. Adverse events were common.",
+    "chunks": [
+      {
+        "text": "A phase 2b trial in 193 adults with treatment-resistant depression found greater improvement at day 29 in two 5-MeO-DMT groups than in a lower-exposure comparison group. All three groups received psychological support and 5-MeO-DMT.",
+        "tags": [
+          "depression",
+          "treatment-resistant depression",
+          "trd",
+          "clinical trial",
+          "phase 2b",
+          "efficacy",
+          "intranasal",
+          "psychological support",
+          "duration",
+          "randomized"
+        ]
+      },
+      {
+        "text": "In a trial of 193 adults with treatment-resistant depression, 73% to 85% of participants across the three 5-MeO-DMT groups reported adverse events. Most events were mild or moderate, and all groups received the drug.",
+        "tags": [
+          "adverse events",
+          "side effects",
+          "safety",
+          "risk",
+          "tolerability",
+          "intranasal",
+          "depression"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "35149998",
+    "title": "The clinical pharmacology and potential therapeutic applications of 5-methoxy-N,N-dimethyltryptamine (5-MeO-DMT)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35149998/",
+    "venue": "J Neurochem",
+    "year": 2022,
+    "compounds": [
+      "5-meo-dmt"
+    ],
+    "kind": "review",
+    "abstract": "A pharmacology review describes 5-MeO-DMT as a tryptamine that activates serotonin receptors. It discusses changes in perception and the limited ability of observational studies to establish clinical benefit.",
+    "chunks": [
+      {
+        "text": "5-MeO-DMT activates the serotonin receptors 5-HT1A and 5-HT2A. It binds more strongly to 5-HT1A. Reported effects include changes in how people perceive sound and time.",
+        "tags": [
+          "mechanism",
+          "serotonin",
+          "5-ht1a",
+          "5-ht2a",
+          "perception",
+          "pharmacology",
+          "receptor",
+          "time",
+          "sound",
+          "brain"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "20942780",
+    "title": "Psychedelic 5-methoxy-N,N-dimethyltryptamine: metabolism, pharmacokinetics, drug interactions, and pharmacological actions",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20942780/",
+    "venue": "Curr Drug Metab",
+    "year": 2010,
+    "compounds": [
+      "5-meo-dmt"
+    ],
+    "kind": "review",
+    "abstract": "A pharmacology review describes how inhibition of monoamine oxidase A can prolong exposure to 5-MeO-DMT. The authors identify potential serotonin toxicity as an important drug interaction risk.",
+    "chunks": [
+      {
+        "text": "Monoamine oxidase A inhibitors can interfere with the breakdown of 5-MeO-DMT. A pharmacology review warns of possible serotonin toxicity with this interaction.",
+        "tags": [
+          "safety",
+          "drug interaction",
+          "risk",
+          "maoi",
+          "maois",
+          "monoamine oxidase",
+          "serotonin syndrome",
+          "serotonin toxicity",
+          "metabolism",
+          "medication"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "40601310",
+    "title": "Esketamine Monotherapy in Adults With Treatment-Resistant Depression: A Randomized Clinical Trial",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40601310/",
+    "venue": "JAMA Psychiatry",
+    "year": 2025,
+    "compounds": [
+      "esketamine"
+    ],
+    "kind": "study",
+    "abstract": "A randomized trial compared esketamine nasal spray alone with placebo in adults with treatment-resistant depression. Both esketamine groups had greater symptom improvement at day 28. Nausea, dissociation, dizziness and headache were common adverse events.",
+    "chunks": [
+      {
+        "text": "A trial analysis of 378 adults with treatment-resistant depression found 5.1 and 6.8 points more improvement in depression scores at day 28 in the two esketamine groups than with placebo. The study tested nasal spray without an oral antidepressant.",
+        "tags": [
+          "depression",
+          "treatment-resistant depression",
+          "trd",
+          "efficacy",
+          "clinical trial",
+          "phase 4",
+          "duration",
+          "placebo",
+          "monotherapy",
+          "nasal spray",
+          "randomized",
+          "antidepressant"
+        ]
+      },
+      {
+        "text": "In a trial of esketamine nasal spray for treatment-resistant depression, common adverse events included nausea, dissociation, dizziness and headache.",
+        "tags": [
+          "side effects",
+          "adverse events",
+          "safety",
+          "risk",
+          "dissociation",
+          "nausea",
+          "dizziness",
+          "headache",
+          "nasal spray"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fda-spravato-2025",
+    "title": "Spravato (esketamine) nasal spray prescribing information",
+    "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/211243s019lbl.pdf",
+    "venue": "U.S. Food and Drug Administration",
+    "year": 2025,
+    "compounds": [
+      "esketamine",
+      "ketamine"
+    ],
+    "kind": "regulatory",
+    "abstract": "The prescribing information distinguishes esketamine, the S form of ketamine, from the racemic mixture. It describes NMDA receptor blockade and uncertainty about the mechanism of antidepressant action.",
+    "chunks": [
+      {
+        "text": "Esketamine is the S form of ketamine. Racemic ketamine contains both mirror-image forms. Esketamine blocks NMDA receptors, but how it improves depression remains unclear.",
+        "tags": [
+          "mechanism",
+          "comparison",
+          "differences",
+          "ketamine",
+          "s enantiomer",
+          "s form",
+          "racemic",
+          "pharmacology",
+          "nmda",
+          "glutamate",
+          "receptor",
+          "brain"
         ]
       }
     ]

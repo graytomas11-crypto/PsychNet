@@ -76,7 +76,7 @@ export async function createDraft({ office, format, angle }: DraftInput, localNo
       ),
     ).data
   const generated = livePages && !!ai
-  if (livePages && !generated)
+  if (livePages && !generated && !enabled())
     ai = middle.safeParse(await compose({ office, format, angle }, rank, localNote)).data
   const action = {
     Local: 'host a public discussion with residents and health professionals about',

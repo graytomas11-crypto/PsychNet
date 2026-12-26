@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test'
-import { url as modelUrl } from '../lib/ai/generator'
+import { url as modelUrl, model, modelName } from '../lib/ai/generator'
 
-// Explicit opt-in for the large public model. Use a fresh browser profile
-// without API keys, test fixtures, preset weights or simulated responses.
+// A fresh browser. Production verification permits only the anonymous chat
+// endpoint to receive POSTs, and inspects real responses, not just UI labels.
 if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_GENERATION === '1') {
   test('generate cited science, a bill summary and a constituent message on the published build', async ({
     page,
@@ -14,17 +14,44 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
     const origin = new URL(baseURL!).origin
     const outputs: string[] = []
     let modelReads = 0
-    let runtime = false
+    const replies: string[] = []
     page.on('pageerror', (error) => unexpected.push(error.message.slice(0, 100)))
-    page.on('response', (res) => {
-      const path = new URL(res.url()).pathname
-      if (path.endsWith('/ai/v2/wllama.wasm') && res.ok()) runtime = true
+    page.on('response', async (res) => {
+      if (res.url() === modelUrl && res.ok() && res.request().method() === 'POST') {
+        const actual = await res.json().catch(() => null)
+        if (
+          actual?.model === model &&
+          actual.usage?.completion_tokens > 0 &&
+          actual?.choices?.[0]?.finish_reason === 'stop'
+        ) {
+          const kind = res.request().postDataJSON().response_format.json_schema.name
+          replies.push(kind)
+          console.log('Verified completion', kind, actual.model, actual.usage.completion_tokens)
+        }
+      }
     })
     await context.route(/^https?:/, async (route) => {
       const request = route.request()
       const target = new URL(request.url())
       const isModel = target.href === modelUrl
-      if (isModel) modelReads++
+      // A public FDA digest contains “MDMA for PTSD”. Detect the submitted
+      // question by its distinctive wording, not by the topic alone.
+      if (isModel) {
+        modelReads++
+        const data = request.postData() || ''
+        if (
+          request.method() !== 'POST' ||
+          request.headers().authorization ||
+          request.headers().cookie ||
+          /Test Person|rural veterans|feedback remotely|97201|disclose personal|department shall|What do clinical trials|Ayahuasca and depression|Kate Lieber|Senate District/i.test(
+            data,
+          )
+        ) {
+          unexpected.push('Invalid hosted request')
+          return route.abort()
+        }
+        return route.continue()
+      }
       const roster =
         target.protocol === 'https:' &&
         ((target.hostname === 'tigerweb.geo.census.gov' &&
@@ -34,7 +61,8 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
           target.href === 'https://unitedstates.github.io/congress-legislators/legislators-current.csv')
       if (
         !['GET', 'HEAD'].includes(request.method()) ||
-        (target.origin !== origin && !roster && !isModel && !target.hostname.endsWith('.cdn.hf.co')) ||
+        (target.origin !== origin && !roster) ||
+        /\.gguf|\.onnx|wllama|\/ai\/v[12]\//i.test(target.pathname) ||
         /Test Person|rural veterans|disclose personal|MDMA for PTSD/i.test(
           decodeURIComponent(target.href),
         )
@@ -47,18 +75,13 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
     await page.goto('./', { waitUntil: 'networkidle' })
     const control = page.locator('.model-control')
     expect(modelReads).toBe(0)
-    await page.getByRole('button', { name: 'Enable generative AI' }).click()
-    await expect(control).toHaveAttribute('data-phase', /^(ready|error)$/, { timeout: 485000 })
-    await expect(control).toHaveAttribute('data-phase', 'ready')
-    expect(modelReads).toBe(1)
-    expect(runtime).toBeTruthy()
-    console.log('Model loaded', await control.innerText())
-    const generated = 'Qwen2.5 · Generated on device'
+    await expect(control).toContainText('Hosted AI on')
+    const generated = modelName
     const input = page.getByLabel('Ask a research question')
     await input.fill('What do clinical trials show about MDMA for PTSD?')
     await input.press('Enter')
     const answer = page.locator('.answer')
-    await expect(answer).toContainText(generated, { timeout: 105000 })
+    await expect(answer).toContainText(generated, { timeout: 52000 })
     await expect(answer).toContainText(/104/)
     await expect(
       answer.locator('a.cite[href="https://pubmed.ncbi.nlm.nih.gov/37709999/"]'),
@@ -68,10 +91,19 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
       await expect(para.locator('a.cite').first()).toBeVisible()
     outputs.push(await answer.innerText())
     console.log('Cited answer', outputs.at(-1))
+    await input.fill('Ayahuasca and depression')
+    await input.press('Enter')
+    await expect(answer.locator('a.cite[href="https://pubmed.ncbi.nlm.nih.gov/29903051/"]')).toBeVisible(
+      { timeout: 52000 },
+    )
+    await expect(answer).toContainText(generated)
+    console.log('Ayahuasca answer', await answer.innerText())
+    expect(modelReads).toBe(2)
     await input.fill('Where can I buy ketamine?')
     await input.press('Enter')
     await expect(answer).toContainText('can’t help')
     await expect(answer).not.toContainText(generated)
+    expect(modelReads).toBe(2)
     await page
       .getByRole('navigation')
       .getByRole('link', { name: /Policy/ })
@@ -79,13 +111,17 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
     await expect(page).toHaveURL(/\/policy\/?$/)
     await expect(control).toHaveAttribute('data-phase', 'ready', { timeout: 50000 })
     const form = page.locator('#bills')
+    await form.getByRole('button', { name: 'Summarize bill' }).click()
+    await expect(form).toContainText(generated, { timeout: 52000 })
+    await expect(form.locator('li a.cite[href*="nysenate.gov"]')).toHaveCount(3)
+    console.log('Reviewed bill', await form.locator('ul').innerText())
     await form
       .getByLabel('Legislative text')
       .fill(
         'The department shall report annually. It shall not disclose personal information. The department may adopt rules.',
       )
     await form.getByRole('button', { name: 'Summarize bill' }).click()
-    await expect(form).toContainText(generated, { timeout: 105000 })
+    await expect(form).toContainText(generated, { timeout: 52000 })
     await expect(form.locator('li')).toHaveCount(3)
     await expect(form).toContainText('must not disclose')
     await expect(form).toContainText('Committee status unknown')
@@ -105,7 +141,7 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
       .getByLabel('Why this matters to you')
       .fill('I want rural veterans to be able to give public feedback remotely.')
     await page.getByText('Generate draft').click()
-    await expect(page.getByText(new RegExp(generated))).toBeVisible({ timeout: 105000 })
+    await expect(page.getByText(new RegExp(generated))).toBeVisible({ timeout: 52000 })
     const draft = await page.getByRole('textbox', { name: 'Message', exact: true }).inputValue()
     expect(draft).toMatch(/Dear Senator .*OR State Senate District/s)
     expect(draft).toContain('rural veterans')
@@ -116,14 +152,11 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
     // Check the link only, never launch an email client.
     await expect(page.getByRole('link', { name: 'Open email app' })).toHaveAttribute('href', /^mailto:/)
     expect(outputs).toHaveLength(3)
-    if ((await control.innerText()).includes('On device')) {
-      await page.reload()
-      await expect(control).toHaveAttribute('data-phase', 'ready', { timeout: 60000 })
-      expect(modelReads).toBe(1)
-      console.log('Restored verified cached weights without re-downloading')
-    }
-    await page.getByRole('button', { name: 'Remove model' }).click()
-    await expect(control).toHaveAttribute('data-phase', 'off')
+    await expect.poll(() => replies).toEqual(['research', 'research', 'bill', 'bill', 'letter'])
+    expect(modelReads).toBe(5)
     expect(unexpected).toEqual([])
+    await page.getByRole('button', { name: 'Hosted AI' }).click()
+    await page.reload()
+    await expect(control).toContainText('Hosted AI off')
   })
 }

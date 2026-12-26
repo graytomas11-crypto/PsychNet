@@ -14,7 +14,9 @@ export function Structure({ slug, name }: { slug: string; name: string }) {
         unoptimized
         width={240}
         height={120}
-        alt={'Molecular structure of ' + name}
+        alt={
+          slug === 'ayahuasca' ? 'Botanical illustration of a vine' : 'Molecular structure of ' + name
+        }
         src={asset('/structures/' + slug + '.svg')}
       />
     </div>

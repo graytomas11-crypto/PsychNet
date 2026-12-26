@@ -6,6 +6,7 @@ import { XMLParser } from 'fast-xml-parser'
 import { z } from 'zod'
 import { unsafe } from '../lib/safety'
 import type { Study } from '../lib/types'
+import permitted from '../data/compounds.json'
 
 const endpoint = 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi'
 const pmid = z.string().regex(/^[1-9][0-9]{0,8}$/)
@@ -41,7 +42,7 @@ const review = z.strictObject({
   compounds: z
     .array(z.string().regex(/^[a-z0-9-]+$/))
     .min(1)
-    .max(7),
+    .max(permitted.length),
   abstract: prose.min(35),
   chunks: z
     .array(
@@ -196,7 +197,6 @@ async function approve(path: string) {
   const reviewed = review.parse(JSON.parse(await readFile(path, 'utf8')))
   const raw = source.parse(JSON.parse(await readFile('review/' + reviewed.id + '.source.json', 'utf8')))
   if (reviewed.id !== raw.id) throw Error('Source and draft IDs disagree.')
-  const permitted: { slug: string }[] = JSON.parse(await readFile('data/compounds.json', 'utf8'))
   if (!reviewed.compounds.every((slug) => permitted.some((p) => p.slug === slug)))
     throw Error('Unknown compound slug.')
   if (new Set(reviewed.compounds).size !== reviewed.compounds.length)

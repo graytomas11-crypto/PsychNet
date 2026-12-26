@@ -465,7 +465,7 @@ export default function Civic() {
         {draft && recipient && (
           <div className="space-y-4">
             <p className="muted text-sm">
-              {draft.mode.startsWith('Qwen')
+              {draft.mode.startsWith('Llama')
                 ? draft.mode
                 : draft.mode === 'ranked'
                   ? 'On-device AI · TinyBERT'

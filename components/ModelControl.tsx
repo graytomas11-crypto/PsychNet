@@ -1,70 +1,79 @@
 'use client'
-import { useEffect, useSyncExternalStore } from 'react'
-import { Cpu, LoaderCircle, X, Check } from 'lucide-react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
+import { Cloud, LoaderCircle } from 'lucide-react'
 import {
-  enableGenerator,
   restoreGenerator,
+  setHosted,
   cancelGeneration,
   getState,
   subscribe,
   getServerState,
-  removeGenerator,
 } from '@/lib/ai/generator'
-import { livePages } from '@/lib/hosting'
+import { livePages, asset } from '@/lib/hosting'
+const oldKey = 'psychnet.qwen.v1'
 
 export default function ModelControl() {
-  const { phase, percent, cached } = useSyncExternalStore(subscribe, getState, getServerState)
+  const phase = useSyncExternalStore(subscribe, getState, getServerState)
+  const [legacy, setLegacy] = useState(false)
   useEffect(() => {
-    void restoreGenerator()
+    if (!livePages) return
+    restoreGenerator()
+    try {
+      if (localStorage.getItem(oldKey))
+        void navigator.storage
+          ?.getDirectory?.()
+          .then((dir) => dir.getFileHandle(oldKey))
+          .then(() => setLegacy(true))
+          .catch(() => {})
+    } catch {}
   }, [])
+  async function clearOld() {
+    try {
+      await (await navigator.storage.getDirectory()).removeEntry(oldKey)
+      localStorage.removeItem(oldKey)
+      setLegacy(false)
+    } catch {
+      /* retain retry button */
+    }
+  }
   if (!livePages) return null
-  const writing = phase === 'writing'
-  const loading = phase === 'loading'
   return (
     <div className="model-control" data-phase={phase}>
-      {writing || loading ? (
+      {phase === 'writing' ? (
         <>
           <LoaderCircle size={14} className="animate-spin" aria-hidden />
-          <span role="status">
-            {writing
-              ? 'Qwen is writing…'
-              : percent === 100
-                ? 'Starting Qwen…'
-                : (cached ? 'Checking Qwen' : 'Downloading Qwen') + ' · ' + percent + '%'}
-          </span>
-          <button
-            type="button"
-            onClick={cancelGeneration}
-            aria-label={writing ? 'Cancel generation' : 'Cancel model download'}
-          >
-            <X size={15} />
-          </button>
-        </>
-      ) : phase === 'ready' ? (
-        <>
-          <Check size={15} />
-          <span role="status">Qwen2.5 · {cached ? 'On device' : 'This session'}</span>
-          <button type="button" onClick={() => void removeGenerator()}>
-            Remove model
+          <span role="status">AI Horde is writing…</span>
+          <button type="button" onClick={cancelGeneration}>
+            Use local results
           </button>
         </>
       ) : (
         <>
-          <button type="button" className="model-on" onClick={() => void enableGenerator()}>
-            <Cpu size={15} />
-            {phase === 'error' ? 'Retry generative AI' : 'Enable generative AI'}
+          <button
+            className="model-on"
+            type="button"
+            aria-pressed={phase !== 'off'}
+            onClick={() => setHosted(phase === 'off')}
+          >
+            <Cloud size={15} aria-hidden />
+            Hosted AI {phase === 'off' ? 'off' : 'on'}
           </button>
           <span>
-            {phase === 'error'
-              ? 'Model unavailable. Basic mode is still available.'
-              : '429 MB model · Runs locally'}
+            {phase === 'off'
+              ? 'Local results only'
+              : phase === 'error'
+                ? 'Local results · AI retries next time'
+                : 'AI Horde volunteers · Over 13'}
           </span>
-          {phase === 'error' && (
-            <button type="button" onClick={() => void removeGenerator()}>
-              Reset
-            </button>
-          )}
+          <a href={asset('/sources/#ai')} className="underline">
+            AI &amp; privacy
+          </a>
         </>
+      )}
+      {legacy && (
+        <button type="button" onClick={clearOld}>
+          Remove old 429 MB model
+        </button>
       )}
     </div>
   )

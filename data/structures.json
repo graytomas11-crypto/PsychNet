@@ -40,5 +40,21 @@
     "ink": "#58672f",
     "formula": "C₁₁H₁₇NO₃",
     "url": "https://pubchem.ncbi.nlm.nih.gov/compound/4076"
+  },
+  "ayahuasca": {
+    "formula": "Variable mixture",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32896230/"
+  },
+  "5-meo-dmt": {
+    "bg": "#e0efeb",
+    "ink": "#16685f",
+    "formula": "C₁₃H₁₈N₂O",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/1832"
+  },
+  "esketamine": {
+    "bg": "#deebf6",
+    "ink": "#28577d",
+    "formula": "C₁₃H₁₆ClNO",
+    "url": "https://pubchem.ncbi.nlm.nih.gov/compound/182137"
   }
 }

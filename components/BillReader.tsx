@@ -91,8 +91,8 @@ export default function BillReader({ initial = bills[0].id }: { initial?: string
             </label>
             {!bill && livePages && (
               <p className="muted text-xs">
-                On-device AI selects key clauses for plain-language editing. Check the full text for
-                exceptions.
+                Pasted text stays in your browser. AI receives only wording choices. Check the full text
+                for exceptions.
               </p>
             )}
             {!bill && !pagesBase && (

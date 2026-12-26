@@ -1,12 +1,7 @@
 import bills from '../../data/bills.json'
 import { unsafe } from '../safety'
 
-type Generate = (
-  system: string,
-  payload: string,
-  grammar: string,
-  maxTokens: number,
-) => Promise<string | null>
+import type { Generate } from './generator'
 
 // Constrain generation at the phrase level. All other spans must survive in
 // place, including actors, qualifications, dates, references and exceptions.
@@ -27,6 +22,13 @@ const legal: Choices = {
   'commencing on': ['starting on', 'beginning on'],
   'no later than': ['by', 'on or before'],
   'is authorized to': ['may', 'is permitted to'],
+  'is required to': ['must', 'has to'],
+  'are required to': ['must', 'have to'],
+  'are authorized to': ['may', 'are permitted to'],
+  'for the purpose of': ['for', 'for the purpose of'],
+  'in the absence of': ['without', 'in the absence of'],
+  'on a weekly basis': ['each week', 'weekly'],
+  'on a daily basis': ['each day', 'daily'],
   'in order to': ['to'],
   'subsequent to': ['after'],
   'takes effect': ['goes into effect', 'takes effect'],
@@ -65,7 +67,7 @@ const editorial: Choices = {
 }
 
 const instruction =
-  'Rewrite each provision in plain English. Use exactly three lines in the same order, one sentence per line, without headings, bullets or numbering. Keep all actors, deadlines, negation, exceptions, conditions, and the distinction between proposed, required and permitted actions. Do not infer legal status. Use only the supplied provisions. If unsafe, output REFUSE.'
+  'Rewrite each provision in plain English. Use exactly three lines in the same order, composed of the designated text parts without headings or numbering. Keep all actors, deadlines, negation, exceptions, conditions, and the distinction between proposed, required and permitted actions. Do not infer legal status. Use only the supplied provisions. If unsafe, output REFUSE.'
 
 function sentence(text: string, choices: Choices) {
   const spans: string[][] = []
@@ -146,19 +148,23 @@ export async function generateSummary(
   const lines = source.map((text) => sentence(text, reviewed ? editorial : legal))
   // Deterministic editing alone is not a generative model response.
   if (!lines.some((line) => line.some((span) => span.length > 1))) return null
-  // All source text is a quoted GBNF literal. Reject control and line
-  // separators above, then escape quotation marks and reverse soliduses.
-  const grammar = [
-    'root ::= "REFUSE" | first "\\n" second "\\n" third',
-    ...lines.map(
-      (line, i) =>
-        ['first', 'second', 'third'][i] +
-        ' ::= ' +
-        line.map((options) => '(' + options.map((s) => JSON.stringify(s)).join(' | ') + ')').join(' '),
-    ),
-  ].join('\n')
+  // Pasted spans stay local. The model only receives fixed vocabulary options
+  // for each editable phrase. Reinsert the original conditions unchanged.
+  const payload = reviewed
+    ? { provisions: source }
+    : {
+        task: 'Write plain-language replacements for the marked legislative phrases in order.',
+        phrases: lines.map((line) =>
+          line.flatMap((v, i) => (v.length > 1 ? [{ part: i + 1, variants: v }] : [])),
+        ),
+      }
   try {
-    const answer = await generate(instruction, JSON.stringify({ provisions: source }), grammar, 210)
+    const answer = await generate(
+      instruction,
+      JSON.stringify(payload),
+      { kind: 'bill', rows: lines },
+      320,
+    )
     if (!answer || answer.length > 1100 || unsafe(answer)) return null
     const bullets = answer.trim().split(/\r?\n/)
     if (

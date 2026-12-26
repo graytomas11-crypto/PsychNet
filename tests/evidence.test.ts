@@ -16,7 +16,7 @@ delete process.env.LEGISCAN_API_KEY
 
 test('all seed claims resolve within their topic, and broken links fail validation', () => {
   const data = validateSeed()
-  assert.equal(data.compounds.length, 7)
+  assert.equal(data.compounds.length, 10)
   assert.ok(data.studies.filter((s) => s.kind === 'study').length >= 10)
   assert.ok(data.policies.length >= 6)
   data.compounds[0].summarySources = ['9999999999']
@@ -35,6 +35,14 @@ test('topic matching returns the right published findings and no invented URLs',
     ['What are the cardiac risks of ibogaine?', ''],
     ['How does DMT work?', ''],
     ['Side effects of mescaline', ''],
+    ['What do clinical trials show about ayahuasca for depression?', '29903051'],
+    ['What is ayahuasca?', '32896230'],
+    ['Can ayahuasca interact with SSRIs?', '9924842'],
+    ['5-MeO-DMT for treatment-resistant depression', '41879760'],
+    ['How does 5-methoxy-N,N-dimethyltryptamine work?', '35149998'],
+    ['Mebufotenin and MAOIs', '20942780'],
+    ['Esketamine monotherapy for depression', '40601310'],
+    ['Spravato contraindications', 'fda-spravato-2026'],
   ]) {
     const result = await answer(q)
     assert.ok(result.claims.length > 0, q)
@@ -55,6 +63,38 @@ test('topic matching returns the right published findings and no invented URLs',
       }
     }
   }
+})
+test('named preparations and similar molecules have distinct trial evidence', async () => {
+  for (const [name, id] of [
+    ['5-MeO-DMT', '41879760'],
+    ['5‑MeO‑DMT', '41879760'],
+    ['5meodmt', '41879760'],
+    ['Ayahuasca', '29903051'],
+  ]) {
+    const findings = await answer(name + ' for depression')
+    assert.ok(
+      findings.sources.some((s) => s.id === id),
+      name,
+    )
+    assert.ok(
+      findings.sources.every(
+        (s) => !studies.find((study) => study.id === s.id)?.compounds.includes('dmt'),
+      ),
+    )
+  }
+  for (const [question, source] of [
+    ['How is ayahuasca different from DMT?', '39254764'],
+    ['5 MeO DMT vs N,N-DMT', '42838215'],
+    ['Difference between esketamine and ketamine', 'fda-spravato-2025'],
+  ]) {
+    const comparison = await answer(question)
+    assert.deepEqual(
+      comparison.sources.map((s) => s.id),
+      [source],
+    )
+  }
+  assert.equal((await answer('Is 5-MeO-DMT FDA approved?')).sources.length, 0)
+  assert.equal((await answer('Is ayahuasca FDA approved?')).sources.length, 0)
 })
 test('insufficient evidence is explicit and does not trigger a speculative answer', async () => {
   for (const q of [

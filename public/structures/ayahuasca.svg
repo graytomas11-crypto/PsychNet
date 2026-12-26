@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200" fill="none" stroke="#16685f" stroke-linecap="round" stroke-linejoin="round">
+  <title>Botanical illustration of a branching vine</title>
+  <defs>
+    <g id="leaf">
+      <path stroke-width="3.4" d="M0 0C-8-37 12-61 44-75C84-94 115-72 148-85C130-60 132-32 97-6C75 10 28 17 0 0Z"/>
+      <path stroke-width="2.6" d="M-17 16C18-26 96-58 144-83"/>
+      <g stroke-width="1.9">
+        <path d="M11-11Q11-38 22-53M25-21Q28-57 43-71M41-31Q51-62 63-79M60-41Q71-69 85-79M80-51Q90-69 102-77M102-62Q114-74 119-76"/>
+        <path d="M12-12Q24-3 44 7M25-21Q45-7 69 5M41-31Q66-16 92-6M60-41Q88-28 111-24M80-51Q100-42 124-42M102-62Q117-60 131-59"/>
+      </g>
+    </g>
+  </defs>
+  <use href="#leaf" transform="translate(201 110)"/>
+  <use href="#leaf" transform="translate(166 120) scale(-.79 .79) rotate(9)"/>
+  <path stroke-width="3.4" d="M122 184C175 172 165 124 202 109M136 188C185 172 164 127 213 100M171 149C190 126 154 105 145 98M180 134C242 94 302 165 256 178C221 187 213 143 246 144C260 145 260 156 252 159"/>
+  <path stroke-width="2.1" d="M125 171C145 166 167 182 174 164C180 148 157 146 158 134C160 116 193 127 208 111"/>
+</svg>
