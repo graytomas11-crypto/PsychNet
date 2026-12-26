@@ -34,6 +34,24 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
     await context.route(/^https?:/, async (route) => {
       const request = route.request()
       const target = new URL(request.url())
+      if (
+        target.origin === origin &&
+        origin === 'https://psychnet.graysontomas.chatgpt.site' &&
+        request.method() === 'POST' &&
+        target.pathname.startsWith('/cdn-cgi/challenge-platform/')
+      ) {
+        const raw = request.postData() || ''
+        if (
+          /Test Person|rural veterans|feedback remotely|disclose personal|department shall|What do clinical trials|Ayahuasca and depression|Senate District/i.test(
+            raw,
+          )
+        ) {
+          unexpected.push('Form content in platform request')
+          return route.abort()
+        }
+        console.log('Recognized same-host Cloudflare security check')
+        return route.continue()
+      }
       const isModel = target.href === modelUrl
       // A public FDA digest contains “MDMA for PTSD”. Detect the submitted
       // question by its distinctive wording, not by the topic alone.

@@ -167,6 +167,15 @@ To include the hosted test in a fresh Chrome session, add `LIVE_GENERATION=1`. T
 PLAYWRIGHT_CHANNEL=chrome LIVE_GENERATION=1 LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e
 ```
 
+To verify the shared feed on both live sites, use these checks. They compare the displayed state documents and potentially active bill links to the downloaded records for each of the 500 state and compound pairs, exercise all ten research filters, then simulate an outage and recovery. Set `EXPECT_UPDATE` to the exact latest feed timestamp to test for a specific publication after GitHub’s cache has refreshed.
+
+```sh
+for origin in https://graytomas11-crypto.github.io https://psychnet.graysontomas.chatgpt.site
+do
+  PLAYWRIGHT_CHANNEL=chrome LIVE_UPDATES=1 LIVE_PAGES=1 PAGES_URL="$origin/PsychNet/" npm run test:e2e -- updates.spec.ts
+done
+```
+
 The separate browser suite switches off hosted AI to exercise local fallback. It permits read-only requests to the daily feed and specific Census and public roster URLs. It checks on-device inference, citations, a representative lookup, draft creation, a blocked model, unavailable directories and unexpected network requests. After publishing, verify the public deployment with `LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e`. Office changes or provider outages can require reviewing the expected results.
 
 The public project uses [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Publish only the contents of `out/`, including `.nojekyll`, at the root of the separate `gh-pages` branch. Keep source code on `main`. Changing `main` alone does not publish a new website. Review the output and verify the live URL after each release. To roll back, revert the relevant deployment commit on `gh-pages`.

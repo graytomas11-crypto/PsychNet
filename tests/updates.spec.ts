@@ -25,7 +25,8 @@ test('research, daily law checks and bill actions are filterable and sourced', a
   )
   if (response) {
     expect(response.request().method()).toBe('GET')
-    expect(response.request().headers().referer).toBeUndefined()
+    // Chrome may expose an empty provisional referer. Check the actual sent header.
+    expect(await response.request().headerValue('referer')).toBeNull()
     await expect(panel).toHaveAttribute('data-origin', 'daily')
     await expect(panel.locator('time')).toHaveAttribute('datetime', newest(data))
     if (process.env.EXPECT_UPDATE) expect(newest(data)).toBe(process.env.EXPECT_UPDATE)
@@ -88,6 +89,18 @@ test('research, daily law checks and bill actions are filterable and sourced', a
     if (live) {
       const expected = data.bills.states[code].items.filter((b) => b.status === 'active')
       await expect(panel.locator('.feed-results li')).toHaveCount(Math.min(12, expected.length))
+      for (const slug of slugs) {
+        await compound.selectOption(slug)
+        const links = await panel
+          .locator('.feed-results h3 a')
+          .evaluateAll((nodes) => nodes.map((a) => a.getAttribute('href')))
+        const wanted = expected
+          .filter((i) => i.compounds.includes(slug))
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .slice(0, 12)
+        expect(links, code + ' / ' + slug).toEqual(wanted.map((i) => i.url))
+      }
+      await compound.selectOption('')
     }
   }
   await state.selectOption('NY')
