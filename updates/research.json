@@ -1,0 +1,1608 @@
+{
+  "checkedAt": "2026-12-26T05:41:12.723Z",
+  "compounds": {
+    "psilocybin": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22psilocybin%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43210289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43210289/",
+          "date": "2026-12-18",
+          "title": "Psilocybin Administration for People at Risk for Alcohol Use Disorder: A Real‑world Pilot Study.",
+          "journal": "J Addict Med",
+          "kind": "Journal Article",
+          "doi": "10.1097/adm.0000000000001820",
+          "firstIndexed": "2026-12-19"
+        },
+        {
+          "id": "43181125",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43181125/",
+          "date": "2026-12-13",
+          "title": "Psilocybin for obsessive-compulsive disorder: a systematic review and exploratory meta-analysis.",
+          "journal": "Eur Neuropsychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.euroneuro.2026.113929",
+          "firstIndexed": "2026-12-14"
+        },
+        {
+          "id": "43173308",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43173308/",
+          "date": "2026-12-12",
+          "title": "Therapeutic potential of psilocybin in obsessive-compulsive disorder: a systematic review of clinical evidence.",
+          "journal": "Eur Arch Psychiatry Clin Neurosci",
+          "kind": "Systematic Review",
+          "doi": "10.1007/s00406-026-02423-7",
+          "firstIndexed": "2026-12-12"
+        },
+        {
+          "id": "43205278",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43205278/",
+          "date": "2026-12-11",
+          "title": "Clinical guidance on psilocybin-assisted psychotherapy for depression: A rapid review and thematic analysis.",
+          "journal": "Psychiatry Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.psychres.2026.117700",
+          "firstIndexed": "2026-12-18"
+        },
+        {
+          "id": "43165193",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43165193/",
+          "date": "2026-12-10",
+          "title": "Psilocybin and the Gastrointestinal Tract.",
+          "journal": "JAMA",
+          "kind": "Journal Article",
+          "doi": "10.1001/jama.2026.23993",
+          "firstIndexed": "2026-12-11"
+        },
+        {
+          "id": "43165168",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43165168/",
+          "date": "2026-12-10",
+          "title": "Psilocybin and the Gastrointestinal Tract-Reply.",
+          "journal": "JAMA",
+          "kind": "Journal Article",
+          "doi": "10.1001/jama.2026.23996",
+          "firstIndexed": "2026-12-11"
+        },
+        {
+          "id": "43143319",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43143319/",
+          "date": "2026-12-05",
+          "title": "Behavioral effects of intraperitoneal psilocybin following four weeks of unpredictable chronic mild stress in male and female mice.",
+          "journal": "Prog Neuropsychopharmacol Biol Psychiatry",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.pnpbp.2026.112041",
+          "firstIndexed": "2026-12-06"
+        },
+        {
+          "id": "43142398",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43142398/",
+          "date": "2026-12-05",
+          "title": "The anatomical response window for Psilocybin in Alzheimer's Disease: A 5-HT2A Receptor-to-Network Framework.",
+          "journal": "Mol Neurobiol",
+          "kind": "Review",
+          "doi": "10.1007/s12035-026-06384-9",
+          "firstIndexed": "2026-12-06"
+        },
+        {
+          "id": "43140217",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43140217/",
+          "date": "2026-12-04",
+          "title": "Learning through experience: A mixed-methods investigation of psilocybin experiential therapist training.",
+          "journal": "Psychol Psychother",
+          "kind": "Journal Article",
+          "doi": "10.1111/papt.70123",
+          "firstIndexed": "2026-12-05"
+        },
+        {
+          "id": "43135984",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43135984/",
+          "date": "2026-12-04",
+          "title": "Psilocybin Transiently Recalibrates Medial Prefrontal Cortex Mitochondrial Biology and Induces Plasma GDF15 in Mice.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261506056",
+          "firstIndexed": "2026-12-05"
+        },
+        {
+          "id": "42031666",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42031666/",
+          "date": "2026-12-04",
+          "title": "Large-scale and Local Functional Connectivity Changes following Psilocybin Administration in Methamphetamine Use Disorder.",
+          "journal": "AJNR Am J Neuroradiol",
+          "kind": "Journal Article",
+          "doi": "10.3174/ajnr.a9364",
+          "firstIndexed": "2026-04-25"
+        },
+        {
+          "id": "43126858",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43126858/",
+          "date": "2026-12-02",
+          "title": "Preclinical pharmacology of psilocybin: review of pharmacokinetics, behavioral effects, and transcriptomic insights in healthy rodents.",
+          "journal": "Transl Psychiatry",
+          "kind": "Review",
+          "doi": "10.1038/s41398-026-04563-9",
+          "firstIndexed": "2026-12-03"
+        },
+        {
+          "id": "43126232",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43126232/",
+          "date": "2026-12-02",
+          "title": "Psilocybin therapy for psychological and existential distress: A scoping review.",
+          "journal": "J Pain Symptom Manage",
+          "kind": "Review",
+          "doi": "10.1016/j.jpainsymman.2026.11.015",
+          "firstIndexed": "2026-12-03"
+        },
+        {
+          "id": "43163711",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43163711/",
+          "date": "2026-12-01",
+          "title": "Associations between dimensions of the acute psilocybin experience and depressive symptoms in treatment-resistant depression: a secondary analysis of a randomised, placebo-controlled feasibility trial in the UK.",
+          "journal": "EClinicalMedicine",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.eclinm.2026.104379",
+          "firstIndexed": "2026-12-11"
+        },
+        {
+          "id": "43128564",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43128564/",
+          "date": "2026-12-01",
+          "title": "Mystical Experiences and Psychological Insights in Psilocybin-Assisted Cognitive Behavioral Therapy for Major Depressive Disorder.",
+          "journal": "Psychedelic Med (New Rochelle)",
+          "kind": "Journal Article",
+          "doi": "10.1177/28314425261512592",
+          "firstIndexed": "2026-12-03"
+        }
+      ]
+    },
+    "mdma": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22MDMA%22%20OR%20TITLE%3A%22methylenedioxymethamphetamine%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43154817",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43154817/",
+          "date": "2026-12-09",
+          "title": "A death-changing experience: Qualitative investigation of cancer patient and carer experiences of MDMA-assisted psychotherapy.",
+          "journal": "Palliat Support Care",
+          "kind": "Journal Article",
+          "doi": "10.1017/s147895152610385x",
+          "firstIndexed": "2026-12-09"
+        },
+        {
+          "id": "43153232",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43153232/",
+          "date": "2026-12-08",
+          "title": "The concentration of 3,4-methylenedioxymethamphetamine in emergency department patients is associated with serotonin toxicity and severity.",
+          "journal": "Clin Toxicol (Phila)",
+          "kind": "Journal Article",
+          "doi": "10.1080/15563650.2026.2767884",
+          "firstIndexed": "2026-12-09"
+        },
+        {
+          "id": "43145769",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43145769/",
+          "date": "2026-12-06",
+          "title": "Acute MDMA toxicity: A fatal case of the Ayus-Arieff syndrome in a young adult male.",
+          "journal": "J Forensic Sci",
+          "kind": "Case Reports",
+          "doi": "10.1111/1556-4029.70530",
+          "firstIndexed": "2026-12-07"
+        },
+        {
+          "id": "43136246",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43136246/",
+          "date": "2026-12-04",
+          "title": "A case report of venlafaxine misuse in an individual with an MDMA use disorder.",
+          "journal": "J Addict Dis",
+          "kind": "Journal Article",
+          "doi": "10.1080/10550887.2026.2767264",
+          "firstIndexed": "2026-12-05"
+        },
+        {
+          "id": "43138150",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43138150/",
+          "date": "2026-12-01",
+          "title": "Acute MDMA Shifts Corticolimbic Oscillations from Low-Frequency to Gamma Synchrony and Alters Directional Information Flow in Mice.",
+          "journal": "ACS Chem Neurosci",
+          "kind": "Journal Article",
+          "doi": "10.1021/acschemneuro.6c00580",
+          "firstIndexed": "2026-12-05"
+        },
+        {
+          "id": "43109678",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43109678/",
+          "date": "2026-11-30",
+          "title": "Who is appropriate for methylenedioxymethamphetamine-assisted psychotherapy? A study of suitability and preparation for methylenedioxymethamphetamine-assisted psychotherapy in individuals with post-traumatic stress disorder and comorbid alcohol use disorder.",
+          "journal": "Aust N Z J Psychiatry",
+          "kind": "Journal Article",
+          "doi": "10.1177/00048674261508347",
+          "firstIndexed": "2026-12-01"
+        },
+        {
+          "id": "43116116",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43116116/",
+          "date": "2026-11-14",
+          "title": "Could an empathogen like MDMA help prevent sexual offending?",
+          "journal": "Psychedelics (N Y)",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.psyche.2026.100048",
+          "firstIndexed": "2026-12-02"
+        },
+        {
+          "id": "43008413",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43008413/",
+          "date": "2026-11-07",
+          "title": "Changes in wellbeing, self-compassion and alexithymia in a proof of principle trial with MDMA-assisted therapy for major depressive disorder.",
+          "journal": "J Psychiatr Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.jpsychires.2026.11.014",
+          "firstIndexed": "2026-11-11"
+        },
+        {
+          "id": "43065519",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43065519/",
+          "date": "2026-11-06",
+          "title": "Mechanisms involved in the sex-dependent dopaminergic neurodegeneration induced by MDMA in a mouse model of adolescent drug exposure.",
+          "journal": "Front Pharmacol",
+          "kind": "Journal Article",
+          "doi": "10.3389/fphar.2026.1964354",
+          "firstIndexed": "2026-11-21"
+        },
+        {
+          "id": "42994762",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42994762/",
+          "date": "2026-11-06",
+          "title": "MDMA-assisted therapy for social anxiety disorder: A randomized, open-label, wait-list controlled trial.",
+          "journal": "J Affect Disord",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1016/j.jad.2026.122710",
+          "firstIndexed": "2026-11-07"
+        },
+        {
+          "id": "42962981",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42962981/",
+          "date": "2026-10-30",
+          "title": "MDMA-assisted therapy for veterans with comorbid posttraumatic stress disorder and alcohol use disorder: Clinical outcomes from the first open-label pilot trial.",
+          "journal": "Alcohol",
+          "kind": "Clinical Trial",
+          "doi": "10.1016/j.alcohol.2026.107464",
+          "firstIndexed": "2026-10-31"
+        },
+        {
+          "id": "42999641",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42999641/",
+          "date": "2026-10-27",
+          "title": "Adapted Massed Exposure Therapy Enhanced with MDMA for PTSD (aMETEMP): A randomized, double-masked protocol adapted for Veterans Affairs healthcare system.",
+          "journal": "Contemp Clin Trials Commun",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.conctc.2026.101705",
+          "firstIndexed": "2026-11-08"
+        },
+        {
+          "id": "42891831",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42891831/",
+          "date": "2026-10-17",
+          "title": "What goes up must comedown: prevalence rates, characteristics, and coping strategies concerning MDMA aftereffects.",
+          "journal": "Psychopharmacology (Berl)",
+          "kind": "Journal Article",
+          "doi": "10.1007/s00213-026-07187-5",
+          "firstIndexed": "2026-10-19"
+        },
+        {
+          "id": "42860436",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42860436/",
+          "date": "2026-10-11",
+          "title": "A living systematic review, meta-analysis, and open data resource of trials of MDMA-assisted therapy for PTSD.",
+          "journal": "Neuropsychopharmacology",
+          "kind": "Meta-Analysis",
+          "doi": "10.1038/s41386-026-02575-z",
+          "firstIndexed": "2026-10-19"
+        },
+        {
+          "id": "42767268",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42767268/",
+          "date": "2026-09-21",
+          "title": "Methylenedioxymethamphetamine (MDMA)-related fatal poisoning in Australia, 2016 to 2025: Trends, characteristics and toxicology.",
+          "journal": "Addiction",
+          "kind": "Journal Article",
+          "doi": "10.1111/add.70613",
+          "firstIndexed": "2026-09-22"
+        }
+      ]
+    },
+    "lsd": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22lysergic%20acid%20diethylamide%22%20OR%20TITLE%3A%22LSD%22%20OR%20TITLE%3A%22LSD-25%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43181209",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43181209/",
+          "date": "2026-12-09",
+          "title": "DMT vs. LSD: Short- and long-acting psychedelics share a core phenomenology but differ in meaning, insight, and joy.",
+          "journal": "Psychiatry Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.psychres.2026.117692",
+          "firstIndexed": "2026-12-14"
+        },
+        {
+          "id": "43124893",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43124893/",
+          "date": "2026-12-01",
+          "title": "Pharmacological Inhibition of MAPK Signaling Attenuates LSD-Induced Hallucinogenic-like Effects and Differentially Modulates Persistent Behavioral and Structural Plasticity in Mice.",
+          "journal": "ACS Chem Neurosci",
+          "kind": "Journal Article",
+          "doi": "10.1021/acschemneuro.6c00716",
+          "firstIndexed": "2026-12-03"
+        },
+        {
+          "id": "43036336",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43036336/",
+          "date": "2026-11-14",
+          "title": "The Forgotten Search for an LSD \"Antidote\".",
+          "journal": "Psychedelic Med (New Rochelle)",
+          "kind": "Journal Article",
+          "doi": "10.1177/28314425261507297",
+          "firstIndexed": "2026-11-16"
+        },
+        {
+          "id": "43031473",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43031473/",
+          "date": "2026-11-14",
+          "title": "Quantitative Analysis of Lysergic Acid Diethylamide: A Ring Study Among Five Swiss Drug Checking Services.",
+          "journal": "Drug Test Anal",
+          "kind": "Journal Article",
+          "doi": "10.1002/dta.70190",
+          "firstIndexed": "2026-11-15"
+        },
+        {
+          "id": "43034301",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43034301/",
+          "date": "2026-11-12",
+          "title": "A Pharmacological Basis for Some Bad LSD \"Trips\"?",
+          "journal": "Psychedelic Med (New Rochelle)",
+          "kind": "Journal Article",
+          "doi": "10.1177/28314425261505140",
+          "firstIndexed": "2026-11-15"
+        },
+        {
+          "id": "43009443",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43009443/",
+          "date": "2026-11-01",
+          "title": "Lysergic Acid Diethylamide Induces Transcriptional Changes Opposing Signatures of Brain Ageing and Neurodegeneration.",
+          "journal": "Aging Cell",
+          "kind": "Journal Article",
+          "doi": "10.1111/acel.70793",
+          "firstIndexed": "2026-11-11"
+        },
+        {
+          "id": "42960975",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42960975/",
+          "date": "2026-10-30",
+          "title": "Efficacy, safety, and tolerability of lysergic acid diethylamide for the treatment of depressive symptoms: A meta-analysis and systematic review.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261488460",
+          "firstIndexed": "2026-10-31"
+        },
+        {
+          "id": "42911464",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42911464/",
+          "date": "2026-10-22",
+          "title": "Lysergic acid diethylamide extends lifespan in Caenorhabditis elegans.",
+          "journal": "Biogerontology",
+          "kind": "Journal Article",
+          "doi": "10.1007/s10522-026-10521-1",
+          "firstIndexed": "2026-10-24"
+        },
+        {
+          "id": "42864445",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42864445/",
+          "date": "2026-10-12",
+          "title": "Investigating molecular and hemodynamic effects of LSD in the human brain.",
+          "journal": "Nat Neurosci",
+          "kind": "Journal Article",
+          "doi": "10.1038/s41593-026-02462-2",
+          "firstIndexed": "2026-10-19"
+        },
+        {
+          "id": "42844315",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42844315/",
+          "date": "2026-10-07",
+          "title": "LSD reconfigures cortical dynamics through faster brain rhythms and increased fractal dimension.",
+          "journal": "Commun Biol",
+          "kind": "Journal Article",
+          "doi": "10.1038/s42003-026-10629-7",
+          "firstIndexed": "2026-10-16"
+        },
+        {
+          "id": "42693948",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42693948/",
+          "date": "2026-10-01",
+          "title": "Non-Hallucinogenic LSD Analogue Boosts Immune Response to Colorectal Cancer.",
+          "journal": "Cancer Discov",
+          "kind": "Journal Article",
+          "doi": "10.1158/2159-8290.cd-rw2026-079",
+          "firstIndexed": "2026-09-04"
+        },
+        {
+          "id": "42626628",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42626628/",
+          "date": "2026-08-20",
+          "title": "Low-dose lysergic acid diethylamide alters subjective visual perception but not visual contrast surround suppression.",
+          "journal": "Neurosci Conscious",
+          "kind": "Journal Article",
+          "doi": "10.1093/nc/niag050",
+          "firstIndexed": "2026-08-22"
+        },
+        {
+          "id": "42574097",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42574097/",
+          "date": "2026-08-10",
+          "title": "The impact of fluoxetine on the aversive effects of lysergic acid diethylamide.",
+          "journal": "Exp Clin Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1037/pha0000876",
+          "firstIndexed": "2026-08-13"
+        },
+        {
+          "id": "42517918",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42517918/",
+          "date": "2026-07-28",
+          "title": "High-sensitivity immunochromatographic assay based on time-resolved fluorescence microspheres for the simultaneous detection of mescaline and LSD in hair.",
+          "journal": "Anal Bioanal Chem",
+          "kind": "Journal Article",
+          "doi": "10.1007/s00216-026-06706-9",
+          "firstIndexed": "2026-07-30"
+        },
+        {
+          "id": "42629248",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42629248/",
+          "date": "2026-07-17",
+          "title": "Interoceptive effects of N1-substituted lysergamides in rats: Role of agonist affinity at 5-hydroxytryptamine receptors and in vivo metabolism to lysergic acid diethylamide.",
+          "journal": "J Pharmacol Exp Ther",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.jpet.2026.104988",
+          "firstIndexed": "2026-08-22"
+        }
+      ]
+    },
+    "ketamine": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22ketamine%22%20OR%20TITLE%3A%22racemic%20ketamine%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43234226",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43234226/",
+          "date": "2026-12-23",
+          "title": "Maintenance and therapeutic benefits following ketamine-assisted therapy in adults with depressive disorders: A scoping review.",
+          "journal": "J Affect Disord",
+          "kind": "Review",
+          "doi": "10.1016/j.jad.2026.122917",
+          "firstIndexed": "2026-12-24"
+        },
+        {
+          "id": "43240385",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43240385/",
+          "date": "2026-12-22",
+          "title": "Development and validation of a highly sensitive LC-MS/MS method for trace determination of N-nitroso-ketamine in multidose ketamine hydrochloride injections.",
+          "journal": "J Chromatogr B Analyt Technol Biomed Life Sci",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.jchromb.2026.125422",
+          "firstIndexed": "2026-12-25"
+        },
+        {
+          "id": "43239667",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43239667/",
+          "date": "2026-12-22",
+          "title": "Longitudinal behavioral responses to ketamine, methionine, and Lactobacillus rhamnosus GG in a zebrafish model of schizophrenia-relevant mechanisms.",
+          "journal": "Behav Pharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1097/fbp.0000000000000907",
+          "firstIndexed": "2026-12-25"
+        },
+        {
+          "id": "43228851",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43228851/",
+          "date": "2026-12-22",
+          "title": "What do we know about ketamine for intubation?",
+          "journal": "Am J Respir Crit Care Med",
+          "kind": "Journal Article",
+          "doi": "10.1093/ajrccm/aamag691",
+          "firstIndexed": "2026-12-23"
+        },
+        {
+          "id": "43226617",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43226617/",
+          "date": "2026-12-22",
+          "title": "Single-dose Intravenous Ketamine Following a Medically Serious Suicide Attempt.",
+          "journal": "NEJM Evid",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1056/evidoa2600258",
+          "firstIndexed": "2026-12-23"
+        },
+        {
+          "id": "43222406",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43222406/",
+          "date": "2026-12-21",
+          "title": "Computational modeling with The Virtual Brain derives pharmacodynamics of ketamine.",
+          "journal": "PLoS Comput Biol",
+          "kind": "Journal Article",
+          "doi": "10.1371/journal.pcbi.1014055",
+          "firstIndexed": "2026-12-22"
+        },
+        {
+          "id": "43210342",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43210342/",
+          "date": "2026-12-18",
+          "title": "Long-term treatment outcomes in patients with ketamine cystitis after urological treatment.",
+          "journal": "World J Urol",
+          "kind": "Journal Article",
+          "doi": "10.1007/s00345-026-06998-7",
+          "firstIndexed": "2026-12-19"
+        },
+        {
+          "id": "43198986",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43198986/",
+          "date": "2026-12-16",
+          "title": "Overdose alarms and ketamine patches are among new projects to tackle addiction in UK.",
+          "journal": "BMJ",
+          "kind": "Journal Article",
+          "doi": "10.1136/bmj-2026-101763",
+          "firstIndexed": "2026-12-17"
+        },
+        {
+          "id": "43196150",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43196150/",
+          "date": "2026-12-16",
+          "title": "Efficacy and Safety of Multi-Dose Oral and Intravenous Ketamine Formulations in Treatment-Resistant Depression.",
+          "journal": "Ann Pharmacother",
+          "kind": "Journal Article",
+          "doi": "10.1177/10600280261514104",
+          "firstIndexed": "2026-12-17"
+        },
+        {
+          "id": "43190513",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43190513/",
+          "date": "2026-12-15",
+          "title": "Ketamine and cocaine induce divergent acute neurobiological effects and behavioural signatures in mice.",
+          "journal": "Br J Pharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1111/bph.70774",
+          "firstIndexed": "2026-12-16"
+        },
+        {
+          "id": "43187877",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43187877/",
+          "date": "2026-12-15",
+          "title": "Intravenous lidocaine-ketamine infusions associated with long-term remission of refractory neuropathic orofacial pain in a cat: a case report.",
+          "journal": "Vet Res Commun",
+          "kind": "Case Reports",
+          "doi": "10.1007/s11259-026-11675-6",
+          "firstIndexed": "2026-12-15"
+        },
+        {
+          "id": "43195361",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43195361/",
+          "date": "2026-12-14",
+          "title": "Correlation of hydroxynorketamine levels with depressive symptom improvement during repeated ketamine infusions: An exploratory secondary analysis of an open-label trial.",
+          "journal": "PCN Rep",
+          "kind": "Journal Article",
+          "doi": "10.1002/pcn5.70466",
+          "firstIndexed": "2026-12-17"
+        },
+        {
+          "id": "43195358",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43195358/",
+          "date": "2026-12-14",
+          "title": "Breakthrough Neuropathic Pain After Median Nerve Release: Management With Ultrasound-Guided Stellate Ganglion Block and Opioid-Sparing Multimodal Analgesia (Dexmedetomidine-Ketamine-Lidocaine): A Case Report.",
+          "journal": "Case Rep Anesthesiol",
+          "kind": "Journal Article",
+          "doi": "10.1155/cria/2504338",
+          "firstIndexed": "2026-12-17"
+        },
+        {
+          "id": "43186095",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43186095/",
+          "date": "2026-12-14",
+          "title": "Testing In-Person Screeners to Assess the Prevalence of Nonmedical Ketamine Use and to Offer a Longer, Ketamine-Focused Survey to People Who Use.",
+          "journal": "Subst Use Misuse",
+          "kind": "Journal Article",
+          "doi": "10.1080/10826084.2026.2777932",
+          "firstIndexed": "2026-12-15"
+        },
+        {
+          "id": "43172455",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43172455/",
+          "date": "2026-12-11",
+          "title": "Ketamine induces changes in neural complexity: A multi-metric cross-over EEG study analyzed with mixed, bayesian, and permutation approaches.",
+          "journal": "Neuroimage",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.neuroimage.2026.122395",
+          "firstIndexed": "2026-12-12"
+        }
+      ]
+    },
+    "ibogaine": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22ibogaine%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43160288",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43160288/",
+          "date": "2026-12-09",
+          "title": "Dreaming of a cure - Acute effects of ibogaine on brain activity and functional connectivity: A pharmacological MRI study.",
+          "journal": "Prog Neuropsychopharmacol Biol Psychiatry",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.pnpbp.2026.112039",
+          "firstIndexed": "2026-12-10"
+        },
+        {
+          "id": "43142405",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43142405/",
+          "date": "2026-12-05",
+          "title": "Ibogaine and noribogaine in addiction medicine: a quantitative appraisal of human clinical evidence, safety and proposed minimum design standards for future ibogaine and noribogaine trials.",
+          "journal": "Eur J Clin Pharmacol",
+          "kind": "Review",
+          "doi": "10.1007/s00228-026-04241-1",
+          "firstIndexed": "2026-12-06"
+        },
+        {
+          "id": "42874905",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42874905/",
+          "date": "2026-10-14",
+          "title": "Extracellular flux analysis and proteomic profiling indicate ibogaine promotes synaptic plasticity and neural repair by a metabolic preconditioning mechanism.",
+          "journal": "Eur J Pharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.ejphar.2026.179427",
+          "firstIndexed": "2026-10-19"
+        },
+        {
+          "id": "42873389",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42873389/",
+          "date": "2026-10-14",
+          "title": "Ibogaine for Substance Use Disorders.",
+          "journal": "Adv Ther",
+          "kind": "Review",
+          "doi": "10.1007/s12325-026-03814-x",
+          "firstIndexed": "2026-10-19"
+        },
+        {
+          "id": "42832835",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42832835/",
+          "date": "2026-10-03",
+          "title": "Alternative visions: The strategic partial medicalization of ibogaine treatment.",
+          "journal": "Soc Sci Med",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.socscimed.2026.119909",
+          "firstIndexed": "2026-10-16"
+        },
+        {
+          "id": "42733721",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42733721/",
+          "date": "2026-09-13",
+          "title": "Implications of Potential US FDA Approval of Psychedelics or Psychedelic-Adjacents Such as Ibogaine for Pharmacy in Japan.",
+          "journal": "Cureus",
+          "kind": "Review",
+          "doi": "10.7759/cureus.116178",
+          "firstIndexed": "2026-09-14"
+        },
+        {
+          "id": "42809289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42809289/",
+          "date": "2026-09-01",
+          "title": "Adverse Health Outcomes of Psilocybin, LSD, MDMA, Ibogaine, and 5-MeO-DMT.",
+          "journal": "JAMA Netw Open",
+          "kind": "Journal Article",
+          "doi": "10.1001/jamanetworkopen.2026.36756",
+          "firstIndexed": "2026-09-30"
+        },
+        {
+          "id": "42595017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42595017/",
+          "date": "2026-08-13",
+          "title": "Ibogaine as a double-edged sword: Developmental cardiotoxicity and neurobehavioral alterations in zebrafish.",
+          "journal": "Behav Brain Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.bbr.2026.116429",
+          "firstIndexed": "2026-08-15"
+        },
+        {
+          "id": "43003815",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43003815/",
+          "date": "2026-08-12",
+          "title": "Is ibogaine treatment durable? 12-month follow-up of magnesium-ibogaine therapy (MISTIC) in special operations veterans with traumatic brain injuries.",
+          "journal": "Transl Psychiatry",
+          "kind": "Journal Article",
+          "doi": "10.1038/s41398-026-04327-5",
+          "firstIndexed": "2026-11-10"
+        },
+        {
+          "id": "42520175",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42520175/",
+          "date": "2026-07-28",
+          "title": "Feasibility, safety and preliminary effects of ibogaine in patients with moderate and severe alcohol use disorder: a pilot, open-label study.",
+          "journal": "Trends Psychiatry Psychother",
+          "kind": "Journal Article",
+          "doi": "10.47626/2237-6089-2026-1437",
+          "firstIndexed": "2026-07-30"
+        },
+        {
+          "id": "42400152",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42400152/",
+          "date": "2026-07-06",
+          "title": "Toward a nuanced framework for the medical development of ibogaine and its analogues and derivatives: implications for psychopharmacology.",
+          "journal": "Expert Opin Drug Discov",
+          "kind": "Review",
+          "doi": "10.1080/17460441.2026.2693144",
+          "firstIndexed": "2026-07-04"
+        },
+        {
+          "id": "42330793",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42330793/",
+          "date": "2026-06-22",
+          "title": "Non-adherence to registration further undermines the methodologically weak Stanford University Magnesium-Ibogaine Study.",
+          "journal": "Int J Drug Policy",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.drugpo.2026.105408",
+          "firstIndexed": "2026-06-23"
+        },
+        {
+          "id": "42250921",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42250921/",
+          "date": "2026-06-01",
+          "title": "Ibogaine in the Vet Brain: Changes in Brain Metabolism and Connectivity After Ibogaine Administration in Veterans With Traumatic Brain Injury.",
+          "journal": "Biol Psychiatry Cogn Neurosci Neuroimaging",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.bpsc.2026.04.005",
+          "firstIndexed": "2026-06-07"
+        },
+        {
+          "id": "42228481",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42228481/",
+          "date": "2026-06-01",
+          "title": "Thirty Years of Ibogaine Research: A Literature Review on Clinical Perspectives.",
+          "journal": "J Clin Psychopharmacol",
+          "kind": "Review",
+          "doi": "10.1097/jcp.0000000000002197",
+          "firstIndexed": "2026-06-03"
+        },
+        {
+          "id": "42171381",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42171381/",
+          "date": "2026-05-22",
+          "title": "Exploring the Use of Ibogaine in Opioid Recovery: Insights from Lived Experience.",
+          "journal": "J Psychoactive Drugs",
+          "kind": "Journal Article",
+          "doi": "10.1080/02791072.2026.2673843",
+          "firstIndexed": "2026-05-23"
+        }
+      ]
+    },
+    "dmt": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22N%20N%20dimethyltryptamine%22%20OR%20TITLE%3A%22dimethyltryptamine%22%20OR%20TITLE%3A%22DMT%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43181209",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43181209/",
+          "date": "2026-12-09",
+          "title": "DMT vs. LSD: Short- and long-acting psychedelics share a core phenomenology but differ in meaning, insight, and joy.",
+          "journal": "Psychiatry Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.psychres.2026.117692",
+          "firstIndexed": "2026-12-14"
+        },
+        {
+          "id": "43132262",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43132262/",
+          "date": "2026-12-03",
+          "title": "Toxicity of the major bioactive compounds of ayahuasca, harmine and N,N-dimethyltryptamine, during early zebrafish development.",
+          "journal": "Chem Biol Interact",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.cbi.2026.112464",
+          "firstIndexed": "2026-12-05"
+        },
+        {
+          "id": "42838215",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42838215/",
+          "date": "2026-10-06",
+          "title": "Pharmacological, clinical, and translational evidence for N,N-dimethyltryptamine, 5-methoxy-N,N-dimethyltryptamine, and zalsupindole: a systematic review.",
+          "journal": "Prog Neuropsychopharmacol Biol Psychiatry",
+          "kind": "Systematic Review",
+          "doi": "10.1016/j.pnpbp.2026.111966",
+          "firstIndexed": "2026-10-16"
+        },
+        {
+          "id": "42768932",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42768932/",
+          "date": "2026-09-22",
+          "title": "N,N-Dimethyltryptamine and harmine formulation alters transient EEG topography sequences near the peak of the psychedelic state.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261481062",
+          "firstIndexed": "2026-09-22"
+        },
+        {
+          "id": "42768110",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42768110/",
+          "date": "2026-09-21",
+          "title": "Toxicokinetics and analytical toxicology of four N, N-dimethyltryptamine derivatives studied in human in vitro systems and in vivo by means of zebrafish embryos.",
+          "journal": "Arch Toxicol",
+          "kind": "Journal Article",
+          "doi": "10.1007/s00204-026-04552-3",
+          "firstIndexed": "2026-09-22"
+        },
+        {
+          "id": "42705377",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42705377/",
+          "date": "2026-09-07",
+          "title": "Higher signal diversity, network dysregulation, and increased well-being under DMT administration: An EEG study.",
+          "journal": "Brain Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.brainres.2026.150530",
+          "firstIndexed": "2026-09-09"
+        },
+        {
+          "id": "42689687",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42689687/",
+          "date": "2026-09-03",
+          "title": "Safety, pharmacokinetics, and pharmacodynamics of intravenously administered deuterated N,N-dimethyltryptamine (CYB004) in healthy volunteers.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261478616",
+          "firstIndexed": "2026-09-04"
+        },
+        {
+          "id": "42671902",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42671902/",
+          "date": "2026-08-31",
+          "title": "Pharmacokinetics, pharmacodynamics and safety of N,N-dimethyltryptamine administered intravenously in healthy smoking and non-smoking volunteers.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261473451",
+          "firstIndexed": "2026-09-01"
+        },
+        {
+          "id": "42427129",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42427129/",
+          "date": "2026-08-01",
+          "title": "Proliferative Effects of the Psychedelic N,N-Dimethyltryptamine (DMT) in Human Neural Stem Cells.",
+          "journal": "ACS Chem Neurosci",
+          "kind": "Journal Article",
+          "doi": "10.1021/acschemneuro.6c00209",
+          "firstIndexed": "2026-07-10"
+        },
+        {
+          "id": "42736341",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42736341/",
+          "date": "2026-07-22",
+          "title": "In silico insights into the adsorption and detection of dimethyltryptamine on metal doped C20 fullerene.",
+          "journal": "Sci Rep",
+          "kind": "Journal Article",
+          "doi": "10.1038/s41598-026-60826-x",
+          "firstIndexed": "2026-09-15"
+        },
+        {
+          "id": "42454183",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42454183/",
+          "date": "2026-07-14",
+          "title": "Micro-phenomenology of immersion and perceived presences under DMT.",
+          "journal": "Neurosci Conscious",
+          "kind": "Journal Article",
+          "doi": "10.1093/nc/niag015",
+          "firstIndexed": "2026-07-16"
+        },
+        {
+          "id": "42443620",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42443620/",
+          "date": "2026-07-14",
+          "title": "Combined DMT-harmine formulation reduces negative self-referential emotions during social self-evaluation: a randomized placebo-controlled trial in healthy volunteers.",
+          "journal": "Psychopharmacology (Berl)",
+          "kind": "Journal Article",
+          "doi": "10.1007/s00213-026-07118-4",
+          "firstIndexed": "2026-07-15"
+        },
+        {
+          "id": "42421344",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42421344/",
+          "date": "2026-07-08",
+          "title": "Beyond symptom reduction: DMT improves anxiety, life satisfaction, and quality of life in healthy volunteers and patients with depression.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261465005",
+          "firstIndexed": "2026-07-09"
+        },
+        {
+          "id": "42220002",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42220002/",
+          "date": "2026-06-01",
+          "title": "Global increases in brain glucose metabolism following acute N,N-dimethyltryptamine and harmine administration in healthy volunteers: A randomized [18F]FDG-PET study.",
+          "journal": "J Cereb Blood Flow Metab",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1177/0271678x261454172",
+          "firstIndexed": "2026-06-02"
+        },
+        {
+          "id": "41468116",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41468116/",
+          "date": "2026-06-01",
+          "title": "Time-resolved Neural and Experience Dynamics of Medium- and High-dose N,N-Dimethyltryptamine (DMT).",
+          "journal": "J Cogn Neurosci",
+          "kind": "Journal Article",
+          "doi": "10.1162/jocn.a.2423",
+          "firstIndexed": "2026-01-02"
+        }
+      ]
+    },
+    "mescaline": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22mescaline%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43055082",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43055082/",
+          "date": "2026-11-19",
+          "title": "Mescaline enhances emotional empathy via 5-HT2A receptor activation.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261504423",
+          "firstIndexed": "2026-11-20"
+        },
+        {
+          "id": "42517918",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42517918/",
+          "date": "2026-07-28",
+          "title": "High-sensitivity immunochromatographic assay based on time-resolved fluorescence microspheres for the simultaneous detection of mescaline and LSD in hair.",
+          "journal": "Anal Bioanal Chem",
+          "kind": "Journal Article",
+          "doi": "10.1007/s00216-026-06706-9",
+          "firstIndexed": "2026-07-30"
+        },
+        {
+          "id": "42299720",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42299720/",
+          "date": "2026-06-17",
+          "title": "Psychedelic Therapy: A Primer for Primary Care Clinicians-Mescaline.",
+          "journal": "Am J Ther",
+          "kind": "Review",
+          "doi": "10.1097/mjt.0000000000002160",
+          "firstIndexed": "2026-06-16"
+        },
+        {
+          "id": "42168715",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42168715/",
+          "date": "2026-05-21",
+          "title": "Mescaline Alters Cerebellar Function, Global Connectivity, and Frequency-Selective Acoustic Gating: A BOLD fMRI Study in Awake Rats.",
+          "journal": "Neurosci Bull",
+          "kind": "Journal Article",
+          "doi": "10.1007/s12264-026-01632-3",
+          "firstIndexed": "2026-05-22"
+        },
+        {
+          "id": "42442832",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42442832/",
+          "date": "2026-04-01",
+          "title": "[Research Progress on Mescaline and Its Analogues].",
+          "journal": "Fa Yi Xue Za Zhi",
+          "kind": "Review",
+          "doi": "10.12116/j.issn.1004-5619.2024.340703",
+          "firstIndexed": "2026-07-15"
+        },
+        {
+          "id": "41977267",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41977267/",
+          "date": "2026-03-28",
+          "title": "The Ethnopharmacological Use of Mescaline for Psychiatric Disorders: A Systematic Review.",
+          "journal": "Int J Mol Sci",
+          "kind": "Systematic Review",
+          "doi": "10.3390/ijms27073081",
+          "firstIndexed": "2026-04-14"
+        },
+        {
+          "id": "41101522",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41101522/",
+          "date": "2025-10-14",
+          "title": "The first applications of mescaline in psychiatry: The case of Madame Louise Françoise R. and its contemporary relevance.",
+          "journal": "Neuropharmacology",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.neuropharm.2025.110707",
+          "firstIndexed": "2025-10-17"
+        },
+        {
+          "id": "40658345",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40658345/",
+          "date": "2025-07-14",
+          "title": "Pharmacokinetics, Pharmacodynamics, and Urinary Recovery of Oral Mescaline Hydrochloride in Healthy Participants.",
+          "journal": "Clin Pharmacokinet",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1007/s40262-025-01544-x",
+          "firstIndexed": "2025-07-14"
+        },
+        {
+          "id": "39587436",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39587436/",
+          "date": "2024-11-25",
+          "title": "Safety pharmacology of acute mescaline administration in healthy participants.",
+          "journal": "Br J Clin Pharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1111/bcp.16349",
+          "firstIndexed": "2024-11-26"
+        },
+        {
+          "id": "39547368",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39547368/",
+          "date": "2024-11-14",
+          "title": "Mescaline-induced behavioral alterations are mediated by 5-HT2A and 5-HT2C receptors in rats.",
+          "journal": "Pharmacol Biochem Behav",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.pbb.2024.173903",
+          "firstIndexed": "2024-11-18"
+        },
+        {
+          "id": "41221454",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41221454/",
+          "date": "2024-10-30",
+          "title": "Gheorghe Marinescu's studies on the influence of mescaline on artistic creativity.",
+          "journal": "Med Pharm Rep",
+          "kind": "Journal Article",
+          "doi": "10.15386/mpr-2901",
+          "firstIndexed": "2025-11-12"
+        },
+        {
+          "id": "39349427",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39349427/",
+          "date": "2024-09-30",
+          "title": "Acute dose-dependent effects of mescaline in a double-blind placebo-controlled study in healthy subjects.",
+          "journal": "Transl Psychiatry",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1038/s41398-024-03116-2",
+          "firstIndexed": "2024-10-01"
+        },
+        {
+          "id": "38914683",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38914683/",
+          "date": "2024-07-01",
+          "title": "On the quest for mescaline.",
+          "journal": "Nat Chem Biol",
+          "kind": "Journal Article",
+          "doi": "10.1038/s41589-024-01675-5",
+          "firstIndexed": "2024-06-25"
+        },
+        {
+          "id": "38138432",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38138432/",
+          "date": "2023-12-05",
+          "title": "An Overview on the Hallucinogenic Peyote and Its Alkaloid Mescaline: The Importance of Context, Ceremony and Culture.",
+          "journal": "Molecules",
+          "kind": "Review",
+          "doi": "10.3390/molecules28247942",
+          "firstIndexed": "2023-12-24"
+        },
+        {
+          "id": "37231080",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37231080/",
+          "date": "2023-05-25",
+          "title": "Comparative acute effects of mescaline, lysergic acid diethylamide, and psilocybin in a randomized, double-blind, placebo-controlled cross-over study in healthy participants.",
+          "journal": "Neuropsychopharmacology",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1038/s41386-023-01607-2",
+          "firstIndexed": "2023-05-26"
+        }
+      ]
+    },
+    "ayahuasca": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22ayahuasca%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43221991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43221991/",
+          "date": "2026-12-21",
+          "title": "Fast and Maintained Antidepressant Effect of 4 Doses of Ayahuasca or Oral Esketamine for Major Depressive Disorder: A Double-Blind, Randomized, Active Comparator-Controlled Trial.",
+          "journal": "J Clin Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1097/jcp.0000000000002176",
+          "firstIndexed": "2026-12-22"
+        },
+        {
+          "id": "43192447",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43192447/",
+          "date": "2026-12-10",
+          "title": "Closed eyes, open vision: Ayahuasca-induced alpha-band functional brain networks correlate with visual and mystical experiences.",
+          "journal": "J Psychiatr Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.jpsychires.2026.12.010",
+          "firstIndexed": "2026-12-17"
+        },
+        {
+          "id": "43132262",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43132262/",
+          "date": "2026-12-03",
+          "title": "Toxicity of the major bioactive compounds of ayahuasca, harmine and N,N-dimethyltryptamine, during early zebrafish development.",
+          "journal": "Chem Biol Interact",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.cbi.2026.112464",
+          "firstIndexed": "2026-12-05"
+        },
+        {
+          "id": "42899817",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42899817/",
+          "date": "2026-10-19",
+          "title": "Evaluation of the Effects of Different Doses of Ayahuasca on Intelligence and Verbal Memory in Healthy Volunteers: A Preliminary, Exploratory, Double-Blind, Randomized, Placebo-controlled Study.",
+          "journal": "J Clin Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1097/jcp.0000000000002267",
+          "firstIndexed": "2026-10-21"
+        },
+        {
+          "id": "42864580",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42864580/",
+          "date": "2026-10-12",
+          "title": "Ayahuasca Impairs Fear Memory Reconsolidation and Promotes Rapid Structural Plasticity in the Hippocampus and Prelimbic Cortex.",
+          "journal": "Mol Neurobiol",
+          "kind": "Journal Article",
+          "doi": "10.1007/s12035-026-06264-2",
+          "firstIndexed": "2026-10-19"
+        },
+        {
+          "id": "42920482",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42920482/",
+          "date": "2026-10-09",
+          "title": "Intercultural pathways to indigenous mental health: the integration of ayahuasca in community care in the Yaqui intercultural medicine clinic in Sonora, Mexico.",
+          "journal": "Front Public Health",
+          "kind": "Journal Article",
+          "doi": "10.3389/fpubh.2026.1918846",
+          "firstIndexed": "2026-10-25"
+        },
+        {
+          "id": "42815586",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42815586/",
+          "date": "2026-09-30",
+          "title": "Ayahuasca treatment reduces 50-kHz ultrasonic vocalizations and modifies mesocorticolimbic monoamine neurochemistry in rats.",
+          "journal": "Pharmacol Biochem Behav",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.pbb.2026.174274",
+          "firstIndexed": "2026-10-01"
+        },
+        {
+          "id": "42785534",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42785534/",
+          "date": "2026-09-24",
+          "title": "Unveiling Ayahuasca: Comprehensive study of botanical and chemical diversity.",
+          "journal": "J Ethnopharmacol",
+          "kind": "Review",
+          "doi": "10.1016/j.jep.2026.122404",
+          "firstIndexed": "2026-09-26"
+        },
+        {
+          "id": "42762335",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42762335/",
+          "date": "2026-09-19",
+          "title": "Single ayahuasca administration mitigates long-term behavioral and neurochemical effects of early-life stress in rats.",
+          "journal": "J Neural Transm (Vienna)",
+          "kind": "Journal Article",
+          "doi": "10.1007/s00702-026-03287-w",
+          "firstIndexed": "2026-09-20"
+        },
+        {
+          "id": "42809662",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42809662/",
+          "date": "2026-09-18",
+          "title": "Single-Dose Ayahuasca for Depressive and Anxiety Symptoms Associated With Cancer Diagnosis: A Single-Blind Feasibility Proof-of-Concept Trial.",
+          "journal": "J Clin Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1097/jcp.0000000000002264",
+          "firstIndexed": "2026-09-30"
+        },
+        {
+          "id": "42812990",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42812990/",
+          "date": "2026-09-15",
+          "title": "Psilocybin and ayahuasca in treatment-resistant depression: clinical evidence, methodological constraints and ethical challenges: a narrative review.",
+          "journal": "Front Psychiatry",
+          "kind": "Review",
+          "doi": "10.3389/fpsyt.2026.1858319",
+          "firstIndexed": "2026-10-01"
+        },
+        {
+          "id": "43206512",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43206512/",
+          "date": "2026-09-10",
+          "title": "Prior ayahuasca experience is associated with improved mental health: observational data from ritualistic settings.",
+          "journal": "Npj Ment Health Res",
+          "kind": "Journal Article",
+          "doi": "10.1038/s44184-026-00235-0",
+          "firstIndexed": "2026-12-18"
+        },
+        {
+          "id": "42713547",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42713547/",
+          "date": "2026-08-09",
+          "title": "Severe Serotonin Syndrome With Acute Respiratory Failure Following Ayahuasca and Dextromethorphan Use: A Case Report.",
+          "journal": "Cureus",
+          "kind": "Case Reports",
+          "doi": "10.7759/cureus.114211",
+          "firstIndexed": "2026-09-10"
+        },
+        {
+          "id": "42401369",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42401369/",
+          "date": "2026-07-04",
+          "title": "Single Ayahuasca administration attenuates alcohol relapse and associated behavioral, neurochemical, and oxidative alterations in rats.",
+          "journal": "Prog Neuropsychopharmacol Biol Psychiatry",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.pnpbp.2026.111817",
+          "firstIndexed": "2026-07-05"
+        },
+        {
+          "id": "42128256",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42128256/",
+          "date": "2026-05-12",
+          "title": "Therapeutic properties of ayahuasca component N,N-Dimethyltryptamine in a pre-clinical model of Parkinson's disease.",
+          "journal": "Exp Neurol",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.expneurol.2026.115822",
+          "firstIndexed": "2026-05-15"
+        }
+      ]
+    },
+    "5-meo-dmt": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%225-MeO-DMT%22%20OR%20TITLE%3A%225%20methoxy%20N%20N%20dimethyltryptamine%22%20OR%20TITLE%3A%22mebufotenin%22%20OR%20TITLE%3A%225MeODMT%22%20OR%20TITLE%3A%22GH001%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "42931733",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42931733/",
+          "date": "2026-12-01",
+          "title": "Single Intranasal Administration of the Psychedelic Mebufotenin for Treatment-Resistant Depression: A Randomized Clinical Trial.",
+          "journal": "JAMA",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1001/jama.2026.18380",
+          "firstIndexed": "2026-10-27"
+        },
+        {
+          "id": "42983054",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42983054/",
+          "date": "2026-11-04",
+          "title": "From Toad Venom to Drug Development: The Clinical Pharmacology of Mebufotenin (5-MeO-DMT) in Treatment-Resistant Depression.",
+          "journal": "CNS Drugs",
+          "kind": "Review",
+          "doi": "10.1007/s40263-026-01346-0",
+          "firstIndexed": "2026-11-06"
+        },
+        {
+          "id": "42838215",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42838215/",
+          "date": "2026-10-06",
+          "title": "Pharmacological, clinical, and translational evidence for N,N-dimethyltryptamine, 5-methoxy-N,N-dimethyltryptamine, and zalsupindole: a systematic review.",
+          "journal": "Prog Neuropsychopharmacol Biol Psychiatry",
+          "kind": "Systematic Review",
+          "doi": "10.1016/j.pnpbp.2026.111966",
+          "firstIndexed": "2026-10-16"
+        },
+        {
+          "id": "42704210",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42704210/",
+          "date": "2026-09-07",
+          "title": "Exploratory Insights into 5-MeO-DMT Experiences on Reddit: A Thematic Analysis.",
+          "journal": "J Psychoactive Drugs",
+          "kind": "Journal Article",
+          "doi": "10.1080/02791072.2026.2727030",
+          "firstIndexed": "2026-09-07"
+        },
+        {
+          "id": "42809289",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42809289/",
+          "date": "2026-09-01",
+          "title": "Adverse Health Outcomes of Psilocybin, LSD, MDMA, Ibogaine, and 5-MeO-DMT.",
+          "journal": "JAMA Netw Open",
+          "kind": "Journal Article",
+          "doi": "10.1001/jamanetworkopen.2026.36756",
+          "firstIndexed": "2026-09-30"
+        },
+        {
+          "id": "42544757",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42544757/",
+          "date": "2026-08-03",
+          "title": "Psychological change processes in alcohol use disorder: A qualitative study of 5-methoxy-N,N-dimethyltryptamine (5-MeO-DMT) with cognitive behavioural therapy.",
+          "journal": "Addiction",
+          "kind": "Journal Article",
+          "doi": "10.1111/add.70555",
+          "firstIndexed": "2026-08-03"
+        },
+        {
+          "id": "42679167",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42679167/",
+          "date": "2026-08-01",
+          "title": "Inhalable Psychedelic 5-MeO-DMT Shows Promise in Treatment-Resistant Depression.",
+          "journal": "J Med Chem",
+          "kind": "Journal Article",
+          "doi": "10.1021/acs.jmedchem.6c02323",
+          "firstIndexed": "2026-09-02"
+        },
+        {
+          "id": "43074055",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43074055/",
+          "date": "2026-07-24",
+          "title": "5-MeO-DMT induces NEIL3-independent acute cell proliferation in the adult dentate gyrus.",
+          "journal": "Mol Brain",
+          "kind": "Journal Article",
+          "doi": "10.1186/s13041-026-01337-8",
+          "firstIndexed": "2026-11-24"
+        },
+        {
+          "id": "42247279",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42247279/",
+          "date": "2026-06-03",
+          "title": "Inhaled Mebufotenin (GH001) for Adult Patients With Postpartum Depression: A Phase 2a Open-Label Clinical Trial.",
+          "journal": "J Clin Psychiatry",
+          "kind": "Journal Article",
+          "doi": "10.4088/jcp.25m16284",
+          "firstIndexed": "2026-06-06"
+        },
+        {
+          "id": "42267234",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42267234/",
+          "date": "2026-06-01",
+          "title": "GH001 Efficacy is Independent of Prior Antidepressant Treatment Failures in Treatment-Resistant Depression: A Post Hoc Analysis of a Phase 2b Randomized Controlled Trial.",
+          "journal": "Psychopharmacol Bull",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.64719/pb.18507",
+          "firstIndexed": "2026-06-10"
+        },
+        {
+          "id": "41879760",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41879760/",
+          "date": "2026-06-01",
+          "title": "GH001 vs Placebo in Patients With Treatment-Resistant Depression: A Randomized Clinical Trial.",
+          "journal": "JAMA Psychiatry",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.1001/jamapsychiatry.2026.0096",
+          "firstIndexed": "2026-03-25"
+        },
+        {
+          "id": "42175700",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42175700/",
+          "date": "2026-05-23",
+          "title": "Speech markers of psychological change following a psychedelic 5-MeO-DMT retreat.",
+          "journal": "J Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1177/02698811261443690",
+          "firstIndexed": "2026-05-23"
+        },
+        {
+          "id": "41874919",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41874919/",
+          "date": "2026-03-24",
+          "title": "Intranasal 5-MeO-DMT Concomitant with SSRI for Treatment-Resistant Depression: A Proof-of-Concept Trial.",
+          "journal": "CNS Drugs",
+          "kind": "Journal Article",
+          "doi": "10.1007/s40263-025-01250-z",
+          "firstIndexed": "2026-03-24"
+        },
+        {
+          "id": "41796937",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41796937/",
+          "date": "2026-03-06",
+          "title": "Beyond the toad's kiss: Mapping acute 5-MeO-DMT effects on brain connectivity across sex and dose using awake rat neuroimaging.",
+          "journal": "Neuropharmacology",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.neuropharm.2026.110886",
+          "firstIndexed": "2026-03-10"
+        },
+        {
+          "id": "41714909",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41714909/",
+          "date": "2026-03-01",
+          "title": "Psychedelic Therapy: A Primer for Primary Care Clinicians-5-Methoxy-N,N-Dimethyltryptamine.",
+          "journal": "Am J Ther",
+          "kind": "Review",
+          "doi": "10.1097/mjt.0000000000002106",
+          "firstIndexed": "2026-02-20"
+        }
+      ]
+    },
+    "esketamine": {
+      "url": "https://europepmc.org/search?query=SRC%3AMED%20AND%20(TITLE%3A%22esketamine%22%20OR%20TITLE%3A%22S-ketamine%22%20OR%20TITLE%3A%22Spravato%22)%20AND%20FIRST_PDATE%3A%5B2016-01-01%20TO%202026-12-26%5D%20sort_date%3Ay",
+      "checkedAt": "2026-12-26T05:41:12.723Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "43234633",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43234633/",
+          "date": "2026-12-23",
+          "title": "Intranasal esketamine combined with monoamine oxidase inhibitors in a patient with resistant bipolar depression.",
+          "journal": "Encephale",
+          "kind": "Case Reports",
+          "doi": "10.1016/j.encep.2026.08.008",
+          "firstIndexed": "2026-12-24"
+        },
+        {
+          "id": "43078575",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43078575/",
+          "date": "2026-12-22",
+          "title": "Effect of esketamine on postoperative sleep disturbance in patients undergoing spine surgery: a randomized, double-blinded, placebo-controlled clinical trial.",
+          "journal": "Reg Anesth Pain Med",
+          "kind": "Journal Article",
+          "doi": "10.1136/rapm-2026-108374",
+          "firstIndexed": "2026-11-25"
+        },
+        {
+          "id": "43240533",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43240533/",
+          "date": "2026-12-21",
+          "title": "Esketamine ameliorates perioperative neurocognitive disorder by regulating the Sirt1/NF-κB/NLRP3 pathway in aged mice.",
+          "journal": "Biochem Biophys Res Commun",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.bbrc.2026.155080",
+          "firstIndexed": "2026-12-25"
+        },
+        {
+          "id": "43221991",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43221991/",
+          "date": "2026-12-21",
+          "title": "Fast and Maintained Antidepressant Effect of 4 Doses of Ayahuasca or Oral Esketamine for Major Depressive Disorder: A Double-Blind, Randomized, Active Comparator-Controlled Trial.",
+          "journal": "J Clin Psychopharmacol",
+          "kind": "Journal Article",
+          "doi": "10.1097/jcp.0000000000002176",
+          "firstIndexed": "2026-12-22"
+        },
+        {
+          "id": "43219347",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43219347/",
+          "date": "2026-12-21",
+          "title": "Effects of subanaesthetic S-ketamine on postoperative delirium in older patients undergoing thoracic surgery: a randomised, double-blind, active-controlled non-inferiority trial.",
+          "journal": "Anaesthesia",
+          "kind": "Journal Article",
+          "doi": "10.1111/anae.70469",
+          "firstIndexed": "2026-12-22"
+        },
+        {
+          "id": "43216806",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43216806/",
+          "date": "2026-12-19",
+          "title": "Effect of different modes of administration of esketamine on the incidence of rebound pain upon cessation of supraclavicular brachial plexus block: A randomised controlled trial: Running title: Perineural versus intravenous esketamine and rebound pain.",
+          "journal": "Anaesth Crit Care Pain Med",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.accpm.2026.102039",
+          "firstIndexed": "2026-12-20"
+        },
+        {
+          "id": "43198421",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43198421/",
+          "date": "2026-12-14",
+          "title": "Acute doxycycline, alone or associated with cannabidiol or S-ketamine, exerts rapid and long-lasting antidepressant-like effects and counteracts S-ketamine psychomotor side effects.",
+          "journal": "J Psychiatr Res",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.jpsychires.2026.12.029",
+          "firstIndexed": "2026-12-17"
+        },
+        {
+          "id": "43181304",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43181304/",
+          "date": "2026-12-13",
+          "title": "Dissociation features and the relationship to antidepressant efficacy after esketamine infusion in adolescents with major depression: A longitudinal controlled trial.",
+          "journal": "J Affect Disord",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.jad.2026.122866",
+          "firstIndexed": "2026-12-14"
+        },
+        {
+          "id": "43172439",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43172439/",
+          "date": "2026-12-11",
+          "title": "Esketamine versus Dexmedetomidine for Prevention of Postoperative Delirium after Noncardiac Surgery in Elderly Patients Admitted to the Anesthesia Intensive Care Unit: A Randomized Noninferiority Trial.",
+          "journal": "Anaesth Crit Care Pain Med",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.accpm.2026.102022",
+          "firstIndexed": "2026-12-12"
+        },
+        {
+          "id": "43172437",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43172437/",
+          "date": "2026-12-11",
+          "title": "Effects of Intraoperative Dexmedetomidine, Esketamine, or Their Combination on Postoperative Sleep Quality in Older Patients Undergoing Total Hip Arthroplasty: A Randomized, Double-Blind, Three-Arm Trial.",
+          "journal": "Anaesth Crit Care Pain Med",
+          "kind": "Journal Article",
+          "doi": "10.1016/j.accpm.2026.102021",
+          "firstIndexed": "2026-12-12"
+        },
+        {
+          "id": "43160665",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43160665/",
+          "date": "2026-12-09",
+          "title": "Spravato (Esketamine): A New US Food and Drug Administration Approval Arrives but Questions Remain.",
+          "journal": "Pharmacopsychiatry",
+          "kind": "Journal Article",
+          "doi": "10.1055/a-3014-3905",
+          "firstIndexed": "2026-12-10"
+        },
+        {
+          "id": "43180747",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43180747/",
+          "date": "2026-12-08",
+          "title": "Effect of Postoperative Low-Dose Esketamine on Analgesia in Children with Developmental Dysplasia of the Hip: A Randomized Controlled Trial.",
+          "journal": "J Pain Res",
+          "kind": "Clinical Trial",
+          "doi": "10.2147/jpr.s658996",
+          "firstIndexed": "2026-12-13"
+        },
+        {
+          "id": "43149846",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43149846/",
+          "date": "2026-12-08",
+          "title": "Effects and safety of perioperative esketamine in adults undergoing sevoflurane anesthesia: a systematic review and meta-analysis with trial sequential analysis.",
+          "journal": "Eur J Clin Pharmacol",
+          "kind": "Meta-Analysis",
+          "doi": "10.1007/s00228-026-04237-x",
+          "firstIndexed": "2026-12-08"
+        },
+        {
+          "id": "43169498",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43169498/",
+          "date": "2026-12-05",
+          "title": "Effect of Low-Dose Esketamine on Fospropofol Disodium-Induced Paresthesia and Postoperative Recovery in Women Undergoing Laparoscopic Surgery: A Prospective, Randomized, Double-Blind, Controlled Trial.",
+          "journal": "Drug Des Devel Ther",
+          "kind": "Randomized Controlled Trial",
+          "doi": "10.2147/dddt.s663151",
+          "firstIndexed": "2026-12-12"
+        },
+        {
+          "id": "43207832",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43207832/",
+          "date": "2026-12-03",
+          "title": "Multimodal analgesia with esketamine and erector spinae plane block for chronic post-surgical pain after thoracoscopic lobectomy: a randomized clinical trial.",
+          "journal": "Front Pain Res (Lausanne)",
+          "kind": "Clinical Trial",
+          "doi": "10.3389/fpain.2026.1810809",
+          "firstIndexed": "2026-12-18"
+        }
+      ]
+    }
+  },
+  "audit": {
+    "checkedAt": "2026-12-26T05:41:12.723Z",
+    "total": 42,
+    "checked": 42,
+    "status": "ok",
+    "notices": [
+      {
+        "id": "37709999",
+        "type": "Correction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39375459/"
+      },
+      {
+        "id": "36001306",
+        "type": "Correction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/36103174/"
+      },
+      {
+        "id": "34515824",
+        "type": "Correction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34570244/"
+      },
+      {
+        "id": "32638916",
+        "type": "Correction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33237257/"
+      },
+      {
+        "id": "30685771",
+        "type": "Correction",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30846853/"
+      }
+    ]
+  }
+}

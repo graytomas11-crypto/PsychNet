@@ -565,3 +565,19 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Updates
+-------
+PsychNet selects, classifies and links legislative data from Govbot, Chi Hack Night.
+https://getgovbot.org/download/
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Research citation metadata comes from PubMed via Europe PMC.
+https://europepmc.org/RestfulWebService
+https://www.ncbi.nlm.nih.gov/home/about/policies/
+
+Federal schedule references use 21 CFR Part 1308 in the eCFR.
+https://www.ecfr.gov/current/title-21/chapter-II/part-1308
+Other state and legislative materials link to their respective sources.
+Third-party publications and legal materials retain their applicable terms.
