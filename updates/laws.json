@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-26T06:49:13.715Z",
+  "checkedAt": "2026-12-26T07:11:55.835Z",
   "states": {
     "AL": {
       "sources": [
@@ -7,7 +7,7 @@
           "title": "Alabama Administrative Code · 420-7-2-.01 · Authority and updates",
           "url": "https://admincode.alaleg.gov/api/rule/420-7-2-.01",
           "digest": "v1:dfdf3c1c2f8e5f82cd1a4dd54bdcf3dae846479932adaf66edf5387a7415176a",
-          "checkedAt": "2026-12-26T06:48:57.600Z",
+          "checkedAt": "2026-12-26T07:10:38.001Z",
           "matches": [],
           "terms": {},
           "status": "ok",
@@ -15,7 +15,7 @@
             "title": "Public health department · explanatory guide",
             "url": "https://www.alabamapublichealth.gov/pharmacy/controlled-substances.html",
             "digest": "v1:a4ba8a7bad1dc04f427d64e0523cf1519bf893ec8760f95420a368a49613ee7a",
-            "checkedAt": "2026-12-26T06:48:58.051Z",
+            "checkedAt": "2026-12-26T07:10:38.459Z",
             "matches": [
               "psilocybin",
               "mdma",
@@ -38,7 +38,7 @@
           "title": "Alabama Administrative Code · 420-7-2-A · Controlled substances list",
           "url": "https://admincode.alaleg.gov/api/rule/420-7-2-A",
           "digest": "v1:419c6fd7660a83e69a268efd3c0ab3d9d74e0f14f3d199ad6f5553e2dcdc6238",
-          "checkedAt": "2026-12-26T06:48:59.787Z",
+          "checkedAt": "2026-12-26T07:10:40.085Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -66,7 +66,7 @@
           "title": "Alabama Board of Medical Examiners · 540-X-4-.06 · Prescribing requirements",
           "url": "https://admincode.alaleg.gov/api/rule/540-X-4-.06",
           "digest": "v1:ea14518a18a6540c5ac4dbb30415872e5c0961481a5aa591280cd177db597118",
-          "checkedAt": "2026-12-26T06:49:00.183Z",
+          "checkedAt": "2026-12-26T07:10:40.575Z",
           "matches": [],
           "terms": {},
           "status": "ok",
@@ -75,7 +75,7 @@
             "title": "Board guidance · ketamine and esketamine",
             "url": "https://www.albme.gov/uploads/pdfs/Ketamine_Position_Statement_and_Guidelines-_Jan_15_26_Revised.pdf",
             "digest": "v1:e1bd35dbfd18bfc391682161a2d49b692b351db412dfe1b71a0471a65c9a7c67",
-            "checkedAt": "2026-12-26T06:49:01.070Z",
+            "checkedAt": "2026-12-26T07:10:41.407Z",
             "matches": [
               "ketamine",
               "esketamine"
@@ -90,7 +90,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.183Z"
+      "checkedAt": "2026-12-26T07:10:40.575Z"
     },
     "AK": {
       "sources": [
@@ -98,7 +98,7 @@
           "title": "Alaska Legislature · AS 11.71.010–090 · Controlled substance offenses",
           "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=11.71.010&secEnd=11.71.090",
           "digest": "v1:1fa65dba6b1ad79497cb0b155fad3f28baa8739b3a9af6d4034c53ee694ea987",
-          "checkedAt": "2026-12-26T06:48:57.563Z",
+          "checkedAt": "2026-12-26T07:10:37.946Z",
           "matches": [],
           "terms": {},
           "status": "ok",
@@ -107,7 +107,7 @@
             "title": "Health department · psychedelic education",
             "url": "https://health.alaska.gov/en/education/next-move/get-the-facts/psychedelics/",
             "digest": "v1:c367acb383cd889d74d48c9d883f354824a3eb1efd041a0ce3ffa065ed0f3f74",
-            "checkedAt": "2026-12-26T06:48:58.208Z",
+            "checkedAt": "2026-12-26T07:10:38.509Z",
             "matches": [
               "psilocybin",
               "mdma",
@@ -133,7 +133,7 @@
         {
           "title": "Alaska Legislature · AS 11.71.150",
           "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=11.71.150&secEnd=11.71.150",
-          "checkedAt": "2026-12-26T06:48:58.618Z",
+          "checkedAt": "2026-12-26T07:10:38.992Z",
           "digest": "section-v1:0fc11446a981ec155a8cf9a43bed628042f0f4ef87e15d7d8fe9466029ad5ff4",
           "matches": [
             "psilocybin",
@@ -162,7 +162,7 @@
         {
           "title": "Alaska Legislature · AS 11.71.170",
           "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=11.71.170&secEnd=11.71.170",
-          "checkedAt": "2026-12-26T06:48:59.116Z",
+          "checkedAt": "2026-12-26T07:10:39.310Z",
           "digest": "section-v1:81d335af0234787d66c06f947ae0c6c01b24abeadf3566c6244661b33726f616",
           "matches": [
             "ketamine"
@@ -180,7 +180,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:48:59.116Z"
+      "checkedAt": "2026-12-26T07:10:39.310Z"
     },
     "AZ": {
       "sources": [
@@ -188,7 +188,7 @@
           "title": "Arizona Revised Statutes § 13-3401 · Drug definitions",
           "url": "https://www.azleg.gov/ars/13/03401.htm",
           "digest": "v1:f7e2a8bca344d35722053b818e14b5ca47a330bbf586f428ed1b2bdda6321747",
-          "checkedAt": "2026-12-26T06:49:01.995Z",
+          "checkedAt": "2026-12-26T07:10:42.132Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -211,7 +211,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:01.995Z"
+      "checkedAt": "2026-12-26T07:10:42.132Z"
     },
     "AR": {
       "sources": [
@@ -219,7 +219,7 @@
           "title": "Arkansas Department of Health · Controlled substances",
           "url": "https://codeofarrules.arkansas.gov/Rules/PartDocument?partID=705",
           "digest": "v1:1bbb9db14e0e7f615f7bbe94c3341ed5be5e76cd6e83daacb60c45fcd8cf502c",
-          "checkedAt": "2026-12-26T06:49:03.746Z",
+          "checkedAt": "2026-12-26T07:10:46.204Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -244,7 +244,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.746Z"
+      "checkedAt": "2026-12-26T07:10:46.204Z"
     },
     "CA": {
       "sources": [
@@ -258,7 +258,7 @@
             "url": "https://california.public.law/codes/health_and_safety_code_section_11054"
           },
           "digest": "v1:5f91558897505cdf16e96e489099d453e93b35dd98314d3b5c5232545c6033f3",
-          "checkedAt": "2026-12-26T06:48:59.948Z",
+          "checkedAt": "2026-12-26T07:10:40.248Z",
           "matches": [
             "psilocybin",
             "lsd",
@@ -286,7 +286,7 @@
             "url": "https://california.public.law/codes/health_and_safety_code_section_11056"
           },
           "digest": "v1:1b2c8bc6680b84b3473a8662e5a259cb27e5aa8497ec929060e8a2084785d2fe",
-          "checkedAt": "2026-12-26T06:49:00.095Z",
+          "checkedAt": "2026-12-26T07:10:40.386Z",
           "matches": [
             "ketamine"
           ],
@@ -298,7 +298,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.095Z"
+      "checkedAt": "2026-12-26T07:10:40.386Z"
     },
     "CO": {
       "sources": [
@@ -312,7 +312,7 @@
             "title": "Colorado General Assembly · published titles"
           },
           "digest": "v1:4c27ebe52e3f8f1a7c16c5d32f260f4d4006e72d088a1aabebde5aae97ffff26",
-          "checkedAt": "2026-12-26T06:49:09.607Z",
+          "checkedAt": "2026-12-26T07:10:43.988Z",
           "changedAt": "2026-12-26T06:47:01.817Z",
           "matches": [
             "psilocybin",
@@ -337,7 +337,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:09.607Z"
+      "checkedAt": "2026-12-26T07:10:43.988Z"
     },
     "CT": {
       "sources": [
@@ -347,7 +347,7 @@
           "resolver": "CT",
           "edition": "2026-05-13",
           "digest": "v1:6abb9e4157f36dd4316c8fb778549776bd0922100344017e15be8ce9d2fc5e23",
-          "checkedAt": "2026-12-26T06:49:05.573Z",
+          "checkedAt": "2026-12-26T07:10:45.558Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -372,7 +372,7 @@
             "title": "Consumer Protection · enforcement guide",
             "url": "https://portal.ct.gov/-/media/dcp/drug_control/pdf/controlleddrugschedulesviolationspenaltiespdf.pdf",
             "digest": "v1:5865e92f449cffb82f5606583207b275d7bd5998047e521caa8e46e8a3e2364f",
-            "checkedAt": "2026-12-26T06:49:07.394Z",
+            "checkedAt": "2026-12-26T07:10:47.107Z",
             "matches": [
               "psilocybin",
               "mdma",
@@ -397,7 +397,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:05.573Z"
+      "checkedAt": "2026-12-26T07:10:45.558Z"
     },
     "DE": {
       "sources": [
@@ -405,7 +405,7 @@
           "title": "Delaware Code · Title 16, Ch. 47, Subchapter II",
           "url": "https://delcode.delaware.gov/title16/c047/sc02/",
           "digest": "v1:6a749d533ee438cf2d201162f2313edbcd250d0738d32b048b7b3a21c6e908cc",
-          "checkedAt": "2026-12-26T06:49:02.402Z",
+          "checkedAt": "2026-12-26T07:10:43.174Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -428,7 +428,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:02.402Z"
+      "checkedAt": "2026-12-26T07:10:43.174Z"
     },
     "FL": {
       "sources": [
@@ -436,7 +436,7 @@
           "title": "Florida Statutes § 893.03",
           "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0800-0899/0893/Sections/0893.03.html",
           "digest": "v1:b409041ecda0c98f9d4a3248f4b3f0952509adf616c74d29fca567ad55e18e2a",
-          "checkedAt": "2026-12-26T06:49:02.833Z",
+          "checkedAt": "2026-12-26T07:10:44.636Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -461,15 +461,51 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:02.833Z"
+      "checkedAt": "2026-12-26T07:10:44.636Z"
     },
     "GA": {
       "sources": [
         {
-          "title": "Georgia Code · Title 16, 2025 supplement",
+          "title": "Georgia Code · § 16-13-25 · Schedule I and 2026 amendments",
           "url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t16-ch12-17-%28v14b%29-pdf.pdf",
-          "digest": "v1:fae7af9a4ad4829b9d287fe71346d4ab7b696044aa3ab844528864cd82a88f3b",
-          "checkedAt": "2026-12-26T06:49:03.058Z",
+          "resolver": "GACODE",
+          "citations": [
+            {
+              "title": "Legislative Counsel · 2026 Code index, PDF p. 64",
+              "url": "https://www.legis.ga.gov/api/document/docs/default-source/general-statutes/sumdoc2026_finalb6de4f3e-b2e8-49d5-bc38-34c4f39c2207.pdf#page=64"
+            },
+            {
+              "title": "Act 390 · HB 1329 § 1",
+              "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-1329/download#page=1"
+            },
+            {
+              "title": "Act 476 · HB 382 §§ 2, 3 and 8",
+              "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download#page=2"
+            },
+            {
+              "title": "Act 712 · SB 220 § 3-9",
+              "url": "https://gov.georgia.gov/document/2026-signed-legislation/sb-220/download#page=18"
+            },
+            {
+              "title": "Governor · signed legislation by session",
+              "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation"
+            },
+            {
+              "title": "2026 regular session",
+              "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026"
+            },
+            {
+              "title": "2026 special session",
+              "url": "https://gov.georgia.gov/executive-action/legislation/signed-legislation/2026-special-session"
+            },
+            {
+              "title": "Special session · SB 3EX",
+              "url": "https://gov.georgia.gov/document/2026-special-session-signed-legislation/sb-3ex/download"
+            }
+          ],
+          "digest": "v1:20713bd63727cdc4ea5de1b326a8140ac8b6b52ad81d2ac34d364b4d8d726d73",
+          "checkedAt": "2026-12-26T07:10:47.953Z",
+          "changedAt": "2026-12-26T07:10:47.953Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -486,14 +522,72 @@
             "dmt": "Dimethyltryptamine",
             "mescaline": "Mescaline"
           },
-          "status": "partial",
-          "note": "2025 supplement. See the separately monitored 2026 amendment. Later revisions may apply."
+          "status": "ok",
+          "note": "2025 Schedule I supplement with HB 1329, HB 382 and SB 220 from the 2026 Code index. Checked the 2026 regular and special sessions. See the separate HB 382 § 8 check for conditions on LSD and psilocybin provisions."
         },
         {
-          "title": "Georgia · HB 382 (2026) · § 16-13-25 amendment",
+          "title": "Georgia · Act 476 (HB 382) · Conditional effective dates",
           "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download",
+          "resolver": "GA382",
+          "citations": [
+            {
+              "title": "Georgia · § 8(a) and (b), signed act",
+              "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download#page=6"
+            },
+            {
+              "title": "Legislative Counsel · Act 476 effective dates",
+              "url": "https://www.legis.ga.gov/api/document/docs/default-source/general-statutes/sumdoc2026_finalb6de4f3e-b2e8-49d5-bc38-34c4f39c2207.pdf#page=18"
+            },
+            {
+              "title": "Drugs@FDA · application data",
+              "url": "https://open.fda.gov/apis/drug/drugsfda/download/"
+            },
+            {
+              "title": "FDA · latest monthly report checked",
+              "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=reportsSearch.process&rptName=0&reportSelectMonth=12&reportSelectYear=2026"
+            },
+            {
+              "title": "21 CFR Part 1308 · schedules checked",
+              "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-22/title-21.xml?part=1308&chapter=II"
+            },
+            {
+              "title": "U.S. House · 21 U.S.C. § 812",
+              "url": "https://uscode.house.gov/us/usc/t21/s812/"
+            },
+            {
+              "title": "DEA rules · lysergide tartrate search",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=drug-enforcement-administration&conditions%5Btype%5D%5B%5D=RULE&conditions%5Bpublication_date%5D%5Bgte%5D=2026-01-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-26&order=newest&per_page=1000&conditions%5Bterm%5D=%22lysergide%22+OR+%22lysergic+acid+diethylamide%22+OR+%22MM120%22+OR+%22MM-120%22+OR+%22DT120%22+OR+%22LSD-25%22+OR+%22LSD%22"
+            },
+            {
+              "title": "DEA rules · crystalline polymorph psilocybin search",
+              "url": "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bagencies%5D%5B%5D=drug-enforcement-administration&conditions%5Btype%5D%5B%5D=RULE&conditions%5Bpublication_date%5D%5Bgte%5D=2026-01-01&conditions%5Bpublication_date%5D%5Blte%5D=2026-12-26&order=newest&per_page=1000&conditions%5Bterm%5D=%22psilocybin%22+OR+%22psilocybine%22+OR+%22COMP360%22+OR+%22COMP-360%22"
+            }
+          ],
+          "conditions": {
+            "lsd": {
+              "fda": false,
+              "dea": false,
+              "schedule": false
+            },
+            "psilocybin": {
+              "fda": false,
+              "dea": false,
+              "schedule": false
+            },
+            "fdaExport": "2026-12-25",
+            "latestSubmission": "2026-12-18",
+            "reportDate": "2026-12-22",
+            "products": 52166,
+            "applications": 29537,
+            "withoutProducts": 356,
+            "deaRules": 37,
+            "deaThrough": "2026-12-26",
+            "ecfr": "2026-12-22",
+            "usc": "2026-12-17",
+            "exception": "Public Law 119-155"
+          },
           "digest": "v1:78a7d5afae8b0fc66f4aa579a256f4a9a7fdca02ecb006c39a840f1000824798",
-          "checkedAt": "2026-12-26T06:49:02.849Z",
+          "checkedAt": "2026-12-26T07:10:51.867Z",
           "matches": [
             "psilocybin",
             "lsd"
@@ -502,12 +596,12 @@
             "psilocybin": "Psilocybin",
             "lsd": "Lysergic acid diethylamide"
           },
-          "status": "partial",
-          "note": "Sections 2 and 3 have conditions in section 8. This check does not establish whether those conditions have been met."
+          "status": "ok",
+          "note": "July 1, 2026 is the general effective date. Sections 2 and 3 each require FDA approval under § 505, DEA scheduling and federal listing under 21 U.S.C. § 812 for the specified product. The two conditions operate independently."
         }
       ],
-      "status": "partial",
-      "checkedAt": "2026-12-26T06:49:03.058Z"
+      "status": "ok",
+      "checkedAt": "2026-12-26T07:10:51.867Z"
     },
     "HI": {
       "sources": [
@@ -515,7 +609,7 @@
           "title": "Hawaii Revised Statutes § 329-14",
           "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329/HRS_0329-0014.htm",
           "digest": "v1:7b3355a4259481f0479e22beedb13f5ee82860a34ceb16795a78103899aba940",
-          "checkedAt": "2026-12-26T06:48:57.686Z",
+          "checkedAt": "2026-12-26T07:10:37.942Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -540,7 +634,7 @@
           "title": "Hawaii Revised Statutes § 329-18",
           "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329/HRS_0329-0018.htm",
           "digest": "v1:3c9ce4249dd0c86c5a3788c79c9250f80568e56350c564bd3519c6552445860c",
-          "checkedAt": "2026-12-26T06:48:58.212Z",
+          "checkedAt": "2026-12-26T07:10:38.460Z",
           "matches": [
             "ketamine"
           ],
@@ -551,7 +645,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:48:58.212Z"
+      "checkedAt": "2026-12-26T07:10:38.460Z"
     },
     "ID": {
       "sources": [
@@ -559,7 +653,7 @@
           "title": "Idaho Code § 37-2705",
           "url": "https://legislature.idaho.gov/statutesrules/idstat/Title37/T37CH27/SECT37-2705/",
           "digest": "v1:7a86bf968f51a3061343ac682406034adae94478793e95c4c12335a32f201a4a",
-          "checkedAt": "2026-12-26T06:48:58.435Z",
+          "checkedAt": "2026-12-26T07:10:38.278Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -584,7 +678,7 @@
           "title": "Idaho Code § 37-2709",
           "url": "https://legislature.idaho.gov/statutesrules/idstat/Title37/T37CH27/SECT37-2709/",
           "digest": "v1:4c8d7f806f5d1bc6a5467c6a16a7527724d9b39aa885c9e702dd76083c1e477f",
-          "checkedAt": "2026-12-26T06:49:00.043Z",
+          "checkedAt": "2026-12-26T07:10:40.385Z",
           "matches": [
             "ketamine"
           ],
@@ -595,14 +689,14 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.043Z"
+      "checkedAt": "2026-12-26T07:10:40.385Z"
     },
     "IL": {
       "sources": [
         {
           "title": "Illinois Controlled Substances Act · 720 ILCS 570/204",
           "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K204.htm",
-          "checkedAt": "2026-12-26T06:48:57.554Z",
+          "checkedAt": "2026-12-26T07:10:37.841Z",
           "digest": "section-v1:e295a915ce30d61e7fae8dd7fe35a1890d2044769cfbdfdcbc2e3c6e8959b0f0",
           "matches": [
             "psilocybin",
@@ -631,7 +725,7 @@
         {
           "title": "Illinois Controlled Substances Act · 720 ILCS 570/208",
           "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K208.htm",
-          "checkedAt": "2026-12-26T06:48:57.943Z",
+          "checkedAt": "2026-12-26T07:10:38.478Z",
           "digest": "section-v1:479269febce006352100005a5c57608e744fec0a56bf7712f752e958ef90979b",
           "matches": [
             "ketamine"
@@ -651,7 +745,7 @@
           "title": "Illinois Controlled Substances Act · 720 ILCS 570/402 · Possession",
           "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K402.htm",
           "digest": "v1:9a3a660c59471a4e52c29aa323dbd514f81cb2ece23e8dda36040a920257b259",
-          "checkedAt": "2026-12-26T06:48:58.312Z",
+          "checkedAt": "2026-12-26T07:10:38.746Z",
           "matches": [
             "lsd",
             "ketamine"
@@ -665,7 +759,7 @@
             "title": "Sentencing council · background guide",
             "url": "https://spac.illinois.gov/content/dam/soi/en/web/spac/documents/101s/controlled-substances-101.pdf",
             "digest": "v1:849882acf4a73a6dcaf884a955a75bcf061a9929beba233a494ab152b42c740d",
-            "checkedAt": "2026-12-26T06:48:58.834Z",
+            "checkedAt": "2026-12-26T07:10:40.383Z",
             "matches": [],
             "terms": {},
             "status": "partial",
@@ -674,7 +768,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:48:58.312Z"
+      "checkedAt": "2026-12-26T07:10:38.746Z"
     },
     "IN": {
       "sources": [
@@ -688,7 +782,7 @@
             "url": "https://www.law.cornell.edu/regulations/indiana/856-IAC-2-2-2"
           },
           "digest": "v1:86408057617767a4ae44b810f6a9bf84df57227f6a346fb4fda53011e537e575",
-          "checkedAt": "2026-12-26T06:48:58.035Z",
+          "checkedAt": "2026-12-26T07:10:38.142Z",
           "matches": [
             "psilocybin",
             "lsd",
@@ -716,7 +810,7 @@
             "url": "https://www.law.cornell.edu/regulations/indiana/856-IAC-2-2-4"
           },
           "digest": "v1:c30c68a342a743627c131ca760aad9e1a45a793dd643dbf6ac1ea9346f14d6da",
-          "checkedAt": "2026-12-26T06:48:58.036Z",
+          "checkedAt": "2026-12-26T07:10:38.144Z",
           "matches": [
             "ketamine"
           ],
@@ -728,7 +822,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:48:58.036Z"
+      "checkedAt": "2026-12-26T07:10:38.144Z"
     },
     "IA": {
       "sources": [
@@ -736,7 +830,7 @@
           "title": "Iowa Code Ch. 124",
           "url": "https://www.legis.iowa.gov/docs/code/124.pdf",
           "digest": "v1:3e329470fd252272bbfc89c92a35bf0b01ea7bea23c822d2d3c9fd360c0cb8ef",
-          "checkedAt": "2026-12-26T06:49:03.307Z",
+          "checkedAt": "2026-12-26T07:10:44.630Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -761,7 +855,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.307Z"
+      "checkedAt": "2026-12-26T07:10:44.630Z"
     },
     "KS": {
       "sources": [
@@ -769,7 +863,7 @@
           "title": "Kansas Statutes § 65-4105",
           "url": "https://ksrevisor.gov/statutes/chapters/ch65/065_041_0005.html",
           "digest": "v1:46a0fc0dcb2b483e56da090559d1feb04854d68c45773e3b3df57d630a09813a",
-          "checkedAt": "2026-12-26T06:48:58.459Z",
+          "checkedAt": "2026-12-26T07:10:38.644Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -794,7 +888,7 @@
           "title": "Kansas Statutes § 65-4109",
           "url": "https://ksrevisor.gov/statutes/chapters/ch65/065_041_0009.html",
           "digest": "v1:a1133fa588dc5f4efbfc5f1c913a2c7703c98add6fc65ce9c8343a224b5574cf",
-          "checkedAt": "2026-12-26T06:48:58.855Z",
+          "checkedAt": "2026-12-26T07:10:39.305Z",
           "matches": [
             "ketamine"
           ],
@@ -805,7 +899,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:48:58.855Z"
+      "checkedAt": "2026-12-26T07:10:39.305Z"
     },
     "KY": {
       "sources": [
@@ -813,14 +907,14 @@
           "title": "Kentucky regulations 902 KAR 55:015",
           "url": "https://apps.legislature.ky.gov/law/kar/titles/902/055/015/",
           "digest": "v1:1826f9ac681499261897d8cb76b0ac10a6f4a77e608958241a8eadba3891c088",
-          "checkedAt": "2026-12-26T06:49:03.309Z",
+          "checkedAt": "2026-12-26T07:10:44.945Z",
           "matches": [],
           "terms": {},
           "status": "ok"
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.309Z",
+      "checkedAt": "2026-12-26T07:10:44.945Z",
       "note": "No direct name match. References to other schedules may apply. Check the linked texts."
     },
     "LA": {
@@ -829,7 +923,7 @@
           "title": "Louisiana Revised Statutes § 40:964",
           "url": "https://legis.la.gov/legis/Law.aspx?d=170799",
           "digest": "v1:bde2e10cfa0222d28e107b5a757282f3f5aa3845c7663828140481a0dc531bd2",
-          "checkedAt": "2026-12-26T06:49:03.640Z",
+          "checkedAt": "2026-12-26T07:10:45.484Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -854,7 +948,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.640Z"
+      "checkedAt": "2026-12-26T07:10:45.484Z"
     },
     "ME": {
       "sources": [
@@ -862,7 +956,7 @@
           "title": "Maine Revised Statutes Title 17-A § 1102",
           "url": "https://www.legislature.maine.gov/statutes/17-A/title17-Asec1102.html",
           "digest": "v1:a4dd2e14d00019083f864a680cc61de53b88eba0c79522ce38a94606081da862",
-          "checkedAt": "2026-12-26T06:49:03.529Z",
+          "checkedAt": "2026-12-26T07:10:45.269Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -885,7 +979,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.529Z"
+      "checkedAt": "2026-12-26T07:10:45.269Z"
     },
     "MD": {
       "sources": [
@@ -894,7 +988,7 @@
           "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcr&section=5-402",
           "resolver": "MD1",
           "digest": "v1:e9adc68195170b2585956dd5e7a74d2cb7dcb2ff2820a17ca09192c6ba21ade0",
-          "checkedAt": "2026-12-26T06:48:58.601Z",
+          "checkedAt": "2026-12-26T07:10:38.902Z",
           "matches": [],
           "terms": {},
           "status": "ok",
@@ -905,7 +999,7 @@
           "url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcr&section=5-404",
           "resolver": "MD3",
           "digest": "v1:bf5e40eb0f73373c319f2b37a4f5d6683386473face8c47c6a22afb61d2c619e",
-          "checkedAt": "2026-12-26T06:49:02.049Z",
+          "checkedAt": "2026-12-26T07:10:39.990Z",
           "matches": [],
           "terms": {},
           "status": "ok",
@@ -913,7 +1007,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:02.049Z",
+      "checkedAt": "2026-12-26T07:10:39.990Z",
       "note": "No direct name match. References to other schedules may apply. Check the linked texts."
     },
     "MA": {
@@ -922,7 +1016,7 @@
           "title": "Massachusetts General Laws Ch. 94C § 31",
           "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section31",
           "digest": "v1:6b2c67dbc5ed58eeec8c17adc0d1c2be86f731bbf4c71de75e3b0bc2c4243319",
-          "checkedAt": "2026-12-26T06:49:03.682Z",
+          "checkedAt": "2026-12-26T07:10:55.983Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -945,7 +1039,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.682Z"
+      "checkedAt": "2026-12-26T07:10:55.983Z"
     },
     "MI": {
       "sources": [
@@ -953,7 +1047,7 @@
           "title": "Michigan Compiled Laws § 333.7212",
           "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-333-7212.pdf",
           "digest": "v1:7aa9bbc9a5502666ac8eecd0694129cf03e467bd3be72845e929837d400d0e85",
-          "checkedAt": "2026-12-26T06:48:59.176Z",
+          "checkedAt": "2026-12-26T07:10:39.986Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -976,7 +1070,7 @@
           "title": "Michigan Compiled Laws § 333.7216",
           "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-333-7216.pdf",
           "digest": "v1:1ff0769ba57d7441f3ce68b96eea4f3c2ea73b2435b773a95e40986b28771a74",
-          "checkedAt": "2026-12-26T06:48:59.705Z",
+          "checkedAt": "2026-12-26T07:10:40.403Z",
           "matches": [
             "ketamine"
           ],
@@ -987,7 +1081,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:48:59.705Z"
+      "checkedAt": "2026-12-26T07:10:40.403Z"
     },
     "MN": {
       "sources": [
@@ -995,7 +1089,7 @@
           "title": "Minnesota Statutes § 152.02",
           "url": "https://www.revisor.mn.gov/statutes/cite/152.02",
           "digest": "v1:ddec981f2f100e651047c586d604e6ddbc028e493ec7f0a664522c4a1e950131",
-          "checkedAt": "2026-12-26T06:49:03.585Z",
+          "checkedAt": "2026-12-26T07:10:46.110Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1020,7 +1114,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.585Z"
+      "checkedAt": "2026-12-26T07:10:46.110Z"
     },
     "MS": {
       "sources": [
@@ -1034,7 +1128,7 @@
             "url": "https://billstatus.lbo.ms.gov/sessions/2026/measures/SB/2117"
           },
           "digest": "v1:f5931f9f381b8ee23d170cd8fdda97c570f92ee1f2d0a3c7233376dc8ae7559e",
-          "checkedAt": "2026-12-26T06:48:58.604Z",
+          "checkedAt": "2026-12-26T07:10:39.021Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1066,7 +1160,7 @@
             "url": "https://billstatus.lbo.ms.gov/sessions/2023/measures/HB/4"
           },
           "digest": "v1:040fa611eb831d01f53aada8c7d7965a948ea604ede19750e0f78df2474699d4",
-          "checkedAt": "2026-12-26T06:49:01.800Z",
+          "checkedAt": "2026-12-26T07:10:42.751Z",
           "matches": [
             "ketamine"
           ],
@@ -1086,7 +1180,7 @@
             "url": "https://billstatus.lbo.ms.gov/sessions/2026/measures/SB/2056"
           },
           "digest": "v1:fad2c4bfb3c69f6f70cdac7a3c459d50b6e9400debb6b796a58856333e78aa86",
-          "checkedAt": "2026-12-26T06:49:02.670Z",
+          "checkedAt": "2026-12-26T07:10:43.505Z",
           "matches": [
             "psilocybin"
           ],
@@ -1098,7 +1192,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:02.670Z"
+      "checkedAt": "2026-12-26T07:10:43.505Z"
     },
     "MO": {
       "sources": [
@@ -1106,7 +1200,7 @@
           "title": "Missouri Revised Statutes § 195.017",
           "url": "https://revisor.mo.gov/main/OneSection.aspx?section=195.017",
           "digest": "v1:dccae4930159ab1d096528e3da56197cc657a52ef8d773b2e15d5a71c4c2894f",
-          "checkedAt": "2026-12-26T06:49:13.715Z",
+          "checkedAt": "2026-12-26T07:10:45.846Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1131,7 +1225,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:13.715Z"
+      "checkedAt": "2026-12-26T07:10:45.846Z"
     },
     "MT": {
       "sources": [
@@ -1139,7 +1233,7 @@
           "title": "Montana Code § 50-32-222",
           "url": "https://mca.legmt.gov/bills/mca/title_0500/chapter_0320/part_0020/section_0220/0500-0320-0020-0220.html",
           "digest": "v1:455702d3310d5d91daa6903903f03bc2baaac14f104bd49093ccf0d7d5a3fc57",
-          "checkedAt": "2026-12-26T06:48:59.789Z",
+          "checkedAt": "2026-12-26T07:10:39.988Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1164,7 +1258,7 @@
           "title": "Montana Code § 50-32-226",
           "url": "https://mca.legmt.gov/bills/mca/title_0500/chapter_0320/part_0020/section_0260/0500-0320-0020-0260.html",
           "digest": "v1:db527a20299c9eee2e8a6f488660e17c0f962eb97183bf58a3b3abb273ff09b6",
-          "checkedAt": "2026-12-26T06:49:00.039Z",
+          "checkedAt": "2026-12-26T07:10:40.447Z",
           "matches": [
             "ketamine"
           ],
@@ -1175,7 +1269,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.039Z"
+      "checkedAt": "2026-12-26T07:10:40.447Z"
     },
     "NE": {
       "sources": [
@@ -1183,7 +1277,7 @@
           "title": "Nebraska Revised Statutes § 28-405",
           "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=28-405",
           "digest": "v1:0e290d01282c78d41b010d2b17a984c28668c657cd2bc7b8bef91a2a3b3ab962",
-          "checkedAt": "2026-12-26T06:49:03.842Z",
+          "checkedAt": "2026-12-26T07:10:46.210Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1208,7 +1302,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.842Z"
+      "checkedAt": "2026-12-26T07:10:46.210Z"
     },
     "NV": {
       "sources": [
@@ -1216,7 +1310,7 @@
           "title": "Nevada Administrative Code Ch. 453",
           "url": "https://www.leg.state.nv.us/NAC/NAC-453.html",
           "digest": "v1:e4cc9e1634826f3591aead2a59193ac2ebfcdf422372d138e45ed40832614595",
-          "checkedAt": "2026-12-26T06:49:03.885Z",
+          "checkedAt": "2026-12-26T07:10:46.475Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1239,7 +1333,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.885Z"
+      "checkedAt": "2026-12-26T07:10:46.475Z"
     },
     "NH": {
       "sources": [
@@ -1247,7 +1341,7 @@
           "title": "New Hampshire Revised Statutes § 318-B:1",
           "url": "https://gc.nh.gov/rsa/html/xxx/318-b/318-b-1.htm",
           "digest": "v1:b20a225e7b38bb52f2fe302f448051f260f4d9e8d03eee479ff8ccc782d66388",
-          "checkedAt": "2026-12-26T06:48:59.707Z",
+          "checkedAt": "2026-12-26T07:10:40.450Z",
           "matches": [
             "psilocybin",
             "lsd",
@@ -1264,14 +1358,14 @@
           "title": "New Hampshire Revised Statutes § 318-B:1-a",
           "url": "https://gc.nh.gov/rsa/html/XXX/318-B/318-B-1-a.htm",
           "digest": "v1:cd4105ba69e9ef1faa7e29ca3f6da83e3f79c1c6ca410e51a2d914240fd67f54",
-          "checkedAt": "2026-12-26T06:49:00.023Z",
+          "checkedAt": "2026-12-26T07:10:40.742Z",
           "matches": [],
           "terms": {},
           "status": "ok"
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.023Z"
+      "checkedAt": "2026-12-26T07:10:40.742Z"
     },
     "NJ": {
       "sources": [
@@ -1283,7 +1377,7 @@
             "url": "https://pub.njleg.state.nj.us/Bills/2024/PL24/73_.HTM"
           },
           "digest": "v1:d78199f7b3b8232cbbc708ccc2009343485a172b436cf1f4d04a0475a5756d6a",
-          "checkedAt": "2026-12-26T06:49:03.861Z",
+          "checkedAt": "2026-12-26T07:10:46.476Z",
           "matches": [
             "psilocybin",
             "lsd",
@@ -1302,15 +1396,46 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.861Z"
+      "checkedAt": "2026-12-26T07:10:46.476Z"
     },
     "NM": {
       "sources": [
         {
           "title": "New Mexico Medical Psilocybin Act",
           "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0219.pdf",
+          "resolver": "NM219",
+          "citations": [
+            {
+              "title": "SB 219 · Legislative history",
+              "url": "https://www.nmlegis.gov/Legislation/Legislation?chamber=S&legtype=B&legno=219&year=25"
+            },
+            {
+              "title": "Department of Health · 7.35.3 NMAC",
+              "url": "https://www.nmhealth.org/publication/view/rules/9940/"
+            },
+            {
+              "title": "Legislature · Session directory",
+              "url": "https://www.nmlegis.gov/Sessions/"
+            },
+            {
+              "title": "2025 special session 1 · Final texts",
+              "url": "https://www.nmlegis.gov/Sessions/25%20Special/final/"
+            },
+            {
+              "title": "2025 special session 2 · Final texts",
+              "url": "https://www.nmlegis.gov/Sessions/25%20Special2/final/"
+            },
+            {
+              "title": "New Mexico · 2025 final table of changes",
+              "url": "https://www.nmlegis.gov/Publications/Session/25/TOC.pdf"
+            },
+            {
+              "title": "New Mexico · 2026 final table of changes",
+              "url": "https://www.nmlegis.gov/Publications/Session/26/TOC.pdf"
+            }
+          ],
           "digest": "v1:d79e118ec70758178aa5a53e1e362e26a5711c521f1ceb6bd81b3519dc819e4a",
-          "checkedAt": "2026-12-26T06:49:04.254Z",
+          "checkedAt": "2026-12-26T07:10:56.072Z",
           "matches": [
             "psilocybin",
             "lsd",
@@ -1325,8 +1450,8 @@
             "dmt": "dimethyltryptamine",
             "mescaline": "mescaline"
           },
-          "status": "partial",
-          "note": "Original enactment, including the schedule amendment. See the separately monitored implementation rule. Check the current statute for later changes."
+          "status": "ok",
+          "note": "Chapter 73 · Checked §§ 26-2D-1 through 11 and 30-31-6 against the implementing rule, 2025–2026 regular-session tables and both 2025 special sessions. The check excludes prefilings, the separate tax provision and changes missing from state indexes."
         },
         {
           "title": "New Mexico Department of Health · 7.35.3 NMAC · Medical psilocybin program",
@@ -1338,7 +1463,7 @@
             "title": "New Mexico Department of Health · rule publications"
           },
           "digest": "v1:c1ede30cc2822fb53184347642e5067b225096a6af5f5eba480f4cebd1164129",
-          "checkedAt": "2026-12-26T06:49:06.428Z",
+          "checkedAt": "2026-12-26T07:10:51.041Z",
           "matches": [
             "psilocybin"
           ],
@@ -1349,8 +1474,8 @@
           "note": "Department of Health implementing rule effective 2026-12-08. Individual provisions may have later dates."
         }
       ],
-      "status": "partial",
-      "checkedAt": "2026-12-26T06:49:06.428Z"
+      "status": "ok",
+      "checkedAt": "2026-12-26T07:10:56.072Z"
     },
     "NY": {
       "sources": [
@@ -1358,7 +1483,7 @@
           "title": "New York Public Health Law § 3306",
           "url": "https://legislation.nysenate.gov/pdf/laws/PBH3306",
           "digest": "v1:80f9cbf88905e2b2508a19695f8012146ceff9f73810bd339fc2609e03073986",
-          "checkedAt": "2026-12-26T06:49:04.348Z",
+          "checkedAt": "2026-12-26T07:10:47.134Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1381,7 +1506,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:04.348Z"
+      "checkedAt": "2026-12-26T07:10:47.134Z"
     },
     "NC": {
       "sources": [
@@ -1389,7 +1514,7 @@
           "title": "North Carolina General Statutes § 90-89",
           "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-89.html",
           "digest": "v1:6e6fbd8fe0d24830e5af4d76ee30cf6e8038a78cdead74bf393cf1037b7d61a2",
-          "checkedAt": "2026-12-26T06:48:59.966Z",
+          "checkedAt": "2026-12-26T07:10:40.940Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1412,7 +1537,7 @@
           "title": "North Carolina General Statutes § 90-91",
           "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-91.html",
           "digest": "v1:4d4fba3842d74e0ad5f53b2a34270354d4b2a10346d842812475fde5aa63520a",
-          "checkedAt": "2026-12-26T06:49:00.153Z",
+          "checkedAt": "2026-12-26T07:10:41.212Z",
           "matches": [
             "ketamine"
           ],
@@ -1423,7 +1548,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.153Z"
+      "checkedAt": "2026-12-26T07:10:41.212Z"
     },
     "ND": {
       "sources": [
@@ -1431,7 +1556,7 @@
           "title": "North Dakota Century Code Ch. 19-03.1",
           "url": "https://ndlegis.gov/prod/cencode/t19c03-1.pdf",
           "digest": "v1:8971d5a0466116d927d657a8cc18fdcb485fdf2071a299422ef46aae3a1d008e",
-          "checkedAt": "2026-12-26T06:49:04.707Z",
+          "checkedAt": "2026-12-26T07:10:47.855Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1456,7 +1581,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:04.707Z"
+      "checkedAt": "2026-12-26T07:10:47.855Z"
     },
     "OH": {
       "sources": [
@@ -1464,7 +1589,7 @@
           "title": "Ohio Administrative Code 4729:9-1-01",
           "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:9-1-01",
           "digest": "v1:bc410aab5f1c14568c426440b4bd0134b4fc5778e468c2e32785345c2f537089",
-          "checkedAt": "2026-12-26T06:49:00.307Z",
+          "checkedAt": "2026-12-26T07:10:40.865Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1489,7 +1614,7 @@
           "title": "Ohio Administrative Code 4729:9-1-03",
           "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:9-1-03",
           "digest": "v1:a31eb0bb083ee51290f04ac1b148f3cad72343ced9bba865ecfac5c937fed88d",
-          "checkedAt": "2026-12-26T06:49:00.579Z",
+          "checkedAt": "2026-12-26T07:10:41.206Z",
           "matches": [
             "ketamine"
           ],
@@ -1500,7 +1625,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.579Z"
+      "checkedAt": "2026-12-26T07:10:41.206Z"
     },
     "OK": {
       "sources": [
@@ -1508,7 +1633,7 @@
           "title": "Oklahoma Statutes 63 § 2-204",
           "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=98866",
           "digest": "v1:5bcf7f21fc5de2629622218e003aca134e5a98dbba411f8337ac1aac2d327f61",
-          "checkedAt": "2026-12-26T06:49:00.396Z",
+          "checkedAt": "2026-12-26T07:10:40.835Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1533,7 +1658,7 @@
           "title": "Oklahoma Statutes Title 63 § 2-208",
           "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=98870",
           "digest": "v1:4c6dd7c8386fdfad1dba1ff83927c386b89f890388bfc2d3cef048ffde63e55f",
-          "checkedAt": "2026-12-26T06:49:00.648Z",
+          "checkedAt": "2026-12-26T07:10:41.125Z",
           "matches": [
             "ketamine"
           ],
@@ -1544,7 +1669,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:00.648Z"
+      "checkedAt": "2026-12-26T07:10:41.125Z"
     },
     "OR": {
       "sources": [
@@ -1552,7 +1677,7 @@
           "title": "Oregon Revised Statutes Ch. 475A · Psilocybin services",
           "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors475a.html",
           "digest": "v1:fcd31d9b02673fb79e1e37724a7d0fa8359c0843b2b1e48044b04788b271d586",
-          "checkedAt": "2026-12-26T06:49:00.749Z",
+          "checkedAt": "2026-12-26T07:10:41.672Z",
           "matches": [
             "psilocybin"
           ],
@@ -1565,7 +1690,7 @@
           "title": "Oregon Revised Statutes Ch. 475",
           "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors475.html",
           "digest": "v1:9bc956e5b68ac7de0deb2dd16a0d6807e8a79cd598387b03241d628014654b74",
-          "checkedAt": "2026-12-26T06:49:01.939Z",
+          "checkedAt": "2026-12-26T07:10:42.771Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1580,7 +1705,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:01.939Z"
+      "checkedAt": "2026-12-26T07:10:42.771Z"
     },
     "PA": {
       "sources": [
@@ -1588,7 +1713,7 @@
           "title": "Pennsylvania · Act 64 of 1972",
           "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM",
           "digest": "v1:3887f0060c4e1ca48b37cdf6158e77d3d880cfde3b106261ca26e97c25eb5ef9",
-          "checkedAt": "2026-12-26T06:49:04.603Z",
+          "checkedAt": "2026-12-26T07:10:47.975Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1611,7 +1736,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:04.603Z"
+      "checkedAt": "2026-12-26T07:10:47.975Z"
     },
     "RI": {
       "sources": [
@@ -1619,7 +1744,7 @@
           "title": "Rhode Island General Laws § 21-28-2.08",
           "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28/21-28-2.08.htm",
           "digest": "v1:36b3ba8ceaf07cb600ffd5e64b0f5cbc78963fa020caae985bf4a5ba59af451c",
-          "checkedAt": "2026-12-26T06:49:04.905Z",
+          "checkedAt": "2026-12-26T07:10:48.285Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1642,7 +1767,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:04.905Z"
+      "checkedAt": "2026-12-26T07:10:48.285Z"
     },
     "SC": {
       "sources": [
@@ -1650,7 +1775,7 @@
           "title": "South Carolina Code · Title 44, Chapter 53",
           "url": "https://www.scstatehouse.gov/code/t44c053.php",
           "digest": "v1:64217eb271dc2f298e6326bf65a995281420abddb890406e4f75eda51a3e91d9",
-          "checkedAt": "2026-12-26T06:49:05.076Z",
+          "checkedAt": "2026-12-26T07:10:48.463Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1671,7 +1796,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:05.076Z"
+      "checkedAt": "2026-12-26T07:10:48.463Z"
     },
     "SD": {
       "sources": [
@@ -1679,7 +1804,7 @@
           "title": "South Dakota Codified Laws Ch. 34-20B",
           "url": "https://sdlegislature.gov/api/Statutes/34-20B.html?all=true",
           "digest": "v1:cb84d34bd2532079dc82c3b9cac9b028d80ad4aa42eb92fda085e031b6281a79",
-          "checkedAt": "2026-12-26T06:49:05.098Z",
+          "checkedAt": "2026-12-26T07:10:48.630Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1704,7 +1829,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:05.098Z"
+      "checkedAt": "2026-12-26T07:10:48.630Z"
     },
     "TN": {
       "sources": [
@@ -1714,7 +1839,7 @@
           "resolver": "TN1",
           "edition": "20261220",
           "digest": "v1:3aa08687b7742c3fc6272c95eef015e2ff6c7c95e81cc2a6862d6620e1e06f6d",
-          "checkedAt": "2026-12-26T06:49:01.271Z",
+          "checkedAt": "2026-12-26T07:10:41.773Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1742,7 +1867,7 @@
           "resolver": "TN3",
           "edition": "20261220",
           "digest": "v1:4f5caeb2ed179fbbb1a2daf533c13929931fe8204c9e0706bc3989ff7e326111",
-          "checkedAt": "2026-12-26T06:49:01.271Z",
+          "checkedAt": "2026-12-26T07:10:41.774Z",
           "matches": [
             "ketamine"
           ],
@@ -1754,7 +1879,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:01.271Z"
+      "checkedAt": "2026-12-26T07:10:41.774Z"
     },
     "TX": {
       "sources": [
@@ -1762,7 +1887,7 @@
           "title": "Texas Health & Safety Code Ch. 481",
           "url": "https://tcss.legis.texas.gov/docs/HS/htm/HS.481.htm",
           "digest": "v1:c2e66a11357a5f7b99a39409306aa3e60587dce60ad91fb03f65c1df79246d76",
-          "checkedAt": "2026-12-26T06:49:05.202Z",
+          "checkedAt": "2026-12-26T07:10:49.119Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1785,7 +1910,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:05.202Z"
+      "checkedAt": "2026-12-26T07:10:49.119Z"
     },
     "UT": {
       "sources": [
@@ -1799,7 +1924,7 @@
             "title": "Utah Legislature · current version"
           },
           "digest": "v1:294bde24a08434b02f5a97057d904c6bfcd0e781555f807040e095230a0d33a2",
-          "checkedAt": "2026-12-26T06:49:05.663Z",
+          "checkedAt": "2026-12-26T07:10:50.296Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1823,7 +1948,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:05.663Z"
+      "checkedAt": "2026-12-26T07:10:50.296Z"
     },
     "VT": {
       "sources": [
@@ -1831,7 +1956,7 @@
           "title": "Vermont Department of Health · Regulated Drugs Rule",
           "url": "https://www.healthvermont.gov/sites/default/files/document/reg-regulated-drugs.pdf",
           "digest": "v1:07474213852d53a3cc95e27006d54fc465ef9eba71959c0da86ed7a6eeee0f9c",
-          "checkedAt": "2026-12-26T06:49:05.929Z",
+          "checkedAt": "2026-12-26T07:10:51.839Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1856,7 +1981,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:05.929Z"
+      "checkedAt": "2026-12-26T07:10:51.839Z"
     },
     "VA": {
       "sources": [
@@ -1864,7 +1989,7 @@
           "title": "Code of Virginia § 54.1-3446",
           "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3446/",
           "digest": "v1:451e186e0c6318d287e9423725c0c024fd6aa92beced2cccd8c491956e703b93",
-          "checkedAt": "2026-12-26T06:49:00.690Z",
+          "checkedAt": "2026-12-26T07:10:41.421Z",
           "changedAt": "2026-12-26T06:49:00.690Z",
           "matches": [
             "psilocybin",
@@ -1890,7 +2015,7 @@
           "title": "Code of Virginia § 54.1-3450",
           "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3450/",
           "digest": "v1:b27f4d7f142a39b1302cb285a145ffbf49acfcf28c19bcc03b5c704b2f3034eb",
-          "checkedAt": "2026-12-26T06:49:01.273Z",
+          "checkedAt": "2026-12-26T07:10:41.820Z",
           "changedAt": "2026-12-26T06:49:01.273Z",
           "matches": [
             "ketamine"
@@ -1902,7 +2027,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:01.273Z"
+      "checkedAt": "2026-12-26T07:10:41.820Z"
     },
     "WA": {
       "sources": [
@@ -1910,7 +2035,7 @@
           "title": "Revised Code of Washington § 69.50.204",
           "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.204",
           "digest": "v1:b00fb304ef9b2261be78bfeac779a50fa634ceb1ea4506ac665c31d6f6dd594c",
-          "checkedAt": "2026-12-26T06:49:02.073Z",
+          "checkedAt": "2026-12-26T07:10:42.056Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1933,7 +2058,7 @@
           "title": "Revised Code of Washington § 69.50.208",
           "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.208",
           "digest": "v1:55a841a4d1b542d7396d1f6f1f8b406f690c115461fbced6e9e9055297b3d624",
-          "checkedAt": "2026-12-26T06:49:03.060Z",
+          "checkedAt": "2026-12-26T07:10:44.354Z",
           "matches": [
             "ketamine"
           ],
@@ -1944,7 +2069,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:03.060Z"
+      "checkedAt": "2026-12-26T07:10:44.354Z"
     },
     "WV": {
       "sources": [
@@ -1952,7 +2077,7 @@
           "title": "West Virginia Code § 60A-2-204",
           "url": "https://code.wvlegislature.gov/60A-2-204/",
           "digest": "v1:4bf7aee70d7ae085ff79c2414e6a5c10ec0ad05101a7a2bf8a5c9ed023019295",
-          "checkedAt": "2026-12-26T06:49:01.356Z",
+          "checkedAt": "2026-12-26T07:10:42.288Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -1977,7 +2102,7 @@
           "title": "West Virginia Code § 60A-2-208",
           "url": "https://code.wvlegislature.gov/60A-2-208/",
           "digest": "v1:99eefc07c99e94f871e10316e23495dc1064a118a0675e092245568279b61024",
-          "checkedAt": "2026-12-26T06:49:02.178Z",
+          "checkedAt": "2026-12-26T07:10:43.444Z",
           "matches": [
             "ketamine"
           ],
@@ -1988,7 +2113,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:02.178Z"
+      "checkedAt": "2026-12-26T07:10:43.444Z"
     },
     "WI": {
       "sources": [
@@ -1996,7 +2121,7 @@
           "title": "Wisconsin Statutes § 961.14(4) · Hallucinogens",
           "url": "https://docs.legis.wisconsin.gov/document/statutes/961.14(4)(r)",
           "digest": "v1:6bf7267ed83e5049b128d4957b21cf88ff03a7d917c5f5873e9af9eefc61ebf6",
-          "checkedAt": "2026-12-26T06:49:01.631Z",
+          "checkedAt": "2026-12-26T07:11:55.831Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -2019,7 +2144,7 @@
           "title": "Wisconsin Statutes § 961.18",
           "url": "https://docs.legis.wisconsin.gov/statutes/statutes/961/ii/18",
           "digest": "v1:7f6223fd44a2f619f0c31ef40f5bd778f166b8833ed4b88198ad70d66dd56dce",
-          "checkedAt": "2026-12-26T06:49:01.879Z",
+          "checkedAt": "2026-12-26T07:11:25.374Z",
           "matches": [
             "ketamine"
           ],
@@ -2030,7 +2155,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:01.879Z"
+      "checkedAt": "2026-12-26T07:11:55.831Z"
     },
     "WY": {
       "sources": [
@@ -2038,7 +2163,7 @@
           "title": "Wyoming Statutes · Title 35",
           "url": "https://wyoleg.gov/statutes/compress/title35.pdf",
           "digest": "v1:5d9d50eeed6b3a41e4e0b04e5c1acc4df2bb492be12119536e3c27a65a6dfac4",
-          "checkedAt": "2026-12-26T06:49:07.221Z",
+          "checkedAt": "2026-12-26T07:10:51.749Z",
           "matches": [
             "psilocybin",
             "mdma",
@@ -2061,7 +2186,7 @@
         }
       ],
       "status": "ok",
-      "checkedAt": "2026-12-26T06:49:07.221Z"
+      "checkedAt": "2026-12-26T07:10:51.749Z"
     }
   }
 }
