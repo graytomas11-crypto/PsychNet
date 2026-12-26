@@ -1,0 +1,35 @@
+1:"$Sreact.fragment"
+2:"/PsychNet/_next/static/chunks/1czdlcpn5mnq1.js"
+3:"/PsychNet/_next/static/chunks/0n89yw-zk5exy.js"
+4:I[72776,["$2","$3"],"Navigation"]
+5:I[39756,["$2","$3"],"default"]
+6:I[37457,["$2","$3"],"default"]
+7:I[72776,["$2","$3"],"Logo"]
+8:"/PsychNet/_next/static/chunks/07d7go4ghtspv.js"
+9:"/PsychNet/_next/static/chunks/0r_ehccr_pr66.js"
+a:"/PsychNet/_next/static/chunks/1mjv8xab7hu2d.js"
+b:I[22016,["$2","$3","$8","$9","$a"],""]
+12:I[1110,["$2","$3","$8","$9","$a"],"default"]
+13:I[85014,["$2","$3","$8","$9","$a"],"default"]
+14:I[97367,["$2","$3"],"OutletBoundary"]
+15:"$Sreact.suspense"
+18:"ViewportBoundary"
+19:I[97367,["$2","$3"],"$18"]
+1a:"MetadataBoundary"
+1b:I[97367,["$2","$3"],"$1a"]
+1c:I[27201,["$2","$3"],"IconMark"]
+:HL["/PsychNet/_next/static/chunks/2ovmgprdpfjqx.css","style"]
+d:X
+10:X
+10:C
+11:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"wrap inside","children":[["$","div",null,{"className":"kicker","children":[["$","span",null,{}],"Policy Tracker"]}],["$","h1",null,{"children":"Psilocybin laws by state"}],["$","p",null,{"className":"lead","children":["Compare ",7," reviewed states and the federal baseline. A city’s enforcement policy may cover only part of a state. Verify the latest rules with the linked authorities."]}],["$","$L12",null,{}],["$","div",null,{"className":"federal","children":[["$","$Lb",null,{"className":"text-link","href":"/policy/us","children":"Federal baseline →"}],["$","p",null,{"children":["Federal law classifies psilocybin as a Schedule I controlled substance. A state program or local enforcement policy alone does not grant federal authorization.",[["$","a","us-schedule",{"className":"cite","href":"https://www.deadiversion.usdoj.gov/schedules/orangebook/c_cs_alpha.pdf#page=23","title":"DEA · Controlled substances, p. 23","aria-label":"[1] Source, DEA · Controlled substances, p. 23","target":"_blank","rel":"noreferrer","children":["[",1,"]"]}],["$","a","us-possession",{"className":"cite","href":"https://uscode.house.gov/us/usc/t21/s844/","title":"21 U.S.C. § 844 · Possession","aria-label":"[2] Source, 21 U.S.C. § 844 · Possession","target":"_blank","rel":"noreferrer","children":["[",2,"]"]}]]]}]]}],["$","$L13",null,{}]]}],[["$","script","script-0",{"src":"/PsychNet/_next/static/chunks/07d7go4ghtspv.js","async":true}],["$","script","script-1",{"src":"/PsychNet/_next/static/chunks/0r_ehccr_pr66.js","async":true}],["$","script","script-2",{"src":"/PsychNet/_next/static/chunks/1mjv8xab7hu2d.js","async":true}]],["$","$L14",null,{"children":["$","$15",null,{"name":"Next.MetadataOutlet","children":"$@16"}]}]]}],"p":"$@17","v":null,"s":"$d"}}]]
+e:[["children",{"s":"policy","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}]}]]}],"p":"$@f","v":"$10","s":"$d"},"c":"$Q11"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/PsychNet/_next/static/chunks/2ovmgprdpfjqx.css","precedence":"next"}],["$","script","script-0",{"src":"/PsychNet/_next/static/chunks/1czdlcpn5mnq1.js","async":true}],["$","script","script-1",{"src":"/PsychNet/_next/static/chunks/0n89yw-zk5exy.js","async":true}]],["$","html",null,{"lang":"en","children":["$","body",null,{"children":[["$","$L4",null,{}],["$","main",null,{"id":"main","children":["$","$L5",null,{"parallelRouterKey":"children","template":["$","$L6",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}],["$","footer",null,{"children":["$","div",null,{"className":"wrap flex items-center justify-between flex-wrap gap-5","children":[["$","$L7",null,{}],["$","div",null,{"className":"flex flex-wrap items-center gap-5 text-sm","children":[["$","$Lb",null,{"href":"/sources","children":"Sources & methods"}],["$","$Lb",null,{"href":"/policy","children":"U.S. policy"}],["$","$Lb",null,{"href":"/civic","children":"Civic action"}],["$","a",null,{"href":"https://github.com/graytomas11-crypto/PsychNet","children":"GitHub"}],["$","a",null,{"href":"/PsychNet/third-party-notices.txt","children":"Licenses"}]]}]]}]}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L19",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1b",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$15",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Policy Tracker · PsychNet"}],["$","meta","1",{"name":"description","content":"Explore primary sources on psychedelic science, U.S. policy and civic participation."}],["$","link","2",{"rel":"icon","href":"/PsychNet/icon.svg?icon.1e1i2_aw8knol.svg","sizes":"any","type":"image/svg+xml"}],["$","$L1c","3",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@1d","v":null,"s":"$d"}},"u":"$@1e","b":"ykcP9hy4IJvLEOipZfQOj"}
+16:null
+d:300
+1e:true
+d:C
+f:"$undefined"
+c:"$undefined"
+1d:"$undefined"
+17:"$undefined"
