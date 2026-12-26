@@ -5,6 +5,7 @@ import states from '../data/states.json'
 import compounds from '../data/compounds.json'
 import {
   billStatus,
+  readBulk,
   endedSession,
   fields,
   matchCompounds,
@@ -130,4 +131,39 @@ test('Bundled legislation covers every state, D.C. and Congress with source link
       assert.ok(item.compounds.every((slug: string) => compounds.some((c) => c.slug === slug)))
     }
   }
+})
+
+test('transient bulk export failures back off, stay with the publisher and stop after three attempts', async () => {
+  for (const key of ['manifest', 'archive', 'catalog'] as const) {
+    const attempts: string[] = [],
+      delays: number[] = []
+    const result = await readBulk(
+      key,
+      async (url) => {
+        attempts.push(url)
+        if (attempts.length < 3) throw Error('Source unavailable 503')
+        return Buffer.from('ready')
+      },
+      async (ms) => {
+        delays.push(ms)
+      },
+    )
+    assert.equal(result.toString(), 'ready')
+    assert.equal(attempts[0], attempts[1])
+    assert.deepEqual(delays, [2000, 7000])
+    assert.equal(new URL(attempts[2]).hostname, key === 'catalog' ? 'api.github.com' : 'getgovbot.org')
+  }
+  let calls = 0
+  await assert.rejects(
+    readBulk(
+      'manifest',
+      async () => {
+        calls++
+        throw Error('offline')
+      },
+      async () => {},
+    ),
+    /three attempts/,
+  )
+  assert.equal(calls, 3)
 })

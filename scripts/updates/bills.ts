@@ -3,6 +3,7 @@
 // URL supplied by a bill, run source code from the feed, or interpret law.
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
+import { setTimeout as pause } from 'node:timers/promises'
 import { mkdtemp, readFile, writeFile, rm, rename, mkdir } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
@@ -290,11 +291,41 @@ async function scan(zip: string, columns: string[]) {
   return { groups, count }
 }
 
+// Retry only the three bulk inputs, never all of the supplemental records.
+const catalogAPI = 'https://api.github.com/repos/chihacknight/govbot/contents/catalog.json?ref=main'
+export async function readBulk(
+  key: 'manifest' | 'archive' | 'catalog',
+  get = download,
+  wait: (ms: number) => Promise<void> = pause,
+) {
+  const url =
+    key === 'catalog'
+      ? catalogURL
+      : source + (key === 'archive' ? 'govbot-bills-all.csv.zip' : 'manifest.json')
+  const limit = key === 'catalog' ? 500000 : key === 'archive' ? 90000000 : 100000
+  const alternate = key === 'catalog' ? catalogAPI : url + '?download=1'
+  for (const [index, address] of [url, url, alternate].entries()) {
+    if (index) await wait(index === 1 ? 2000 : 7000)
+    try {
+      return await get(address, limit)
+    } catch (error) {
+      const message =
+        error instanceof Error && /^Source unavailable \d{3}$/.test(error.message)
+          ? error.message
+          : 'Download failed'
+      console.warn('Legislative ' + key + ' attempt ' + (index + 1) + ': ' + message)
+    }
+  }
+  throw Error('Unable to load legislative ' + key + ' after three attempts')
+}
 async function download(url: string, limit: number) {
   const response = await fetch(url, {
-    signal: AbortSignal.timeout(limit > 10000000 ? 90000 : 15000),
+    signal: AbortSignal.timeout(limit > 10000000 ? 55000 : 15000),
     redirect: 'error',
-    headers: { 'User-Agent': 'PsychNet/2.0 (+https://github.com/graytomas11-crypto/PsychNet)' },
+    headers: {
+      'User-Agent': 'PsychNet/2.0 (+https://github.com/graytomas11-crypto/PsychNet)',
+      ...(url === catalogAPI ? { Accept: 'application/vnd.github.raw+json' } : {}),
+    },
   })
   if (!response.ok || !response.body || Number(response.headers.get('Content-Length')) > limit)
     throw Error('Source unavailable ' + response.status)
@@ -529,19 +560,17 @@ export function retainLaws(current: Item[], previous: Item[] = []) {
   return [...map.values()].sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key))
 }
 async function refresh(checkedAt: string, previous: Feed | undefined, dir: string) {
-  const manifest = manifestSchema.parse(
-    JSON.parse((await download(source + 'manifest.json', 100000)).toString()),
-  )
+  const manifest = manifestSchema.parse(JSON.parse((await readBulk('manifest')).toString()))
   const sourceAt = manifest.generated_at
   const age = Date.parse(checkedAt) - Date.parse(sourceAt)
   if (age < -DAY || manifest.total_rows !== manifest.all.rows) throw Error('Invalid Govbot release')
   const zip = resolve(dir, 'bills.zip')
-  const buf = await download(source + manifest.all.file, 90000000)
+  const buf = await readBulk('archive')
   if (buf.length !== manifest.all.bytes) throw Error('ZIP changed during download')
   await writeFile(zip, buf)
   const { groups, count } = await scan(zip, manifest.columns)
   if (count !== manifest.total_rows) throw Error('Incomplete Govbot export')
-  const catalog = catalogSchema.parse(JSON.parse((await download(catalogURL, 500000)).toString()))
+  const catalog = catalogSchema.parse(JSON.parse((await readBulk('catalog')).toString()))
   const output: Feed = { checkedAt, states: {} }
   const queue: Row[] = []
   for (const code of codes) {
@@ -657,6 +686,8 @@ async function main() {
   } catch (e) {
     if (!previous) throw e
     console.warn('Retaining prior legislative records.', String(e).slice(0, 500))
+    if (process.env.GITHUB_ACTIONS === 'true')
+      console.warn('::warning::Legislative export unavailable. Check the previous source dates.')
     output = {
       checkedAt,
       states: Object.fromEntries(codes.map((code) => [code, unavailable(previous.states[code])])),
