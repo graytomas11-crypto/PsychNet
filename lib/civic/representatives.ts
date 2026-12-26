@@ -1,3 +1,4 @@
+import { livePages } from '../hosting'
 import places from '../../data/zip-places.json'
 import { levels, officeText, validEmail, type Level, type Lookup, type Representative } from './shared'
 import { stateForZip } from './zip'
@@ -113,6 +114,18 @@ export async function lookupRepresentatives(zip: string): Promise<Lookup | null>
   const row = block?.find(([suffix]) => suffix === zip.slice(3))
   if (!row) return null
   const [, city, lat, lng] = row
+  if (livePages) {
+    const [{ liveOfficials }, { localOfficials }] = await Promise.all([
+      import('./live'),
+      import('./local'),
+    ])
+    const args = [zip, state, String(city), +lat, +lng] as const
+    const [legislators, municipal] = await Promise.all([
+      liveOfficials(...args).catch(() => []),
+      localOfficials(...args).catch(() => []),
+    ])
+    return { state, city: String(city), people: [...legislators, ...municipal] }
+  }
   const key =
     typeof window === 'undefined' && !process.env.NEXT_PUBLIC_PAGES_BASE
       ? process.env.OPENSTATES_API_KEY?.trim()

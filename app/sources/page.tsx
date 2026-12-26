@@ -1,3 +1,4 @@
+import { livePages } from '@/lib/hosting'
 import Library from '@/components/Library'
 import { studies, policies } from '@/lib/content'
 import Link from 'next/link'
@@ -50,6 +51,31 @@ export default function Sources() {
           >
             PubMed · NCBI disclaimer ↗
           </a>
+          {livePages && (
+            <>
+              <h2 className="text-[26px] mt-7">AI and privacy</h2>
+              <p>
+                On a supported device,{' '}
+                <a
+                  href="https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2"
+                  className="underline"
+                >
+                  TinyBERT
+                </a>{' '}
+                ranks cited passages, bill clauses and civic requests in your browser. The first use
+                loads up to 20 MB. Your questions, bill text and notes stay on this device. If the model
+                cannot load, results use local search or templates.
+              </p>
+              <p>
+                The representative finder sends a ZIP area point to the{' '}
+                <a className="underline" href="https://tigerweb.geo.census.gov/">
+                  U.S. Census Bureau
+                </a>
+                . GitHub hosts the site and public office records. Districts are approximate. Check the
+                officeholder and address using an official directory.
+              </p>
+            </>
+          )}
           <h2 className="text-[26px] mt-7">Policy sources</h2>
           <p>
             Each reviewed jurisdiction includes dated findings and links to legislation, public agencies

@@ -9,7 +9,9 @@ export type Representative = {
   email?: string
   phone?: string
   profileUrl?: string
-  source: 'sample' | 'openstates' | 'manual'
+  sourceName?: string
+  sourceUrl?: string
+  source: 'sample' | 'openstates' | 'manual' | 'congress' | 'state' | 'local'
 }
 
 export type Lookup = {

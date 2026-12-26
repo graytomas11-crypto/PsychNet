@@ -1,3 +1,4 @@
+import { rank } from '../ai/rank'
 import { studies } from '../content'
 import type { Answer, Claim } from '../types'
 import { complete } from '../llm'
@@ -18,6 +19,15 @@ export async function answer(question: string): Promise<Answer> {
   if (unsafe(question)) return empty(refusal)
   const candidates = retrieve(question)
   if (!candidates.length) return empty(abstain)
+  const order = await rank(
+    question,
+    candidates.map((c) => c.text),
+  )
+  if (order)
+    return result(
+      order.slice(0, 3).map((i) => candidates[i]),
+      'On-device AI · TinyBERT',
+    )
   const output = await complete(
     instruction,
     JSON.stringify({ question, passages: candidates.map((c, index) => ({ index, text: c.text })) }),

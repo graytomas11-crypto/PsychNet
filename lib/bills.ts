@@ -1,3 +1,4 @@
+import { rank } from './ai/rank'
 import { complete } from './llm'
 import { unsafe, refusal } from './safety'
 import bills from '@/data/bills.json'
@@ -109,8 +110,13 @@ export async function readBill(text: string, id?: string): Promise<Reading | { e
       /\b(shall|must|prohibit\w*|may|effective|require\w*|appropriat\w*|enact\w*)\b/i.test(s),
     ),
   }))
-  const bullets = ranked
-    .sort((a, b) => b.score - a.score)
+  const shortlist = ranked.sort((a, b) => b.score - a.score).slice(0, 24)
+  const order = await rank(
+    'What does this bill require, authorize or prohibit, who is responsible and when does it take effect?',
+    shortlist.map((item) => item.s),
+  )
+  const selected = order ? order.map((i) => shortlist[i]) : shortlist
+  const bullets = selected
     .slice(0, 3)
     .sort((a, b) => a.i - b.i)
     .map(({ s }) => simplify(s))
@@ -122,5 +128,13 @@ export async function readBill(text: string, id?: string): Promise<Reading | { e
   if (bullets.length === 1) bullets.push('No second standalone provision was identified in the excerpt.')
   if (bullets.length === 2)
     bullets.push('The excerpt alone cannot establish whether the proposal is in effect.')
-  return { bullets, mode: 'Local summary · simplified clauses', status, url: meta?.url, note }
+  return {
+    bullets,
+    mode: order
+      ? 'On-device AI · TinyBERT selected the clauses · check against input'
+      : 'Local summary · simplified clauses',
+    status,
+    url: meta?.url,
+    note,
+  }
 }

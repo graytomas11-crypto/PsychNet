@@ -1,6 +1,6 @@
 'use client'
 import { submitRequest } from '@/lib/transport'
-import { pagesBase } from '@/lib/hosting'
+import { pagesBase, livePages } from '@/lib/hosting'
 import { useState } from 'react'
 import bills from '@/data/bills.json'
 import type { Reading } from '@/lib/bills'
@@ -85,6 +85,12 @@ export default function BillReader({ initial = bills[0].id }: { initial?: string
                 }}
               />
             </label>
+            {!bill && livePages && (
+              <p className="muted text-xs">
+                On-device AI selects key clauses for plain-language editing. Check the full text for
+                exceptions.
+              </p>
+            )}
             {!bill && !pagesBase && (
               <>
                 <label className="block">

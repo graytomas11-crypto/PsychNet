@@ -14,7 +14,8 @@
     "seed": "tsx scripts/seed.ts",
     "ingest": "tsx scripts/pubmed.ts",
     "test:db": "tsx tests/postgres.ts",
-    "build:pages": "tsx scripts/pages.ts"
+    "build:pages": "tsx scripts/pages.ts",
+    "build:live": "tsx scripts/pages.ts --live"
   },
   "engines": {
     "node": ">=22.13.0"
@@ -26,6 +27,7 @@
     "fast-xml-parser": "^5.12.2",
     "lucide-react": "^1.96.0",
     "next": "^16.5.3",
+    "onnxruntime-web": "1.31.1",
     "pdf-lib": "^1.17.1",
     "pg": "^8.23.1",
     "react": "^19.3.1",
@@ -42,6 +44,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "0.28.2",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "prettier": "^3.10.3",

@@ -1,7 +1,7 @@
 'use client'
 import { submitRequest } from '@/lib/transport'
-import { pagesBase } from '@/lib/hosting'
-import { useRef, useState } from 'react'
+import { pagesBase, livePages } from '@/lib/hosting'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, BookOpenCheck, LoaderCircle, Search, X } from 'lucide-react'
 import type { Answer } from '@/lib/types'
 import { Cite, ReferenceList } from './Citations'
@@ -12,6 +12,11 @@ export default function Ask({ provider }: { provider: boolean }) {
   const [working, setWorking] = useState(false)
   const panel = useRef<HTMLDivElement>(null)
   const input = useRef<HTMLInputElement>(null)
+  // Focus as the answer mounts. A delayed animation frame could steal
+  // focus from the next question after the answer was already visible.
+  useLayoutEffect(() => {
+    if (result) panel.current?.focus()
+  }, [result])
   async function ask(q: string) {
     if (working || !q.trim()) {
       input.current?.focus()
@@ -37,7 +42,6 @@ export default function Ask({ provider }: { provider: boolean }) {
       })
     } finally {
       setWorking(false)
-      requestAnimationFrame(() => panel.current?.focus())
     }
   }
   return (
@@ -93,6 +97,11 @@ export default function Ask({ provider }: { provider: boolean }) {
                 </button>
               ))}
             </div>
+            {livePages && (
+              <small className="block mt-3 muted">
+                AI ranks cited passages on your device. Your question stays private.
+              </small>
+            )}
             {provider && <small>Questions may go to a model provider. Omit personal details.</small>}
           </div>
         </div>
@@ -100,7 +109,9 @@ export default function Ask({ provider }: { provider: boolean }) {
       <div aria-live="polite" className="wrap">
         {working && (
           <p className="mt-6" role="status">
-            Searching the evidence…
+            {livePages
+              ? 'Checking the evidence… The first AI search loads a model on this device.'
+              : 'Searching the evidence…'}
           </p>
         )}
         {result && (

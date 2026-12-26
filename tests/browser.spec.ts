@@ -4,6 +4,20 @@ import AxeBuilder from '@axe-core/playwright'
 
 const pages = Boolean(process.env.PAGES_URL?.trim())
 
+const live = pages && process.env.LIVE_PAGES === '1'
+function isDirectory(target: URL) {
+  if (target.protocol !== 'https:') return false
+  const path = target.hostname + target.pathname
+  return (
+    path === 'unitedstates.github.io/congress-legislators/legislators-current.csv' ||
+    path === 'tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/identify' ||
+    path ===
+      'tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4/query' ||
+    /^raw\.githubusercontent\.com\/openstates\/people\/main\/data\/[a-z]{2}\/(municipalities|legislature)\/[\w-]+\.yml$/.test(
+      path,
+    )
+  )
+}
 // Surface each browser failure once, with the page where it occurred.
 // A public Pages verification is read-only, including the civic draft workflow.
 const test = base.extend({
@@ -15,7 +29,13 @@ const test = base.extend({
       await context.route(/^https?:/, async (route) => {
         const request = route.request()
         const target = new URL(request.url())
-        if (target.origin !== origin || !['GET', 'HEAD'].includes(request.method())) {
+        if (
+          (target.origin !== origin && !(live && isDirectory(target))) ||
+          !['GET', 'HEAD'].includes(request.method()) ||
+          /Test Person|Our town|disclose personal|depression|ketamine/i.test(
+            decodeURIComponent(target.search),
+          )
+        ) {
           errors.add('Blocked ' + request.method() + ' ' + target.origin + target.pathname)
           return route.abort()
         }
@@ -48,11 +68,11 @@ test('ask a question, open its evidence, abstain, refuse, search again', async (
   await visit(page, '/')
   await page.getByRole('button', { name: 'Psilocybin and depression' }).click()
   const answer = page.locator('.answer')
+  if (live) await expect(answer).toContainText('On-device AI · TinyBERT', { timeout: 30000 })
   await expect(answer).toContainText('233 adults')
-  await expect(answer.locator('.cite').first()).toHaveAttribute(
-    'href',
-    'https://pubmed.ncbi.nlm.nih.gov/36322843/',
-  )
+  await expect(
+    live ? answer.locator('.cite[href*="36322843"]').first() : answer.locator('.cite').first(),
+  ).toHaveAttribute('href', 'https://pubmed.ncbi.nlm.nih.gov/36322843/')
   await answer.locator('summary').click()
   await expect(answer.locator('ol a').first()).toBeVisible()
   const input = page.getByLabel('Ask a research question')
@@ -122,6 +142,7 @@ test('reviewed bill and new pasted clauses stay separate', async ({ page }) => {
     )
   await form.getByRole('button', { name: 'Summarize bill' }).click()
   await expect(form.locator('li')).toHaveCount(3)
+  if (live) await expect(form).toContainText('On-device AI · TinyBERT', { timeout: 30000 })
   await expect(form).toContainText('must not disclose')
   await expect(form).toContainText('Committee status unknown')
   await expect(form).not.toContainText('Senate Health Committee')
@@ -135,7 +156,23 @@ test('draft an email and phone script with local personal details and no deliver
   await visit(page, '/civic')
   await page.getByLabel('ZIP code', { exact: true }).fill('97201')
   await page.getByLabel('Find representatives').click()
-  await page.getByText('Senator Jules Linden').click()
+  if (live) {
+    const group = page.getByRole('group', { name: 'Choose a recipient' })
+    await expect(group).toContainText('Federal · Congress Legislators')
+    await expect(group).toContainText('State · Open States')
+    await expect(group).toContainText('Local · Open States')
+    await expect(group).not.toContainText(/Sample|snapshot|Jules Linden/)
+    await expect(group.getByText('OR Congressional District 1', { exact: true })).toBeVisible()
+    await expect(group).toContainText('Mayor ')
+    await group
+      .getByRole('radio', { name: /Federal .*Representative / })
+      .first()
+      .check()
+    await expect(page.getByText('View official profile')).toHaveAttribute(
+      'href',
+      /^https:\/\/[a-z.-]+\.house\.gov/,
+    )
+  } else await page.getByText('Senator Jules Linden').click()
   await page.getByLabel('Advocacy angle').selectOption('End-of-life care')
   await page.getByLabel('Your name (optional)').fill('Test Person')
   await page.getByLabel('Why this matters to you').fill('Our town needs clear evidence.')
@@ -150,7 +187,10 @@ test('draft an email and phone script with local personal details and no deliver
   }
   const message = page.getByRole('textbox', { name: 'Message', exact: true })
   await expect(message).toHaveValue(/Our town needs clear evidence/)
-  await expect(message).toHaveValue(/Health and Human Services/)
+  await expect(message).toHaveValue(
+    live ? /Dear Representative .*OR Congressional District 1/s : /Health and Human Services/,
+  )
+  if (live) await expect(page.getByText(/On-device AI · TinyBERT/)).toBeVisible()
   await expect(page.getByRole('link', { name: 'Open email app' })).toHaveAttribute(
     'href',
     /^mailto:\?subject=/,
@@ -212,3 +252,47 @@ test('automated WCAG A and AA checks for main templates', async ({ page }) => {
   }
   expect(errors).toEqual([])
 })
+
+if (live) {
+  test('loads genuine model weights after the first supported question and refuses unsafe requests before inference', async ({
+    page,
+  }) => {
+    const assets = new Set<string>()
+    page.on('response', (res) => {
+      if (res.ok() && res.url().includes('/ai/v1/'))
+        assets.add(new URL(res.url()).pathname.split('/').pop()!)
+    })
+    await visit(page, '/')
+    const input = page.getByLabel('Ask a research question')
+    await input.fill('Where can I buy ketamine?')
+    await input.press('Enter')
+    await expect(page.locator('.answer')).toContainText('can’t help')
+    expect(assets.size).toBe(0)
+    await page.getByText('MDMA for PTSD', { exact: true }).click()
+    await expect(page.locator('.answer')).toContainText('On-device AI · TinyBERT', { timeout: 30000 })
+    await expect(
+      page.locator('.answer .cite[href="https://pubmed.ncbi.nlm.nih.gov/37709999/"]'),
+    ).toBeVisible()
+    await expect(page.locator('.answer .cite[href^="https://download.open.fda.gov/"]')).toBeVisible()
+    expect([...assets]).toEqual(
+      expect.arrayContaining(['tinybert.onnx', 'ort-wasm-simd-threaded.wasm', 'vocab.txt']),
+    )
+  })
+  test('reports a missing model and unavailable directories honestly', async ({ page, context }) => {
+    await context.route('**/ai/v1/tinybert.onnx', (route) => route.abort())
+    await visit(page, '/')
+    await page.getByRole('button', { name: 'Ketamine risks' }).click()
+    await expect(page.locator('.answer')).toContainText('Local evidence search')
+    await expect(page.locator('.answer')).not.toContainText('TinyBERT')
+    await context.route(
+      (url) => isDirectory(url),
+      (route) => route.abort(),
+    )
+    await visit(page, '/civic')
+    await page.getByLabel('ZIP code', { exact: true }).fill('97201')
+    await page.getByLabel('Find representatives').click()
+    await expect(page.getByText(/No offices could be confirmed/)).toBeVisible()
+    await expect(page.getByText(/Sample|Jules Linden/)).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'U.S. House' })).toBeVisible()
+  })
+}

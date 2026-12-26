@@ -4,7 +4,14 @@
 
 PsychNet is a public-facing, open-source reference app for psychedelic research, U.S. psilocybin policy and individual civic outreach. It provides educational and civic information only. It does not provide medical or legal advice.
 
-The [GitHub Pages edition](https://graytomas11-crypto.github.io/PsychNet/) runs evidence retrieval, bill simplification, the ZIP sample directory and draft templates in the browser. All PDFs are generated at build time. There are no hosted model calls, API keys or live representative lookups in this edition. Visit the official directories or enter a verified office before preparing outreach. GitHub serves the assets and [logs request information](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
+The [public site](https://graytomas11-crypto.github.io/PsychNet/) runs a small neural language model on your device and looks up elected officials from public sources. Ask a question such as **MDMA for PTSD**, or enter **97201** in [Civic Action](https://graytomas11-crypto.github.io/PsychNet/civic/). Verify district boundaries and officeholders before contacting anyone. The application never sends mail or makes calls.
+
+### How the live edition works
+
+- **AI and privacy.** The first supported question, custom bill or draft loads [MS MARCO TinyBERT](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2) and ONNX Runtime from the project site, about 20 MB before compression. A Web Worker runs the cross-encoder with WebAssembly SIMD. It scores question–passage pairs, ranks provisions for plain-language editing and matches a concern to a request and follow-up question. Source text, links and available wording stay constrained by the application. The model has no open-ended text generation or outbound API access. Questions, bill text, sender names and personal notes stay in the tab. If the model is unavailable, the result shows local search, simplified clauses or a template. Stored bill excerpts retain their reviewed summaries.
+- **ZIP lookup.** The browser resolves a ZIP locally and sends area coordinates to [Census TIGERweb](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer). It matches district records to the [Congress Legislators roster](https://github.com/unitedstates/congress-legislators), [Open States](https://github.com/openstates/people) and its indexed mayor records. GitHub receives asset and public roster requests, which may reveal an approximate area or office. [GitHub Pages logs request information](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection). ZIP points cannot identify a household's district reliably. Results can be partial or stale, especially after elections. Missing offices can be entered manually.
+- **Coverage and refresh.** State candidates come from the [Open States bulk roster](https://open.pluralpolicy.com/data/legislator-csv/) for all 50 states and DC. The browser checks individual live roles. A network outage can show a dated state snapshot up to 30 days old. Removed records or mismatched roles are excluded. Refresh candidate names, terms and office contacts with `npx tsx scripts/refresh-officials.ts` before release and after office changes. Review changes to `public/officials/`. Local matches require an indexed city, a matching incorporated place and a current mayor role. See `lib/civic/local.ts` for the separate municipal index refresh. Rebuild and publish after refreshing.
+- **Hosting.** GitHub Pages serves static files. The live build requires no credentials, subscription, inference service or metered backend. GitHub Pages [usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) and public data service availability apply.
 
 The Next.js server edition below supports optional external integrations.
 
@@ -20,7 +27,7 @@ npm run dev -- --hostname 127.0.0.1
 
 Open [localhost:3000](http://localhost:3000). The included JSON is ready for use. The seed command validates the files without contacting a database. You can skip the command when simply trying the app. No account, API key or external model is needed.
 
-Try **MDMA for PTSD**, follow a numbered source, then ask about a condition outside the collection. Open the Oregon policy page by entering **97201**. Export a PDF and use it offline. In Civic Action, the default directory displays fictional samples. You can also enter a verified office manually.
+Try **MDMA for PTSD**, follow a numbered source, then ask about a condition outside the collection. Open the Oregon policy page by entering **97201**. Export a PDF and use it offline. In Civic Action, the unconfigured local server displays fictional samples. You can also enter a verified office manually.
 
 ## Scope of the first edition
 
@@ -107,7 +114,7 @@ npm run build
 npm run test:e2e
 ```
 
-The database test uses disposable PGlite with pgvector and synthetic vectors. It never reads `DATABASE_URL`. Browser tests exercise searches, citation targets, bookmarking, map and ZIP access, downloads, draft privacy, copying, phone scripts, issue filters, mobile layouts and selected axe accessibility checks. They inspect mailto links without launching the email client. The suite uses simulated integrations and disables external providers for browser checks.
+The database test uses disposable PGlite with pgvector and synthetic vectors. It never reads `DATABASE_URL`. Browser tests exercise searches, citation targets, bookmarking, map and ZIP access, downloads, draft privacy, copying, phone scripts, issue filters, mobile layouts and selected axe accessibility checks. They inspect mailto links without launching the email client. The default server and offline Pages checks disable external providers. The separate live checks use real model inference and public directory reads.
 
 ### Publish or preview the static edition
 
@@ -121,7 +128,18 @@ ln -s "$PWD/out" "$preview/PsychNet"
 python3 -m http.server --bind 127.0.0.1 --directory "$preview" 3456
 ```
 
-In a second terminal at the project root run `PAGES_URL=http://127.0.0.1:3456/PsychNet/ npm run test:e2e`. To verify the deployed edition, use its full HTTPS project URL instead. This test mode rejects external requests and HTTP writes. It checks evidence citations, ZIP search, drafting and PDF downloads without sending outreach.
+In a second terminal at the project root run `PAGES_URL=http://127.0.0.1:3456/PsychNet/ npm run test:e2e`. This offline edition rejects external requests and HTTP writes during testing. It uses a sample directory.
+
+### Build and verify the live edition
+
+Keep the preview server running. After the default checks pass, run the following commands.
+
+```sh
+npm run build:live
+LIVE_PAGES=1 PAGES_URL=http://127.0.0.1:3456/PsychNet/ npm run test:e2e
+```
+
+The live checks permit read-only requests to specific Census and public roster URLs. They exercise real inference, citations, a representative lookup, draft creation, a blocked model and unavailable directories. They also check for unexpected network requests. After publishing, verify the public deployment with `LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e`. Office changes or provider outages can require reviewing the expected results.
 
 The public project uses [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Publish only the contents of `out/`, including `.nojekyll`, at the root of the separate `gh-pages` branch. Keep source code on `main`. Changing `main` alone does not publish a new website. Review the output and verify the live URL after each release. To roll back, revert the relevant deployment commit on `gh-pages`.
 
@@ -139,3 +157,6 @@ Original project code is under the [MIT license](LICENSE). See the [bundled thir
 - U.S. boundaries use a simplified Albers projection derived from [U.S. Atlas](https://github.com/topojson/us-atlas) and U.S. Census data. The [license notice](data/us-atlas-LICENSE.txt) is included.
 - Molecular diagrams were rendered with RDKit from [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) structure records linked in `data/structures.json`. The decorative [botanical illustration](public/field-study.png) was generated with the built-in imagegen tool using [this prompt](ARTWORK.md). It is unsuitable for species identification.
 - Fontsource distributes both fonts under the SIL Open Font License. Lucide and other packages retain their respective licenses.
+
+- The [TinyBERT checkpoint and vocabulary](https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2/tree/81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc) use the [Apache 2.0 license](data/ai/LICENSE). The build verifies both assets. The ONNX file is the original quantized `model_qint8_arm64.onnx` renamed to `tinybert.onnx`. ONNX Runtime Web uses the [MIT license](data/ai/onnxruntime-LICENSE).
+- The public state and city indexes are derived from [Open States People](https://github.com/openstates/people) under CC0.

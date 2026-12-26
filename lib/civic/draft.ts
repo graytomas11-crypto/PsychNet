@@ -1,3 +1,6 @@
+import { rank } from '../ai/rank'
+import { livePages } from '../hosting'
+import { compose } from './compose'
 import { z } from 'zod'
 import { complete } from '../llm'
 import { unsafe } from '../safety'
@@ -51,7 +54,7 @@ const middle = z.object({
     .regex(/^(?:Could|Would|How|Where|What|When) [^.!?\n]+\?$/),
 })
 
-export async function createDraft({ office, format, angle }: DraftInput) {
+export async function createDraft({ office, format, angle }: DraftInput, localNote?: string) {
   const { level, name, district, committee } = office
   if (unsafe([name, district, committee].filter(Boolean).join(' '))) return null
   const result = await complete(prompt, JSON.stringify({ office, format, angle, focus: focus[angle] }))
@@ -63,6 +66,7 @@ export async function createDraft({ office, format, angle }: DraftInput) {
       // A model without JSON support still gets a working local draft.
     }
   }
+  if (livePages) ai = middle.safeParse(await compose({ office, format, angle }, rank, localNote)).data
   const action = {
     Local: 'host a public discussion with residents and health professionals about',
     State: 'ask for public testimony on',
@@ -81,6 +85,6 @@ export async function createDraft({ office, format, angle }: DraftInput) {
   return {
     subject: `${angle} and psychedelic research in ${district}`,
     body,
-    mode: ai ? 'assisted' : 'template',
+    mode: ai ? (livePages ? 'ranked' : 'assisted') : 'template',
   }
 }

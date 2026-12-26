@@ -1,6 +1,6 @@
 'use client'
 import { submitRequest } from '@/lib/transport'
-import { pagesBase } from '@/lib/hosting'
+import { pagesBase, livePages } from '@/lib/hosting'
 
 import { useRef, useState, type FormEvent } from 'react'
 import {
@@ -177,7 +177,11 @@ export default function Civic() {
       if (!res.ok) return setLookupError(data.error)
       const result = data as Lookup
       setLookup(result)
-      setSelected((result.people.find((p) => p.source === 'openstates') ?? result.people[0]).id)
+      setSelected((result.people.find((p) => p.source !== 'sample') ?? result.people[0])?.id ?? '')
+      if (livePages && !result.people.length)
+        setLookupError(
+          'No offices could be confirmed. Check the official directories below or enter a verified office.',
+        )
     } catch {
       setLookupError('Lookup is unavailable. You can enter an official’s details below.')
     } finally {
@@ -201,15 +205,19 @@ export default function Civic() {
     const { name, level, district, committee } = recipient
     try {
       // Personal details are interpolated here, never sent to the API.
-      const res = await submitRequest('/api/draft', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          office: { name, level, district, committee },
-          angle: data.get('angle'),
-          format,
-        }),
-      })
+      const res = await submitRequest(
+        '/api/draft',
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            office: { name, level, district, committee },
+            angle: data.get('angle'),
+            format,
+          }),
+        },
+        detail,
+      )
       const result = await res.json()
       if (!res.ok) return setDraftError(result.error)
       const body = result.body
@@ -276,9 +284,11 @@ export default function Civic() {
                 GeoNames
               </a>
               .{' '}
-              {pagesBase
-                ? 'This edition uses a sample directory. Enter a verified office to personalize a real draft.'
-                : 'Live lookups share a ZIP area point with OpenStates.'}
+              {livePages
+                ? 'Census receives the ZIP area coordinates. GitHub serves public rosters for matching offices. ZIP codes can cross districts.'
+                : pagesBase
+                  ? 'This edition uses a sample directory. Enter a verified office to personalize a real draft.'
+                  : 'Live lookups share a ZIP area point with OpenStates.'}
             </p>
           </form>
           {lookupError && (
@@ -292,9 +302,11 @@ export default function Civic() {
                 {lookup.city}, {lookup.state}
               </h3>
               <p className="muted mt-1 text-sm">
-                {live
-                  ? 'OpenStates matches are estimates. Offices labeled Sample are fictional.'
-                  : 'Demo directory. All sample names, districts and committees are fictional. Enter a verified official below for a real message.'}
+                {livePages
+                  ? 'Matches use one point in this ZIP. Confirm your district and officeholder by street address before sending. Some offices may be missing.'
+                  : live
+                    ? 'OpenStates matches are estimates. Offices labeled Sample are fictional.'
+                    : 'Demo directory. All sample names, districts and committees are fictional. Enter a verified official below for a real message.'}
               </p>
             </div>
           )}
@@ -324,7 +336,7 @@ export default function Civic() {
                         ? 'Sample'
                         : person.source === 'manual'
                           ? 'Entered by you'
-                          : 'OpenStates'}
+                          : (person.sourceName ?? 'OpenStates')}
                     </span>
                     <strong className="block font-semibold">{person.name}</strong>
                     <span className="muted block">
@@ -337,11 +349,20 @@ export default function Civic() {
               ))}
             </fieldset>
           )}
-          {recipient?.profileUrl && (
-            <a className={linkClass} href={recipient.profileUrl} target="_blank" rel="noreferrer">
-              View selected official on OpenStates
-              <ArrowUpRight size={14} />
-            </a>
+          {(recipient?.profileUrl || recipient?.sourceUrl) && (
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {recipient?.profileUrl && (
+                <a className={linkClass} href={recipient.profileUrl} target="_blank" rel="noreferrer">
+                  {livePages ? 'View official profile' : 'View selected official on OpenStates'}
+                  <ArrowUpRight size={14} />
+                </a>
+              )}
+              {recipient?.sourceUrl && (
+                <a className={linkClass} href={recipient.sourceUrl} target="_blank" rel="noreferrer">
+                  {recipient.sourceName} <ArrowUpRight size={14} />
+                </a>
+              )}
+            </div>
           )}
           <AddOffice
             onSave={(office) => {
@@ -414,6 +435,8 @@ export default function Civic() {
             </label>
             <p className="muted text-sm">
               Your name and note stay in this browser while drafting.{' '}
+              {livePages &&
+                'On-device AI matches your concern to a request and a follow-up question. Review both before sending.'}
               {!pagesBase &&
                 'A configured AI provider may receive the office details, topic and format.'}
             </p>
@@ -439,7 +462,12 @@ export default function Civic() {
         {draft && recipient && (
           <div className="space-y-4">
             <p className="muted text-sm">
-              {draft.mode === 'assisted' ? 'AI-assisted draft' : 'Local template'} · {recipient.name}
+              {draft.mode === 'ranked'
+                ? 'On-device AI · TinyBERT'
+                : draft.mode === 'assisted'
+                  ? 'AI-assisted draft'
+                  : 'Local template'}{' '}
+              · {recipient.name}
             </p>
             {practice && (
               <p className="rounded-lg bg-[#faf4e6] p-3 text-sm text-[#704f1c]">
