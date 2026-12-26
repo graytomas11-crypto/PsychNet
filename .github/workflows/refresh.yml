@@ -13,15 +13,20 @@ jobs:
     if: github.repository == 'graytomas11-crypto/PsychNet' && github.ref == 'refs/heads/main' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 24
+    outputs:
+      missing: ${{ steps.inspect.outputs.missing }}
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - &checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+      - &node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           package-manager-cache: false
-      - name: Install locked refresh tools
+      - &install
+        name: Install locked refresh tools
         run: |
           npm ci --ignore-scripts --no-audit --no-fund
           if ! command -v pdftotext >/dev/null; then
@@ -29,7 +34,8 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
           command -v unzip
-      - name: Load last known publication
+      - &restore
+        name: Load last known publication
         run: |
           git clone -q --depth 1 --single-branch --branch data-live "https://github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/live"
           test -f "$RUNNER_TEMP/live/current.json" && test ! -L "$RUNNER_TEMP/live/current.json"
@@ -46,7 +52,12 @@ jobs:
           done
       - name: Reject invalid or incomplete updates
         run: node_modules/.bin/tsx scripts/updates/check.ts publish "$RUNNER_TEMP/live/current.json"
-      - name: Publish only the validated data branch
+      - name: Count failed state checks
+        id: inspect
+        run: node_modules/.bin/tsx scripts/updates/retry-laws.ts inspect
+      - &publish
+        name: Publish only the validated data branch
+        if: github.job == 'refresh' || steps.recover.outputs.recovered != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -54,3 +65,31 @@ jobs:
           git add -- current.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Refresh cited records for $(date -u +%F)"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/data-live
+
+  # Temporary access failures differ between runners. A maximum of two
+  # additional passes can touch failed law sources. All other data is reused.
+  retry:
+    needs: refresh
+    if: needs.refresh.outputs.missing > 0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      missing: ${{ steps.recover.outputs.missing }}
+    steps: &retry-steps
+      - *checkout
+      - *node
+      - *install
+      - *restore
+      - name: Retry only unavailable state documents
+        id: recover
+        run: node_modules/.bin/tsx scripts/updates/retry-laws.ts
+      - name: Validate recovered records
+        if: steps.recover.outputs.recovered != '0'
+        run: node_modules/.bin/tsx scripts/updates/check.ts publish "$RUNNER_TEMP/live/current.json"
+      - *publish
+  last_attempt:
+    needs: retry
+    if: needs.retry.outputs.missing > 0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps: *retry-steps

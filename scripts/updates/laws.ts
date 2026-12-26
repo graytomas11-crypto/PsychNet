@@ -29,7 +29,7 @@ type Page = Pick<Source, 'title' | 'url'> & {
   verification?: Verification
 }
 type State = { checkedAt: string | null; status: Status; sources: Page[]; note?: string }
-type Feed = { checkedAt: string; states: Record<string, State> }
+export type Feed = { checkedAt: string; states: Record<string, State> }
 const registry: Record<string, Source[]> = laws
 const file = 'public/updates/laws.json'
 const run = promisify(execFile)
@@ -251,12 +251,7 @@ export async function checkSource(source: Source, previous?: Page, get = downloa
 
 // A small number of publishers use year-specific URLs. Only try editions of
 // registered URLs, never follow a URL supplied by a previous data snapshot.
-export async function checkEdition(
-  source: Source,
-  history: Page[] = [],
-  get = download,
-  year = new Date().getUTCFullYear(),
-) {
+export function registeredEditions(source: Source, year = new Date().getUTCFullYear()) {
   const editions = [source]
   if (source.annual) {
     const base = String(source.annual)
@@ -268,6 +263,16 @@ export async function checkEdition(
       })
     }
   }
+  return editions
+}
+
+export async function checkEdition(
+  source: Source,
+  history: Page[] = [],
+  get = download,
+  year = new Date().getUTCFullYear(),
+) {
+  const editions = registeredEditions(source, year)
   const before = history.find((p) => editions.some((s) => p.url === s.url || p.url === s.section?.copy))
   for (const edition of editions) {
     const result = await checkSource(edition, before, get)

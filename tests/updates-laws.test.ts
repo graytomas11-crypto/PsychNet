@@ -237,3 +237,51 @@ test('Alaska section matching checks the heading and final clause', async () => 
   await assert.rejects(illinoisPage('https://example.org/'), /Unknown Illinois source/)
   await assert.rejects(illinoisPage('https://www.ilga.gov/anything'), /Unknown Illinois source/)
 })
+
+test('a subsequent pass retries only missing documents and never changes an earlier success', async () => {
+  const { recover } = await import('../scripts/updates/retry-laws')
+  const day = '2026-01-01T00:00:00.000Z'
+  const verified = { ...statutes.WI[0], status: 'ok' as const, checkedAt: day, matches: ['mdma'] }
+  const unavailable = {
+    ...statutes.WI[1],
+    status: 'stale' as const,
+    checkedAt: day,
+    matches: ['ketamine'],
+  }
+  const items = { checkedAt: day, states: { WI: summarize([verified, unavailable]) } }
+  const before = structuredClone(items)
+  const attempted: string[] = []
+  assert.equal(
+    await recover(items, async (s, prior) => {
+      attempted.push(s.url)
+      assert.equal(prior?.[0].checkedAt, day)
+      return { ...unavailable, checkedAt: null, status: 'unavailable' }
+    }),
+    0,
+  )
+  assert.deepEqual(attempted, [unavailable.url])
+  assert.deepEqual(items, before)
+  assert.equal(
+    await recover(items, async (s) => {
+      assert.equal(s.url, unavailable.url)
+      return { ...unavailable, status: 'ok', checkedAt: '2026-01-02T10:00:00Z' }
+    }),
+    1,
+  )
+  assert.equal(items.states.WI.status, 'ok')
+  assert.deepEqual(items.states.WI.sources[0], verified)
+  assert.equal(
+    await recover(items, async () => {
+      throw Error('Unexpected recheck')
+    }),
+    0,
+  )
+  const invalid = structuredClone(before)
+  invalid.states.WI.sources[1].url = 'https://example.org/unregistered'
+  await assert.rejects(
+    recover(invalid, async () => {
+      throw Error('Unexpected download')
+    }),
+    /registration/,
+  )
+})
