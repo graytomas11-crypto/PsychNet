@@ -206,6 +206,49 @@ const selections = {
   limited: 'Partial or older checks',
 }
 type Selection = keyof typeof selections
+type LawSource = Snapshot['laws']['states'][string]['sources'][number]
+
+function LawCoverage({ data }: { data: Snapshot }) {
+  // A secondary copy and the official section count as one monitored document.
+  const documents = new Map<string, LawSource>()
+  for (const code of allStates)
+    for (const source of data.laws.states[code].sources)
+      documents.set(source.verification?.official ?? source.url, source)
+  const readable = [...documents.values()].filter(
+    (r) => (r.status === 'ok' || r.status === 'partial') && !outdated(r.checkedAt),
+  )
+  const partial = readable.filter((r) => r.status === 'partial').length
+  return (
+    <>
+      {readable.length} of {documents.size} monitored documents readable nationwide in the past 48 hours
+      {partial > 0 && ` · ${partial} partial ${partial === 1 ? 'check' : 'checks'}`}. Includes guidance
+      and dated editions. Check each source and its date.
+    </>
+  )
+}
+
+function SectionComparison({ source }: { source: LawSource }) {
+  const v = source.verification
+  if (!v) return null
+  const copy = 'Tocqueville copy' + (v.asOf ? ' · ' + v.asOf : '')
+  return (
+    <div className="feed-note">
+      {v.result === 'match' && source.status === 'ok' && !outdated(source.checkedAt) && (
+        <>
+          <strong>Section text matched</strong> ·{' '}
+        </>
+      )}
+      {source.url === v.copy ? (
+        <>
+          {copy} · {ext(v.official, 'Official text')}
+        </>
+      ) : (
+        ext(v.copy, copy)
+      )}
+    </div>
+  )
+}
+
 function Laws({
   data,
   code,
@@ -217,7 +260,7 @@ function Laws({
   slug: string
   selection?: Selection
 }) {
-  const keep = (r: Snapshot['laws']['states'][string]['sources'][number]) => {
+  const keep = (r: LawSource) => {
     if (selection === 'changes') return Boolean(r.changedAt)
     if (selection === 'limited') return r.status !== 'ok' || outdated(r.checkedAt)
     return selection === 'all' || r.matches.some((s) => !slug || s === slug)
@@ -234,10 +277,12 @@ function Laws({
         </span>
       </div>
       <p className="feed-note">
-        A match identifies text in a monitored document. A missing name cannot establish legality.
-        Isomers, ingredients, exceptions and local rules can matter. Edits can be cosmetic. The edits
-        filter includes all changes detected since tracking began, including documents with no direct
-        name match.
+        <LawCoverage data={data} />
+      </p>
+      <p className="feed-note">
+        A name match or its absence cannot establish legality. Isomers, ingredients, exceptions and local
+        rules can matter. The edits filter shows all changes detected since tracking began, including
+        cosmetic edits and changes to documents without a name match.
       </p>
       {!rows.length && (
         <p>No state documents match this filter. Choose all documents to review the sources.</p>
@@ -255,12 +300,13 @@ function Laws({
                 {state.sources.filter(keep).map((r, index) => {
                   const matched = r.matches.filter((s) => !slug || slug === s)
                   return (
-                    <div key={index} className="law-source">
+                    <div key={index} className="law-source" data-verification={r.verification?.result}>
                       <h3>{ext(r.url, r.title)}</h3>
                       <div className="feed-note">
                         {stamp(r)}
                         {r.changedAt ? ' · Document change detected ' + isoDay(r.changedAt) : ''}
                       </div>
+                      <SectionComparison source={r} />
                       {r.note && <div className="feed-note">{r.note}</div>}
                       {matched.length > 0 ? (
                         <div className="hit-list">
@@ -275,8 +321,8 @@ function Laws({
                         </div>
                       ) : (
                         <div className="feed-note">
-                          {r.status !== 'ok'
-                            ? 'No verified match from this check.'
+                          {r.status !== 'ok' || outdated(r.checkedAt)
+                            ? 'No verified name match from this check.'
                             : 'No direct ' +
                               (slug ? nameOf(slug) + ' ' : '') +
                               'match in the scanned text.'}
@@ -581,9 +627,7 @@ export function Updates() {
                 title matches per compound
               </li>
               <li>
-                State law · {isoDay(data.laws.checkedAt)} ·{' '}
-                {allStates.filter((k) => data.laws.states[k].status === 'ok').length} of 50 state source
-                sets fully readable at last check
+                State law · {isoDay(data.laws.checkedAt)} · <LawCoverage data={data} />
               </li>
               <li>
                 Legislation · {isoDay(data.bills.checkedAt)} ·{' '}

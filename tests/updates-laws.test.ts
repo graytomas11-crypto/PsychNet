@@ -133,3 +133,107 @@ test('Annual editions advance only when readable and never silently roll back', 
   )
   assert.equal(late.url, prior.url)
 })
+
+const sectionFixture = {
+  title: 'Test provision',
+  url: 'https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K208.htm',
+  kind: 'code',
+  anchor: 'ketamine',
+  section: {
+    number: '208',
+    schedule: 'III',
+    copy: 'https://www.tocquevillelibrary.org/example',
+    minimum: 110,
+  },
+}
+const body =
+  'Sec. 208. (a) The controlled substances listed in this Section are included in Schedule III. (b) Example Ketamine. (Source: P.A. 103-881, eff. 1-1-25.)'
+const primary = '(720 ILCS 570/208) ' + body
+const secondary =
+  '720 ILCS 570/208 as saved 16 Oct 2026. ' + body.replace('25.)', '25 .)') + ' Previous: unrelated MDMA'
+
+test('the section comparison requires both complete texts, ignores navigation and records the library date', async () => {
+  const row = await checkSource(sectionFixture, undefined, async (url) =>
+    url === sectionFixture.url ? primary : secondary,
+  )
+  assert.equal(row.verification?.result, 'match')
+  assert.equal(row.verification?.asOf, '2026-10-16')
+  assert.equal(row.url, sectionFixture.url)
+  assert.deepEqual(row.matches, ['ketamine'])
+  for (const malformed of [
+    secondary.replace('570/208', '570/204'),
+    secondary.replace('16 Oct 2026', 'unknown'),
+    secondary.replace('(Source:', 'truncated'),
+    secondary.replace('III.', 'I.'),
+    'please enable JavaScript'.repeat(80),
+  ]) {
+    const single = await checkSource(sectionFixture, row, async (url) =>
+      url === sectionFixture.url ? primary : malformed,
+    )
+    assert.equal(single.verification?.result, 'official-only')
+    assert.equal(single.status, 'ok')
+    assert.equal(single.changedAt, undefined)
+  }
+})
+
+test('dated fallback is marked partial and cannot replace a newer official revision', async () => {
+  const down = async (url: string) => {
+    if (url === sectionFixture.url) throw Error('offline')
+    return secondary
+  }
+  const initial = await checkEdition(sectionFixture, [], down)
+  assert.equal(initial.verification?.result, 'copy-only')
+  assert.equal(initial.status, 'partial')
+  assert.equal(initial.url, sectionFixture.section.copy)
+  const recovered = await checkEdition(sectionFixture, [initial], async (url) =>
+    url === sectionFixture.url ? primary : secondary,
+  )
+  assert.equal(recovered.verification?.result, 'match')
+  assert.equal(recovered.changedAt, undefined)
+  const amended = await checkEdition(sectionFixture, [recovered], async (url) =>
+    url === sectionFixture.url ? primary.replace('Example Ketamine', 'Amended text') : secondary,
+  )
+  assert.equal(amended.verification?.result, 'different')
+  assert.equal(amended.url, sectionFixture.url)
+  assert.ok(amended.changedAt)
+  assert.deepEqual(amended.matches, [])
+  const unchanged = await checkEdition(sectionFixture, [amended], down)
+  assert.equal(unchanged.status, 'stale')
+  assert.equal(unchanged.digest, amended.digest)
+  assert.equal(unchanged.checkedAt, amended.checkedAt)
+  const bothDown = await checkEdition(sectionFixture, [initial], async () => {
+    throw Error('down')
+  })
+  assert.equal(bothDown.status, 'stale')
+  assert.equal(bothDown.checkedAt, initial.checkedAt)
+})
+
+test('all four monitored backup copies have independent URLs and the expected state sections', () => {
+  const pairs = [...statutes.AK, ...statutes.IL].filter((s) => 'section' in s)
+  assert.equal(pairs.length, 4)
+  for (const pair of pairs) {
+    assert.ok(pair.section)
+    const copy = new URL(pair.section.copy)
+    assert.equal(copy.protocol, 'https:')
+    assert.equal(copy.host, 'www.tocquevillelibrary.org')
+    assert.ok(copy.pathname.endsWith('/section-' + pair.section.number))
+    assert.notEqual(new URL(pair.url).host, copy.host)
+  }
+})
+
+test('Alaska section matching checks the heading and final clause', async () => {
+  const { readSection, illinoisPage } = await import('../scripts/updates/sections')
+  const s = { number: '11.71.170', schedule: 'IVA', copy: 'https://example.org/', minimum: 60 }
+  const text =
+    '(a) A substance shall be placed in schedule IVA Example. (b) Ketamine, including tramadol.'
+  const entry = readSection(s, 'Sec. 11.71.170. Schedule IVA. ' + text)
+  assert.equal(
+    readSection(s, 'AS 11.71.170 Schedule IVA as saved 15 Oct 2026. ' + text + ' Previous: other', true)
+      .digest,
+    entry.digest,
+  )
+  assert.throws(() => readSection(s, 'Sec. 11.71.150. Schedule IVA. ' + text))
+  assert.throws(() => readSection(s, 'Sec. 11.71.170. Schedule IVA. ' + text.slice(0, -10)))
+  await assert.rejects(illinoisPage('https://example.org/'), /Unknown Illinois source/)
+  await assert.rejects(illinoisPage('https://www.ilga.gov/anything'), /Unknown Illinois source/)
+})

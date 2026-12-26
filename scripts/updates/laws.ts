@@ -1,3 +1,5 @@
+import { illinoisPage, readSection, type Section, type Reading } from './sections'
+import type { Verification } from '../../lib/updates'
 import { execFile, execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
@@ -7,7 +9,14 @@ import { promisify } from 'node:util'
 import laws from '../../data/statutes.json'
 import states from '../../data/states.json'
 
-export type Source = { title: string; url: string; kind: string; anchor: string; annual?: number }
+export type Source = {
+  title: string
+  url: string
+  kind: string
+  anchor: string
+  annual?: number
+  section?: Section
+}
 type Status = 'ok' | 'partial' | 'stale' | 'unavailable'
 type Page = Pick<Source, 'title' | 'url'> & {
   status: Status
@@ -17,6 +26,7 @@ type Page = Pick<Source, 'title' | 'url'> & {
   digest?: string
   terms?: Record<string, string>
   note?: string
+  verification?: Verification
 }
 type State = { checkedAt: string | null; status: Status; sources: Page[]; note?: string }
 type Feed = { checkedAt: string; states: Record<string, State> }
@@ -91,6 +101,13 @@ export function lawText(data: Buffer) {
 }
 
 async function download(url: string) {
+  if (new URL(url).hostname === 'www.ilga.gov') {
+    try {
+      return lawText(await illinoisPage(url))
+    } catch {
+      /* Retry against the system's normal HTTPS chain below. */
+    }
+  }
   const { stdout } = await run(
     'curl',
     [
@@ -115,6 +132,9 @@ async function download(url: string) {
     ],
     { encoding: 'buffer', maxBuffer, timeout: 55000 },
   )
+  // The Alaska Legislature print view uses legacy single-byte punctuation.
+  if (new URL(url).hostname === 'www.akleg.gov' && stdout.toString('utf8').includes('\uFFFD'))
+    return lawText(Buffer.from(new TextDecoder('windows-1252').decode(stdout)))
   return lawText(stdout)
 }
 
@@ -133,7 +153,70 @@ export function documentDigest(text: string) {
   return 'v1:' + createHash('sha256').update(content).digest('hex')
 }
 
+async function compareCopies(
+  source: Source,
+  section: Section,
+  previous: Page | undefined,
+  get: typeof download,
+): Promise<Page> {
+  const { url, title } = source
+  async function read(isCopy: boolean): Promise<Reading | undefined> {
+    try {
+      return readSection(section, await get(isCopy ? section.copy : url), isCopy)
+    } catch {
+      return undefined
+    }
+  }
+  const [official, copy] = await Promise.all([read(false), read(true)])
+  const current = official ?? copy
+  const before = previous?.digest?.startsWith('section-v1:') ? previous : undefined
+  // Preserve a newer text when the dated fallback differs, even if it
+  // still contains the expected name. Never stamp a failed check as new.
+  if (!current || (!official && before && before.digest !== current.digest)) {
+    if (previous?.checkedAt)
+      return {
+        ...previous,
+        status: 'stale',
+        note: current
+          ? 'The available copy differs from the last verified text. Showing the earlier check.'
+          : 'Both sources were unavailable. Showing the previous check.',
+      }
+    return { url, title, checkedAt: null, status: 'unavailable', matches: [] }
+  }
+  const result = official
+    ? copy
+      ? official.digest === copy.digest
+        ? 'match'
+        : 'different'
+      : 'official-only'
+    : 'copy-only'
+  const verification: Verification = { official: url, copy: section.copy, asOf: copy?.asOf, result }
+  const checkedAt = new Date().toISOString()
+  const terms = matchedTerms(current.body)
+  const note =
+    result === 'copy-only'
+      ? 'Official source unavailable. Showing a dated library copy. Check for later amendments.'
+      : result === 'different'
+        ? 'The library copy differs from the official text. Matches use the official section.'
+        : result === 'official-only'
+          ? 'The official section loaded. The comparison copy could not be verified.'
+          : undefined
+  return {
+    title,
+    url: official ? url : section.copy,
+    checkedAt,
+    digest: current.digest,
+    changedAt: before && before.digest !== current.digest ? checkedAt : before?.changedAt,
+    matches: Object.keys(terms),
+    terms,
+    verification,
+    status: result === 'copy-only' || result === 'different' ? 'partial' : 'ok',
+    note,
+  }
+}
+
 export async function checkSource(source: Source, previous?: Page, get = download): Promise<Page> {
+  if (source.section) return compareCopies(source, source.section, previous, get)
   const { title, url, kind, anchor } = source
   try {
     const text = await get(url)
@@ -185,7 +268,7 @@ export async function checkEdition(
       })
     }
   }
-  const before = history.find((p) => editions.some((s) => p.url === s.url))
+  const before = history.find((p) => editions.some((s) => p.url === s.url || p.url === s.section?.copy))
   for (const edition of editions) {
     const result = await checkSource(edition, before, get)
     // If the newest previously verified edition is offline, preserve it
@@ -237,14 +320,30 @@ async function main() {
       byHost.get(hostname)!.push([code, source])
     }
   // Limit concurrency and send only one request at a time to each host.
+  // The four official URLs share one library for the second reading.
+  let lastCopy: Promise<unknown> = Promise.resolve()
+  function read(url: string) {
+    if (new URL(url).hostname !== 'www.tocquevillelibrary.org') return download(url)
+    const reading = lastCopy.then(() => download(url))
+    lastCopy = reading.catch(() => undefined)
+    return reading
+  }
   const queue = [...byHost.values()].sort((a, b) => b.length - a.length)
   await Promise.all(
     Array.from({ length: 8 }, async () => {
       while (queue.length) {
         for (const [code, source] of queue.shift()!) {
-          const result = await checkEdition(source, previous?.states[code]?.sources)
+          const result = await checkEdition(source, previous?.states[code]?.sources, read)
           if (!result.checkedAt || result.status === 'stale')
             console.warn('Unable to refresh', code, source.title)
+          if (source.section)
+            console.log(
+              code,
+              source.section.number,
+              result.status,
+              result.verification?.result ?? 'no comparison',
+              result.verification?.asOf ?? '',
+            )
           pages.set(source.url, result)
         }
       }
@@ -260,7 +359,20 @@ async function main() {
     file,
     JSON.stringify({ checkedAt: new Date().toISOString(), states: results }, null, 2) + '\n',
   )
-  console.log('Checked law sources for', refreshed, 'states across', pages.size, 'texts')
+  const loaded = Array.from(pages.values()).filter(
+    (r) => r.status === 'ok' || r.status === 'partial',
+  ).length
+  console.log(
+    'Checked law sources for',
+    refreshed,
+    'states.',
+    loaded,
+    'of',
+    pages.size,
+    'documents read.',
+  )
+  if (loaded < pages.size && process.env.GITHUB_ACTIONS === 'true')
+    console.warn('::warning::Some state documents could not be refreshed. Review source dates.')
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))

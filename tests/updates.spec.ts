@@ -131,3 +131,47 @@ if (process.env.LIVE_PAGES === '1')
       await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'daily')
     }
   })
+
+test('Alaska and Illinois show their official sections and dated comparison copies', async ({
+  page,
+}) => {
+  const testBackup = process.env.LIVE_PAGES === '1' && !live
+  if (testBackup) await page.route(dailyURL, (r) => r.abort())
+  await page.goto(route + '?view=laws&state=AK')
+  const panel = page.locator('.watch')
+  await expect(panel).toHaveAttribute('data-origin', live ? 'daily' : 'bundled')
+  const state = panel.getByRole('combobox', { name: 'Jurisdiction' })
+  await expect(state).toHaveValue('AK')
+  for (const [code, numbers] of [
+    ['AK', ['11.71.150', '11.71.170']],
+    ['IL', ['204', '208']],
+  ] as const) {
+    await state.selectOption(code)
+    const pairs = panel.locator('.law-source[data-verification]')
+    await expect(pairs).toHaveCount(2)
+    for (const [index, number] of numbers.entries()) {
+      const source = pairs.nth(index)
+      await expect(source).toContainText(number)
+      const a = source.getByRole('link', { name: /Tocqueville copy/ })
+      if ((await source.getAttribute('data-verification')) === 'copy-only') {
+        await expect(source.getByRole('link', { name: 'Official text' })).toHaveAttribute(
+          'href',
+          /^https:\/\/www\.(akleg|ilga)\.gov\//,
+        )
+      } else {
+        await expect(source.locator('h3 a')).toHaveAttribute(
+          'href',
+          /^https:\/\/www\.(akleg|ilga)\.gov\//,
+        )
+        expect(await a.getAttribute('href')).toContain('section-' + number)
+      }
+      if (live && process.env.REQUIRE_MATCHES === '1') {
+        await expect(source).toHaveAttribute('data-verification', 'match')
+        await expect(source).toContainText('Section text matched')
+        await expect(a).toContainText(/\d{4}-\d{2}-\d{2}/)
+      }
+    }
+    await page.setViewportSize({ width: 320, height: 720 })
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  }
+})

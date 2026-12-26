@@ -8,15 +8,27 @@
     },
     {
       "anchor": "psiloc",
-      "kind": "republication",
-      "title": "Alaska Statutes § 11.71.150 · Legislative Observer",
-      "url": "https://legislative.observer/statutes/11.71.150/"
+      "kind": "code",
+      "title": "Alaska Legislature · AS 11.71.150",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=11.71.150&secEnd=11.71.150",
+      "section": {
+        "number": "11.71.150",
+        "schedule": "IIA",
+        "copy": "https://www.tocquevillelibrary.org/law/us-ak/as/title-11/chapter-71/article-2/section-11.71.150",
+        "minimum": 5200
+      }
     },
     {
       "anchor": "ketamine",
-      "kind": "republication",
-      "title": "Alaska Statutes § 11.71.170 · Legislative Observer",
-      "url": "https://legislative.observer/statutes/11.71.170/"
+      "kind": "code",
+      "title": "Alaska Legislature · AS 11.71.170",
+      "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=11.71.170&secEnd=11.71.170",
+      "section": {
+        "number": "11.71.170",
+        "schedule": "IVA",
+        "copy": "https://www.tocquevillelibrary.org/law/us-ak/as/title-11/chapter-71/article-2/section-11.71.170",
+        "minimum": 2650
+      }
     }
   ],
   "AL": [
@@ -151,13 +163,25 @@
       "anchor": "psiloc",
       "kind": "code",
       "title": "Illinois Controlled Substances Act · 720 ILCS 570/204",
-      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K204.htm"
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K204.htm",
+      "section": {
+        "number": "204",
+        "schedule": "I",
+        "copy": "https://www.tocquevillelibrary.org/law/us-il/ilcs/chapter-720/act-570/article-ii/section-204",
+        "minimum": 22000
+      }
     },
     {
       "anchor": "ketamine",
       "kind": "code",
       "title": "Illinois Controlled Substances Act · 720 ILCS 570/208",
-      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K208.htm"
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K208.htm",
+      "section": {
+        "number": "208",
+        "schedule": "III",
+        "copy": "https://www.tocquevillelibrary.org/law/us-il/ilcs/chapter-720/act-570/article-ii/section-208",
+        "minimum": 4800
+      }
     },
     {
       "anchor": "controlled substances",

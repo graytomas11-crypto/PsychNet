@@ -65,6 +65,13 @@ const research = z.object({
     }),
   ),
 })
+const verification = z.object({
+  official: url,
+  copy: url,
+  asOf: z.iso.date().optional(),
+  result: z.enum(['match', 'different', 'official-only', 'copy-only']),
+})
+export type Verification = z.infer<typeof verification>
 const laws = z.object({
   checkedAt: time,
   states: z.record(
@@ -78,6 +85,7 @@ const laws = z.object({
             title: z.string().min(1),
             url,
             changedAt: time.nullish(),
+            verification: verification.optional(),
             matches: z.array(slug),
             terms: z.record(slug, z.string()).optional(),
             digest: z.string().optional(),
