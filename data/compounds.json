@@ -1,0 +1,457 @@
+[
+  {
+    "slug": "psilocybin",
+    "name": "Psilocybin",
+    "category": "Classic psychedelic",
+    "summary": "Researchers have studied psilocybin with psychological support for treatment-resistant depression and distress related to cancer.",
+    "summarySources": [
+      "36322843",
+      "27909165"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "The body converts psilocybin to psilocin. In a brain imaging study, greater binding to serotonin 5-HT2A receptors tracked with stronger subjective effects.",
+            "sources": [
+              "30685771"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "A phase 2 trial enrolled 233 adults with treatment-resistant depression. One psilocybin group improved more than the control group at three weeks. A sustained response at 12 weeks remained uncertain.",
+            "sources": [
+              "36322843"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "In a separate trial, 51 people with life-threatening cancer took part in research on anxiety, depression and quality of life.",
+            "sources": [
+              "27909165"
+            ]
+          },
+          {
+            "text": "A trial in alcohol use disorder found fewer heavy drinking days. A smaller study after withdrawal care found no clear effect on abstinence.",
+            "sources": [
+              "36001306",
+              "40144690"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "Participants reported headache, nausea and dizziness. All groups in the depression trial included reports of suicidal thoughts, behavior or self-injury.",
+            "sources": [
+              "36322843"
+            ]
+          },
+          {
+            "text": "Some people report weaker effects with SSRI antidepressants. Findings vary, and stopping antidepressants can worsen depression.",
+            "sources": [
+              "37291890",
+              "40937732"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mdma",
+    "name": "MDMA",
+    "category": "Entactogen",
+    "summary": "A phase 3 trial paired MDMA with therapy for post-traumatic stress disorder (PTSD). The FDA raised concerns about safety reporting and study design.",
+    "summarySources": [
+      "37709999",
+      "fda-mdma-2024"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "MDMA promotes the release of serotonin and norepinephrine. Researchers classify it as an entactogen because it can increase feelings of social connection.",
+            "sources": [
+              "22574166",
+              "35401275"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "Among 104 participants with moderate to severe PTSD, average symptom scores fell by 23.7 points with MDMA and therapy and by 14.8 points with placebo and therapy.",
+            "sources": [
+              "37709999"
+            ]
+          },
+          {
+            "text": "In August 2024, the FDA declined to approve the application as submitted. The agency warned that participants might guess their treatment, complicating interpretation.",
+            "sources": [
+              "fda-mdma-2024"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "Researchers assessed both PTSD symptoms and difficulties with daily activities. Both groups received the same form of therapy.",
+            "sources": [
+              "37709999"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "MDMA can raise heart rate and blood pressure.",
+            "sources": [
+              "22574166"
+            ]
+          },
+          {
+            "text": "A forensic study linked four deaths from serotonin toxicity to MDMA combined with moclobemide, a monoamine oxidase inhibitor (MAOI).",
+            "sources": [
+              "21570786"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "lsd",
+    "name": "LSD",
+    "category": "Classic psychedelic",
+    "summary": "Lysergic acid diethylamide (LSD) has been studied in controlled trials for generalized anxiety and distress associated with serious illness.",
+    "summarySources": [
+      "40906494",
+      "36266118"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "In a brain imaging study of 24 volunteers, blocking serotonin 5-HT2A receptors prevented LSD-related changes in perception and communication between brain regions.",
+            "sources": [
+              "30355445"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "A phase 2b trial assigned 198 adults with generalized anxiety disorder to an LSD formulation or placebo. At four weeks, two of four active groups showed a statistically significant advantage over placebo.",
+            "sources": [
+              "40906494"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "Another trial studied anxiety in 42 people with and without life-threatening illness. Symptom improvements lasted up to 16 weeks, complicating comparisons when the groups switched treatments.",
+            "sources": [
+              "36266118"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "Reported effects include visual disturbances, headache and nausea. One participant in the smaller trial experienced a serious episode of acute anxiety.",
+            "sources": [
+              "40906494",
+              "36266118"
+            ]
+          },
+          {
+            "text": "Researchers observed rapid heart rates and brief flashbacks in some healthy volunteers.",
+            "sources": [
+              "34515824"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ketamine",
+    "name": "Ketamine",
+    "category": "Dissociative anesthetic",
+    "summary": "Ketamine is an anesthetic studied for treatment-resistant depression. Esketamine nasal spray has a separate FDA indication for that condition in adults.",
+    "summarySources": [
+      "fda-ketalar-2025",
+      "23982301",
+      "fda-spravato-2026"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "Ketamine blocks NMDA receptors, one of the ways the brain responds to the chemical messenger glutamate.",
+            "sources": [
+              "23982301"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "In a randomized depression trial of 73 people, 64% responded to ketamine within 24 hours, compared with 28% receiving midazolam. The duration of that benefit remained uncertain.",
+            "sources": [
+              "23982301"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "The FDA label for injectable Ketalar covers anesthesia. Researchers have also compared ketamine with electroconvulsive therapy for treatment-resistant depression without psychosis.",
+            "sources": [
+              "fda-ketalar-2025",
+              "37224232"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "Ketalar is contraindicated when a rise in blood pressure would pose a serious hazard. Opioids and benzodiazepines can increase the risk of dangerously slow breathing.",
+            "sources": [
+              "fda-ketalar-2025"
+            ]
+          },
+          {
+            "text": "Esketamine nasal spray requires clinical monitoring for sedation, dissociation, slowed breathing and misuse.",
+            "sources": [
+              "fda-spravato-2026"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "ibogaine",
+    "name": "Ibogaine",
+    "category": "Indole alkaloid",
+    "summary": "Small studies of ibogaine for opioid withdrawal have raised serious concerns about heart rhythm. Its treatment benefits remain uncertain.",
+    "summarySources": [
+      "33620733",
+      "28541119"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "Ibogaine and its main breakdown product, noribogaine, affect several receptor systems. Researchers have yet to establish which pathways may influence substance use.",
+            "sources": [
+              "37937505"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "In an observational study of 30 people, withdrawal scores fell after ibogaine. At one month, 15 participants reported no opioid use. Without a comparison group, the cause of these changes remains unclear.",
+            "sources": [
+              "28541119"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "Researchers have studied both immediate withdrawal symptoms and patterns of opioid use over the following year.",
+            "sources": [
+              "28541119"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "In a separate study of 14 patients, seven developed a markedly prolonged QTc interval, an electrical change that can precede a life-threatening heart rhythm.",
+            "sources": [
+              "33620733"
+            ]
+          },
+          {
+            "text": "All 14 temporarily lost enough coordination to need help walking.",
+            "sources": [
+              "33620733"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dmt",
+    "name": "DMT",
+    "category": "Classic psychedelic",
+    "summary": "N,N-dimethyltryptamine (DMT) is a short-acting psychedelic. A small phase 2a trial investigated its effects on major depression.",
+    "summarySources": [
+      "39254764",
+      "41699126"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "DMT acts on several serotonin receptors, including 5-HT2A. These effects may contribute to changes in mood and perception.",
+            "sources": [
+              "39254764"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "Among 34 adults with depression, the DMT group improved by 7.35 more points on a depression scale than the placebo group at two weeks. Both groups received psychological support.",
+            "sources": [
+              "41699126"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "The trial focused on moderate to severe major depression. After two weeks, everyone knew which treatment they received, limiting longer-term comparisons.",
+            "sources": [
+              "41699126"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "Researchers observed increased heart rate and blood pressure in healthy volunteers. Depression trial participants reported anxiety and nausea.",
+            "sources": [
+              "8297216",
+              "41699126"
+            ]
+          },
+          {
+            "text": "Ayahuasca also contains monoamine oxidase inhibitors (MAOIs). These can cause severe serotonin toxicity when combined with certain medications that raise serotonin.",
+            "sources": [
+              "39254764",
+              "34251464"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "mescaline",
+    "name": "Mescaline",
+    "category": "Classic psychedelic",
+    "summary": "Controlled studies have examined mescaline’s immediate effects in healthy volunteers. Reports of mental health benefits come from a separate survey.",
+    "summarySources": [
+      "39349427",
+      "33860184"
+    ],
+    "sections": [
+      {
+        "title": "Pharmacology",
+        "claims": [
+          {
+            "text": "Mescaline belongs to the phenethylamine family. A controlled experiment linked its effects on perception to serotonin 5-HT2A receptors.",
+            "sources": [
+              "39080236",
+              "39349427"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Clinical evidence",
+        "claims": [
+          {
+            "text": "Researchers compared mescaline and placebo in 16 healthy people. They measured changes in perception, heart rate and blood pressure. The experiment did not evaluate a treatment for illness.",
+            "sources": [
+              "39349427"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic targets",
+        "claims": [
+          {
+            "text": "A survey of 452 adults asked about depression, anxiety, PTSD and substance use. Participants described improvements, but recollections alone cannot establish effectiveness.",
+            "sources": [
+              "33860184"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Risks & interactions",
+        "claims": [
+          {
+            "text": "Mescaline increased blood pressure and heart rate in the controlled study. Participants also experienced nausea and vomiting.",
+            "sources": [
+              "39349427"
+            ]
+          },
+          {
+            "text": "Some participants in a pooled analysis reported brief flashbacks. Short-term observations leave longer-term risks uncertain.",
+            "sources": [
+              "39587436"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

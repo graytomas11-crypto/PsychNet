@@ -1,0 +1,616 @@
+[
+  {
+    "code": "OR",
+    "name": "Oregon",
+    "tier": "regulated",
+    "reviewed": "2026-12-25",
+    "summary": "Oregon licenses supervised psilocybin services for adults 21 and older. Clients consume the product at a licensed service center.",
+    "summarySources": [
+      "or-act",
+      "or-oha"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "The state program permits clients to possess and use psilocybin only at the center under a facilitator’s supervision. It provides no take-home option.",
+            "sources": [
+              "or-act"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "A licensed facilitator leads a required preparation session. Clients do not need a prescription or referral.",
+            "sources": [
+              "or-oha"
+            ]
+          },
+          {
+            "text": "After the supervised session, the facilitator must offer a follow-up meeting. The client can decline.",
+            "sources": [
+              "or-act"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "Oregon licenses producers for the program. The health authority treats spore transfers separately and restricts licensees from promoting unregulated cultivation.",
+            "sources": [
+              "or-rules",
+              "or-act"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Local policy",
+        "claims": [
+          {
+            "text": "Cities and counties can restrict the locations and operating hours of licensed facilities. Some local ordinances may bar facilities altogether.",
+            "sources": [
+              "or-act"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "or-act",
+        "title": "Oregon Revised Statutes, chapter 475A",
+        "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors475a.html"
+      },
+      {
+        "id": "or-oha",
+        "title": "Oregon Health Authority · Psilocybin services",
+        "url": "https://www.oregon.gov/oha/PH/PREVENTIONWELLNESS/Pages/Psilocybin-What-are-Psilocybin-Services.aspx"
+      },
+      {
+        "id": "or-rules",
+        "title": "Oregon Health Authority · Manufacturer rules, p. 79",
+        "url": "https://www.oregon.gov/oha/PH/PREVENTIONWELLNESS/Documents/OPS-Guidance-on-Administrative-Rules.pdf#page=79"
+      }
+    ]
+  },
+  {
+    "code": "CO",
+    "name": "Colorado",
+    "tier": "regulated",
+    "reviewed": "2026-12-25",
+    "summary": "Colorado regulates psilocybin services at licensed healing centers. Separate state protections cover certain personal use by adults 21 and older.",
+    "summarySources": [
+      "co-act",
+      "co-law"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "State law protects limited personal possession without payment. Public consumption remains an offense, and the personal-use provision excludes commercial sales.",
+            "sources": [
+              "co-act",
+              "co-update"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "Colorado licenses facilitators and healing centers. State law describes preparation, supervised administration and follow-up integration sessions.",
+            "sources": [
+              "co-law",
+              "co-act"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "Personal cultivation is subject to private-property, space and security restrictions. The cited provision does not resolve every question about spores.",
+            "sources": [
+              "co-act"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Local policy",
+        "claims": [
+          {
+            "text": "In 2019, Denver voters made personal use and possession of psilocybin mushrooms by adults 21 and older a lower enforcement priority. Statewide changes followed.",
+            "sources": [
+              "co-denver",
+              "co-act"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "co-act",
+        "title": "Colorado General Assembly · SB 23-290",
+        "url": "https://leg.colorado.gov/bills/sb23-290"
+      },
+      {
+        "id": "co-law",
+        "title": "Colorado SB 23-290 · Signed act, §§ 3 and 31",
+        "url": "https://leg.colorado.gov/bill_files/95398/download"
+      },
+      {
+        "id": "co-update",
+        "title": "Colorado HB 26-1325 · Signed act, § 8",
+        "url": "https://leg.colorado.gov/bill_files/117172/download#page=15"
+      },
+      {
+        "id": "co-denver",
+        "title": "Denver · Natural medicine policy history",
+        "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Business-Licensing/Business-licenses/Natural-Medicine/Policy-development"
+      }
+    ]
+  },
+  {
+    "code": "NM",
+    "name": "New Mexico",
+    "tier": "enacted",
+    "reviewed": "2026-12-25",
+    "summary": "New Mexico enacted a medical psilocybin program in 2025. A legislative briefing identified December 2026 as a partial launch goal. Patient access remains unconfirmed here.",
+    "summarySources": [
+      "nm-act",
+      "nm-timeline"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "The law protects patients during approved treatment and limits how much authorized producers and clinicians may possess. Personal use outside the program lacks these protections.",
+            "sources": [
+              "nm-act"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "Permitted clinicians assess patients with qualifying conditions, including PTSD and treatment-resistant depression. The law sets a December 31, 2027 implementation deadline.",
+            "sources": [
+              "nm-act"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "Producers need a state permit to grow mushrooms for the program. The act does not establish a general rule for private spore possession.",
+            "sources": [
+              "nm-act"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "nm-act",
+        "title": "New Mexico · Medical Psilocybin Act, §§ 3–7",
+        "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0219.pdf"
+      },
+      {
+        "id": "nm-timeline",
+        "title": "New Mexico Legislature · October 2026 briefing, p. 5",
+        "url": "https://www.nmlegis.gov/handouts/LHHS%20101926%20Item%205%20Psychedelic%20Therapy.pdf#page=5"
+      }
+    ]
+  },
+  {
+    "code": "CA",
+    "name": "California",
+    "tier": "municipal",
+    "reviewed": "2026-12-25",
+    "summary": "California lists psilocybin in Schedule I. Oakland lowered the priority of certain investigations and arrests within the city.",
+    "summarySources": [
+      "ca-schedule",
+      "ca-oakland"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "California penalizes unauthorized possession of psilocybin. Oakland’s city resolution leaves the state statute in place.",
+            "sources": [
+              "ca-schedule",
+              "ca-possession",
+              "ca-oakland"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "Oakland’s resolution creates no license for treatment. California requires its Research Advisory Panel to review and approve proposed Schedule I research.",
+            "sources": [
+              "ca-oakland",
+              "ca-research"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "State law prohibits cultivating spores or mycelium with intent to produce psilocybin or psilocin without authorization. It also restricts transfers intended to facilitate that offense.",
+            "sources": [
+              "ca-growth",
+              "ca-transfer"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Local policy",
+        "claims": [
+          {
+            "text": "Oakland’s 2019 resolution puts investigations and arrests involving adult use of designated entheogenic plants among the city’s lowest enforcement priorities.",
+            "sources": [
+              "ca-oakland"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "ca-schedule",
+        "title": "California Health and Safety Code § 11054",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=11054."
+      },
+      {
+        "id": "ca-oakland",
+        "title": "Oakland City Council · Resolution 87731 CMS",
+        "url": "https://oakland.legistar.com/ViewReport.ashx?Extra=WithText&GID=134&GUID=5E53E7F6-F79F-433D-B669-0D687786590F&ID=3950933&M=R&N=Master&Title=Legislation+Details+%28With+Text%29"
+      },
+      {
+        "id": "ca-possession",
+        "title": "California Health and Safety Code § 11377",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=11377."
+      },
+      {
+        "id": "ca-research",
+        "title": "California DOJ · Research Advisory Panel",
+        "url": "https://oag.ca.gov/research"
+      },
+      {
+        "id": "ca-growth",
+        "title": "California Health and Safety Code § 11390",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=11390."
+      },
+      {
+        "id": "ca-transfer",
+        "title": "California Health and Safety Code § 11391",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=11391."
+      }
+    ]
+  },
+  {
+    "code": "MI",
+    "name": "Michigan",
+    "tier": "municipal",
+    "reviewed": "2026-12-25",
+    "summary": "Michigan lists psilocybin in Schedule 1. Ann Arbor has a local policy that lowers enforcement priority for certain activities.",
+    "summarySources": [
+      "mi-schedule",
+      "mi-city"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "State law prohibits knowing or intentional possession without authorization. Ann Arbor’s resolution expressly preserves the possibility of enforcement.",
+            "sources": [
+              "mi-possession",
+              "mi-city"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "Michigan permits Schedule 1 research by practitioners who document federal research registration with the state. The city resolution grants no clinical authorization.",
+            "sources": [
+              "mi-research",
+              "mi-city"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "Ann Arbor includes personal cultivation in its low-priority policy. Michigan generally prohibits unauthorized manufacture of controlled substances. These provisions do not settle the status of spores alone.",
+            "sources": [
+              "mi-city",
+              "mi-manufacture"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Local policy",
+        "claims": [
+          {
+            "text": "In 2020, Ann Arbor made certain investigations and arrests involving entheogenic plants its lowest priority. Significant violations or threats to public safety can still prompt police action.",
+            "sources": [
+              "mi-city"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "mi-schedule",
+        "title": "Michigan Compiled Laws § 333.7212",
+        "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-333-7212"
+      },
+      {
+        "id": "mi-city",
+        "title": "Ann Arbor City Council · File 20-1389",
+        "url": "https://a2gov.legistar.com/ViewReport.ashx?Extra=WithText&GID=55&GUID=6CA2F60A-1540-4325-A819-352313DC0972&ID=4636684&M=R&N=Master&Title=Legislation+Details+%28With+Text%29"
+      },
+      {
+        "id": "mi-possession",
+        "title": "Michigan Compiled Laws § 333.7403",
+        "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-333-7403"
+      },
+      {
+        "id": "mi-research",
+        "title": "Michigan Compiled Laws § 333.7306",
+        "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-333-7306"
+      },
+      {
+        "id": "mi-manufacture",
+        "title": "Michigan Compiled Laws § 333.7401",
+        "url": "https://legislature.mi.gov/Laws/MCL?objectName=mcl-333-7401"
+      }
+    ]
+  },
+  {
+    "code": "NY",
+    "name": "New York",
+    "tier": "legislation",
+    "reviewed": "2026-12-25",
+    "summary": "Psilocybin remains in New York’s Schedule I. A proposal to create a medical program is before the Senate Health Committee.",
+    "summarySources": [
+      "ny-schedule",
+      "ny-bill"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "State law restricts possession to specific statutory exceptions. The pending bill gives patients no current possession rights.",
+            "sources": [
+              "ny-limit",
+              "ny-bill"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "State law bars Schedule I prescriptions. Senate bill S5303A would create a regulated program for qualifying patients, including requirements for supervised use.",
+            "sources": [
+              "ny-limit",
+              "ny-bill"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "New York includes cultivation in its definition of manufacture and prohibits unauthorized manufacture of controlled substances. The cited provisions do not settle the status of spores alone.",
+            "sources": [
+              "ny-definitions",
+              "ny-manufacture"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "ny-schedule",
+        "title": "New York Public Health Law § 3306",
+        "url": "https://www.nysenate.gov/legislation/laws/PBH/3306"
+      },
+      {
+        "id": "ny-bill",
+        "title": "New York Senate · S5303A, 2025–26",
+        "url": "https://www.nysenate.gov/legislation/bills/2025/S5303/amendment/A"
+      },
+      {
+        "id": "ny-limit",
+        "title": "New York Public Health Law § 3330",
+        "url": "https://www.nysenate.gov/legislation/laws/PBH/3330"
+      },
+      {
+        "id": "ny-definitions",
+        "title": "New York Public Health Law § 3302",
+        "url": "https://www.nysenate.gov/legislation/laws/PBH/3302"
+      },
+      {
+        "id": "ny-manufacture",
+        "title": "New York Public Health Law § 3304",
+        "url": "https://www.nysenate.gov/legislation/laws/PBH/3304"
+      }
+    ]
+  },
+  {
+    "code": "ID",
+    "name": "Idaho",
+    "tier": "prohibited",
+    "reviewed": "2026-12-25",
+    "summary": "Idaho places psilocybin and certain mushroom spores and mycelium in Schedule I.",
+    "summarySources": [
+      "id-schedule"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "Idaho prohibits possession of controlled substances unless a statutory exception applies.",
+            "sources": [
+              "id-possession"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "Practitioners researching Schedule I substances must register with Idaho and document federal research registration. This permission covers research only.",
+            "sources": [
+              "id-research"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "Idaho expressly lists spores or mycelium capable of producing mushrooms containing psilocybin or psilocin. The state also prohibits unauthorized manufacture.",
+            "sources": [
+              "id-schedule",
+              "id-possession"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "id-schedule",
+        "title": "Idaho Code § 37-2705",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title37/t37ch27/sect37-2705/"
+      },
+      {
+        "id": "id-possession",
+        "title": "Idaho Code § 37-2732",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title37/t37ch27/sect37-2732/"
+      },
+      {
+        "id": "id-research",
+        "title": "Idaho Code § 37-2716",
+        "url": "https://legislature.idaho.gov/statutesrules/idstat/title37/t37ch27/sect37-2716/"
+      }
+    ]
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "tier": "prohibited",
+    "reviewed": "2026-12-25",
+    "summary": "Federal law classifies psilocybin as a Schedule I controlled substance. A state program or local enforcement policy alone does not grant federal authorization.",
+    "summarySources": [
+      "us-schedule",
+      "us-possession"
+    ],
+    "sections": [
+      {
+        "title": "Possession",
+        "claims": [
+          {
+            "text": "Federal law generally prohibits knowing or intentional possession without authorization under the Controlled Substances Act.",
+            "sources": [
+              "us-possession"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Therapeutic facilitation",
+        "claims": [
+          {
+            "text": "Practitioners may seek federal registration for approved Schedule I research. That registration process reviews research protocols and practitioner qualifications.",
+            "sources": [
+              "us-research"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Spores & cultivation",
+        "claims": [
+          {
+            "text": "Federal law prohibits unauthorized manufacture, which includes cultivation of a controlled substance. The federal listing alone cannot resolve state-specific spore rules.",
+            "sources": [
+              "us-manufacture",
+              "us-definitions"
+            ]
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "us-schedule",
+        "title": "DEA · Controlled substances, p. 23",
+        "url": "https://www.deadiversion.usdoj.gov/schedules/orangebook/c_cs_alpha.pdf#page=23"
+      },
+      {
+        "id": "us-possession",
+        "title": "21 U.S.C. § 844 · Possession",
+        "url": "https://uscode.house.gov/us/usc/t21/s844/"
+      },
+      {
+        "id": "us-research",
+        "title": "21 U.S.C. § 823 · Registration",
+        "url": "https://uscode.house.gov/us/usc/t21/s823/"
+      },
+      {
+        "id": "us-manufacture",
+        "title": "21 U.S.C. § 841 · Prohibited acts",
+        "url": "https://uscode.house.gov/us/usc/t21/s841/"
+      },
+      {
+        "id": "us-definitions",
+        "title": "21 U.S.C. § 802 · Definitions",
+        "url": "https://uscode.house.gov/us/usc/t21/s802/"
+      }
+    ]
+  }
+]

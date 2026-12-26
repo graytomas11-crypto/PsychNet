@@ -1,0 +1,62 @@
+[
+  {
+    "id": "ny-s5303a-2025",
+    "code": "NY",
+    "number": "S5303A",
+    "title": "Medical Psilocybin Act",
+    "status": "Senate Health Committee · Recommitted May 8, 2026",
+    "asOf": "2026-12-25",
+    "url": "https://www.nysenate.gov/legislation/bills/2025/S5303/amendment/A",
+    "text": "SUBJECT TO THE REGULATIONS OF THE DEPARTMENT, A LICENSED HEALTHCARE PROVIDER OR QUALIFIED SUPERVISOR SHALL DETERMINE THE APPROPRIATE SETTING ON A CASE-BY-CASE BASIS …",
+    "summary": [
+      "The proposal would require an individual decision about the setting for each patient.",
+      "A licensed healthcare provider or a qualified supervisor could make that decision.",
+      "The decision would have to follow state health department rules."
+    ]
+  },
+  {
+    "id": "or-sb303-2023",
+    "code": "OR",
+    "number": "SB 303",
+    "title": "Reporting on psilocybin services",
+    "status": "Enacted · Chapter 150, 2023",
+    "asOf": "2026-12-25",
+    "url": "https://olis.oregonlegislature.gov/liz/2023R1/Measures/Overview/SB303",
+    "text": "… a psilocybin service center operator shall aggregate and submit … on a quarterly basis …\n… Information collected, computed, maintained or reported … may not be sold.",
+    "summary": [
+      "Service centers must combine the required data for reporting.",
+      "They submit reports to the Oregon Health Authority every three months, subject to the law’s privacy exceptions.",
+      "The law bars selling information covered by this section."
+    ]
+  },
+  {
+    "id": "nm-sb219-2025",
+    "code": "NM",
+    "number": "SB 219",
+    "title": "Medical Psilocybin Act",
+    "status": "Enacted · Signed April 7, 2025",
+    "asOf": "2026-12-25",
+    "url": "https://www.nmlegis.gov/Legislation/Legislation?Chamber=S&LegNo=219&LegType=B&year=25",
+    "text": "The department shall monitor producers and clinicians to ensure compliance with the Medical Psilocybin Act and rules promulgated in accordance with that act.",
+    "summary": [
+      "The state health department must oversee the program.",
+      "Its oversight covers both producers and clinicians.",
+      "Officials must check compliance with both the law and the rules issued under it."
+    ]
+  },
+  {
+    "id": "co-sb290-2023",
+    "code": "CO",
+    "number": "SB 23-290",
+    "title": "Natural Medicine Regulation and Legalization",
+    "status": "Enacted · Signed May 23, 2023",
+    "asOf": "2026-12-25",
+    "url": "https://leg.colorado.gov/bills/sb23-290",
+    "text": "“NATURAL MEDICINE SERVICES” MEANS A PREPARATION SESSION, ADMINISTRATION SESSION, AND INTEGRATION SESSION PROVIDED PURSUANT TO THIS ARTICLE 170.",
+    "summary": [
+      "The law defines a preparation meeting as part of the service.",
+      "The definition includes a session for administration.",
+      "It also includes a follow-up session called integration."
+    ]
+  }
+]

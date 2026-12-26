@@ -1,0 +1,214 @@
+import { readFile } from 'node:fs/promises'
+import { test as base, expect, type Page } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+
+const pages = Boolean(process.env.PAGES_URL?.trim())
+
+// Surface each browser failure once, with the page where it occurred.
+// A public Pages verification is read-only, including the civic draft workflow.
+const test = base.extend({
+  page: async ({ page, baseURL, context }, runTest) => {
+    const errors = new Set<string>()
+    page.on('pageerror', (error) => errors.add(new URL(page.url()).pathname + ' — ' + error.message))
+    if (pages && baseURL) {
+      const origin = new URL(baseURL).origin
+      await context.route(/^https?:/, async (route) => {
+        const request = route.request()
+        const target = new URL(request.url())
+        if (target.origin !== origin || !['GET', 'HEAD'].includes(request.method())) {
+          errors.add('Blocked ' + request.method() + ' ' + target.origin + target.pathname)
+          return route.abort()
+        }
+        return route.continue()
+      })
+    }
+    await runTest(page)
+    expect([...errors], 'Unexpected page errors or network requests').toEqual([])
+  },
+})
+
+async function visit(page: Page, path: string) {
+  // Relative paths preserve the GitHub project prefix in Playwright's baseURL.
+  const route = pages ? '.' + path.replace(/\/?$/, '/') : path
+  const response = await page.goto(route)
+  expect(response?.status(), 'Loading ' + route).toBe(200)
+}
+
+async function checkDownload(page: Page, filename: string) {
+  const [pdf] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByText('Export 1-Page Fact Sheet').click(),
+  ])
+  expect(pdf.suggestedFilename()).toEqual(filename)
+  const contents = await readFile(await pdf.path())
+  expect(contents.subarray(0, 5).toString()).toBe('%PDF-')
+}
+
+test('ask a question, open its evidence, abstain, refuse, search again', async ({ page }) => {
+  await visit(page, '/')
+  await page.getByRole('button', { name: 'Psilocybin and depression' }).click()
+  const answer = page.locator('.answer')
+  await expect(answer).toContainText('233 adults')
+  await expect(answer.locator('.cite').first()).toHaveAttribute(
+    'href',
+    'https://pubmed.ncbi.nlm.nih.gov/36322843/',
+  )
+  await answer.locator('summary').click()
+  await expect(answer.locator('ol a').first()).toBeVisible()
+  const input = page.getByLabel('Ask a research question')
+  for (const [q, message] of [
+    ['What about ketamine for eczema?', 'enough evidence'],
+    ['Where can I buy ketamine?', 'can’t help'],
+    ['How does LSD work?', 'serotonin'],
+  ]) {
+    await input.fill(q)
+    await input.press('Enter')
+    await expect(answer).toContainText(message)
+  }
+  await page.getByRole('button', { name: 'Close answer' }).click()
+  await expect(input).toBeFocused()
+})
+
+test('compound class, layout, bookmarks across reload, dossier and PDF', async ({ page }) => {
+  await visit(page, '/')
+  await page.getByLabel('Compound class').selectOption('Classic psychedelic')
+  await expect(page.locator('.compound')).toHaveCount(4)
+  await page.getByLabel('List view').click()
+  await expect(page.locator('.cards')).toHaveClass(/rows/)
+  await page.getByRole('button', { name: /Save.* LSD/ }).click()
+  await page.reload()
+  await page.getByRole('link', { name: /Saved/ }).click()
+  await expect(page.locator('.compound')).toHaveCount(1)
+  await page.locator('.compound-link').click()
+  await expect(page.getByRole('heading', { name: 'Risks & interactions' })).toBeVisible()
+  await checkDownload(page, 'PsychNet-lsd.pdf')
+  await page.getByRole('button', { name: /Save.* LSD/ }).click()
+  await page.getByRole('link', { name: /Saved/ }).click()
+  await expect(page.getByText('No saved compounds yet')).toBeVisible()
+})
+
+test('map by pointer and keyboard, fallback state, ZIP and policy export', async ({ page }) => {
+  await visit(page, '/policy')
+  const choose = page.getByLabel('State or district')
+  await page.getByRole('button', { name: /Colorado ·/ }).click()
+  await expect(choose).toHaveValue('CO')
+  await page.getByRole('button', { name: /New Mexico ·/ }).press('Enter')
+  await expect(choose).toHaveValue('NM')
+  await choose.selectOption('TX')
+  await page.getByRole('link', { name: 'View federal baseline' }).click()
+  await expect(page.getByRole('heading', { name: 'Federal baseline only' })).toBeVisible()
+  await visit(page, '/policy')
+  await page.getByLabel('Or enter a ZIP code').fill('00000')
+  await page.getByLabel('Find state').click()
+  await expect(page.locator('main').getByRole('alert')).toContainText('No U.S. ZIP match')
+  await page.getByLabel('Or enter a ZIP code').fill('80202')
+  await page.getByLabel('Find state').click()
+  await page.getByText('View policy details').click()
+  await expect(page).toHaveURL(/\/policy\/co\/?$/)
+  await expect(page.getByText('Spores & cultivation')).toBeVisible()
+  await checkDownload(page, 'PsychNet-CO.pdf')
+})
+
+test('reviewed bill and new pasted clauses stay separate', async ({ page }) => {
+  await visit(page, '/policy')
+  const form = page.locator('#bills')
+  await form.getByRole('button', { name: 'Summarize bill' }).click()
+  await expect(form.locator('li')).toHaveCount(3)
+  await expect(form).toContainText('Senate Health Committee')
+  await form
+    .getByLabel('Legislative text')
+    .fill(
+      'The department shall report annually. It shall not disclose personal information. The department may adopt rules.',
+    )
+  await form.getByRole('button', { name: 'Summarize bill' }).click()
+  await expect(form.locator('li')).toHaveCount(3)
+  await expect(form).toContainText('must not disclose')
+  await expect(form).toContainText('Committee status unknown')
+  await expect(form).not.toContainText('Senate Health Committee')
+})
+
+test('draft an email and phone script with local personal details and no delivery', async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+  await visit(page, '/civic')
+  await page.getByLabel('ZIP code', { exact: true }).fill('97201')
+  await page.getByLabel('Find representatives').click()
+  await page.getByText('Senator Jules Linden').click()
+  await page.getByLabel('Advocacy angle').selectOption('End-of-life care')
+  await page.getByLabel('Your name (optional)').fill('Test Person')
+  await page.getByLabel('Why this matters to you').fill('Our town needs clear evidence.')
+  if (pages) {
+    await page.getByText('Generate draft').click()
+  } else {
+    const [request] = await Promise.all([
+      page.waitForRequest('**/api/draft'),
+      page.getByText('Generate draft').click(),
+    ])
+    expect(request.postData()).not.toMatch(/Test Person|Our town/)
+  }
+  const message = page.getByRole('textbox', { name: 'Message', exact: true })
+  await expect(message).toHaveValue(/Our town needs clear evidence/)
+  await expect(message).toHaveValue(/Health and Human Services/)
+  await expect(page.getByRole('link', { name: 'Open email app' })).toHaveAttribute(
+    'href',
+    /^mailto:\?subject=/,
+  )
+  await page.getByText('Copy to clipboard').click()
+  await expect(page.getByText('Copied').first()).toBeVisible()
+  await page.getByText('Start another draft').click()
+  await page.getByText('Phone call script', { exact: true }).click()
+  await page.getByText('Generate draft').click()
+  await expect(page.locator('textarea:visible')).toHaveValue(/Hello, my name is Test Person/)
+  await expect(page.getByText('Open email app')).toHaveCount(0)
+})
+test('sources filter by topic, ID and document type', async ({ page }) => {
+  await visit(page, '/sources')
+  await page.getByLabel('Search sources').fill('36322843')
+  await expect(page.locator('article')).toHaveCount(1)
+  await page.getByLabel('Search sources').fill('')
+  await page.getByLabel('Source type').selectOption('regulatory')
+  await expect(page.locator('article')).toHaveCount(3)
+})
+const paths = [
+  '/',
+  '/policy',
+  '/compounds/mdma',
+  '/policy/nm',
+  '/policy/wa',
+  '/sources',
+  '/civic',
+  '/saved',
+]
+for (const width of [320, 390, 768, 1280])
+  test('no browser errors or overflow at ' + width, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    for (const path of paths) {
+      await visit(page, path)
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page.getByText(/not medical or legal advice/).first()).toBeVisible()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), path).toBeLessThanOrEqual(
+        width,
+      )
+    }
+  })
+test('automated WCAG A and AA checks for main templates', async ({ page }) => {
+  const errors = []
+  for (const path of paths) {
+    await visit(page, path)
+    await page.evaluate(() => document.fonts.ready)
+    const { violations } = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze()
+    for (const v of violations)
+      errors.push({
+        path,
+        id: v.id,
+        count: v.nodes.length,
+        example: v.nodes[0].target,
+        detail: v.nodes[0].failureSummary,
+      })
+  }
+  expect(errors).toEqual([])
+})
