@@ -1,4 +1,5 @@
 'use client'
+import { PublicationNotices } from './Updates'
 import ModelControl from './ModelControl'
 import { submitRequest } from '@/lib/transport'
 import { pagesBase, livePages } from '@/lib/hosting'
@@ -138,6 +139,7 @@ export default function Ask({ provider }: { provider: boolean }) {
                 <Cite ids={c.sources} sources={result.sources} />
               </p>
             ))}
+            {result.sources.length > 0 && <PublicationNotices ids={result.sources.map((s) => s.id)} />}
             {result.sources.length > 0 && (
               <details>
                 <summary>

@@ -1,0 +1,120 @@
+import { test, expect } from '@playwright/test'
+import { allStates, slugs, dailyURL, parseUpdates, newest } from '../lib/updates'
+import { readFileSync } from 'node:fs'
+import { feeds } from '../lib/updates'
+import states from '../data/states.json'
+
+const live = process.env.LIVE_UPDATES === '1'
+const route = process.env.PAGES_URL ? './updates/' : '/updates'
+test('research, daily law checks and bill actions are filterable and sourced', async ({ page }) => {
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  const received = live ? page.waitForResponse((r) => r.url() === dailyURL && r.status() === 200) : null
+  expect((await page.goto(route))?.status()).toBe(200)
+  const panel = page.locator('.watch')
+  const response = received ? await received : null
+  const data = parseUpdates(
+    response
+      ? await response.json()
+      : Object.fromEntries(
+          feeds.map((name) => [
+            name,
+            JSON.parse(readFileSync('public/updates/' + name + '.json', 'utf8')),
+          ]),
+        ),
+  )
+  if (response) {
+    expect(response.request().method()).toBe('GET')
+    expect(response.request().headers().referer).toBeUndefined()
+    await expect(panel).toHaveAttribute('data-origin', 'daily')
+    await expect(panel.locator('time')).toHaveAttribute('datetime', newest(data))
+    if (process.env.EXPECT_UPDATE) expect(newest(data)).toBe(process.env.EXPECT_UPDATE)
+    console.log('Validated the live download on', new URL(page.url()).origin, newest(data))
+  }
+  const compound = panel.getByRole('combobox', { name: 'Compound' })
+  const state = panel.getByRole('combobox', { name: 'Jurisdiction' })
+  await expect(panel.locator('.feed-results > li')).toHaveCount(12)
+  await panel.getByRole('button', { name: /Show more/ }).click()
+  await expect(panel.locator('.feed-results > li')).toHaveCount(24)
+  for (const slug of slugs) {
+    await compound.selectOption(slug)
+    const href = await panel.locator('.feed-results h3 a').first().getAttribute('href')
+    expect(href).toMatch(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/)
+    if (live) expect(data.research.compounds[slug].items.some((r) => r.url === href)).toBeTruthy()
+  }
+  await panel.getByRole('button', { name: 'Laws', exact: true }).click()
+  await expect(panel.locator('.law-results > li')).toHaveCount(50)
+  for (const slug of slugs) {
+    await compound.selectOption(slug)
+    await expect(panel.locator('.fed-block li a')).toHaveAttribute('href', /^https:\/\/www.ecfr.gov\//)
+    const rows = await panel.locator('.law-results > li').evaluateAll((nodes) =>
+      nodes.map((n) => ({
+        state: n.querySelector('strong')?.textContent,
+        urls: Array.from(n.querySelectorAll('h3 a'), (a) => a.getAttribute('href')),
+        hits: n.querySelectorAll('.hit-list span').length,
+      })),
+    )
+    for (const code of allStates) {
+      const row = rows.find((r) => r.state === states.find((s) => s.code === code)?.name)
+      expect(row?.urls.length).toBeGreaterThan(0)
+      if (live) {
+        const sources = data.laws.states[code].sources
+        expect(row?.urls).toEqual(sources.map((s) => s.url))
+        expect(row?.hits).toBe(sources.filter((s) => s.matches.includes(slug)).length)
+      }
+    }
+  }
+  const documents = panel.getByRole('combobox', { name: 'State documents' })
+  await compound.selectOption('esketamine')
+  await documents.selectOption('direct')
+  await expect(panel.locator('.law-results')).toContainText('Alabama')
+  await documents.selectOption('changes')
+  await expect(page).toHaveURL(/documents=changes/)
+  await documents.selectOption('all')
+  await state.selectOption('OR')
+  await expect(panel.locator('.law-results > li')).toHaveCount(1)
+  await expect(panel.locator('.law-results > li')).toContainText('Oregon')
+  await panel.getByRole('button', { name: 'Legislation', exact: true }).click()
+  await state.selectOption('')
+  await compound.selectOption('')
+  const status = panel.getByRole('combobox', { name: 'Bill status' })
+  await status.selectOption('active')
+  await expect(panel.locator('.feed-results li').first()).toContainText('Potentially active')
+  await expect(panel.locator('.feed-results h3 a').first()).toHaveAttribute('href', /^https?:\/\//)
+  for (const code of allStates) {
+    await state.selectOption(code)
+    await expect(state).toHaveValue(code)
+    await expect(panel.locator('.feed-content')).toContainText(/bills screened/)
+    if (live) {
+      const expected = data.bills.states[code].items.filter((b) => b.status === 'active')
+      await expect(panel.locator('.feed-results li')).toHaveCount(Math.min(12, expected.length))
+    }
+  }
+  await state.selectOption('NY')
+  await compound.selectOption('psilocybin')
+  await status.selectOption('all')
+  await page.reload()
+  await expect(state).toHaveValue('NY')
+  await expect(compound).toHaveValue('psilocybin')
+  await expect(panel.locator('.feed-results li').first()).toContainText('New York')
+  await page.setViewportSize({ width: 320, height: 750 })
+  for (const tab of ['Laws', 'Legislation', 'Research']) {
+    await panel.getByRole('button', { name: tab, exact: true }).click()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  }
+  expect(errors).toEqual([])
+})
+if (process.env.LIVE_PAGES === '1')
+  test('a failed daily download leaves dated site snapshots usable', async ({ page }) => {
+    await page.route(dailyURL, (r) => r.abort())
+    await page.goto(route + '?view=laws&state=CA&compound=ayahuasca')
+    await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'bundled')
+    await expect(page.locator('.feed-sync')).toContainText('Saved snapshot')
+    await expect(page.locator('.law-results>li')).toContainText('California')
+    await expect(page.locator('.fed-block')).toContainText('Ayahuasca')
+    await page.unroute(dailyURL)
+    if (live) {
+      await page.getByRole('button', { name: 'Refresh', exact: true }).click()
+      await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'daily')
+    }
+  })

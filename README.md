@@ -1,12 +1,27 @@
 # PsychNet
 
-[Open PsychNet](https://graytomas11-crypto.github.io/PsychNet/) · [Policy tracker](https://graytomas11-crypto.github.io/PsychNet/policy/) · [Civic action](https://graytomas11-crypto.github.io/PsychNet/civic/)
+[Open PsychNet](https://graytomas11-crypto.github.io/PsychNet/) · [Daily updates](https://graytomas11-crypto.github.io/PsychNet/updates/) · [Policy tracker](https://graytomas11-crypto.github.io/PsychNet/policy/) · [Civic action](https://graytomas11-crypto.github.io/PsychNet/civic/)
 
-PsychNet is a public-facing, open-source reference app for psychedelic research, U.S. psilocybin policy and individual civic outreach. It provides educational and civic information only. It does not provide medical or legal advice.
+PsychNet is an open-source reference app for psychedelic research, U.S. law and legislation, and individual civic outreach. It tracks 10 compounds and monitors public records across all 50 states. It provides educational and civic information only. It does not provide medical or legal advice.
 
 The [public site](https://graytomas11-crypto.github.io/PsychNet/) uses free hosted generation automatically and looks up elected officials from public sources. Ask a question such as **MDMA for PTSD**, or enter **97201** in [Civic Action](https://graytomas11-crypto.github.io/PsychNet/civic/). Verify district boundaries and officeholders before contacting anyone. The application never sends mail or makes calls.
 
-### How the live edition works
+## Daily updates
+
+The [refresh workflow](.github/workflows/refresh.yml) runs from `main` at **09:37 UTC daily** or on manual request. It uses [free standard GitHub Actions runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions) in this public repository. All four sources are free to query without API keys. The workflow validates the combined data and publishes only [`current.json` on `data-live`](https://github.com/graytomas11-crypto/PsychNet/blob/data-live/current.json). Both live sites read the same file without a rebuild. The reviewed Q&A library, policy summaries and PDFs still require editorial updates.
+
+| Feed | What it checks | Limits |
+| --- | --- | --- |
+| Research | [Europe PMC](https://europepmc.org/RestfulWebService) supplies international PubMed records. PsychNet shows up to 15 recent title matches per compound and checks reviewed papers for corrections, retractions and other notices. | Indexing can lag and dates can be estimates. The feed contains unreviewed citations. Abstracts are used for matching and discarded. |
+| State law | The [50-state source list](data/statutes.json) includes statutes, rules, agency guidance and third-party copies. PsychNet checks names and aliases and flags changes to document text. | A page edit can be cosmetic. A missing name cannot establish legality. Cross-references, exceptions, local rules and later amendments may be missed. |
+| Federal law | [21 CFR Part 1308](https://www.ecfr.gov/current/title-21/chapter-II/part-1308) is checked by drug name and DEA code. | Ayahuasca links to a possible constituent, DMT. Esketamine links to the ketamine isomer provision. Check rules for the exact preparation. |
+| Legislation | [Govbot exports](https://getgovbot.org/download/) cover the 50 states, DC and Congress. PsychNet scans titles and topics, then checks available metadata and selected bill texts. | **Potentially active** means recent procedural activity in an apparently open session. Coverage varies. Check the official history, final text and effective date. |
+
+**Freshness.** Failed checks retain prior records and dates where available. The interface flags partial, unavailable and stale sources, including checks older than 48 hours. If a live download fails, the browser tries the last valid copy in memory or the [bundled snapshot](public/updates/). The server edition and default static export use the bundled files. On live sites, **Refresh** retries the published feed. Check [workflow runs](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml) and [data history](https://github.com/graytomas11-crypto/PsychNet/commits/data-live/) for delays. [GitHub can disable schedules after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+
+**Privacy.** GitHub receives the visitor’s IP address when serving the shared feed. The request omits credentials and referrer and includes no ZIP, question or filter selections. Filters run locally and can appear in shared page URLs.
+
+## How the live edition works
 
 Hosted AI is on by default. Simply submit a question in [Science Explorer](https://graytomas11-crypto.github.io/PsychNet/), choose [Summarize bill](https://graytomas11-crypto.github.io/PsychNet/policy/#bills) or [Generate draft](https://graytomas11-crypto.github.io/PsychNet/civic/). A successful completion is marked **Llama 3.2 · AI Horde**. No API key or generative model download is required.
 
@@ -35,13 +50,13 @@ Open [localhost:3000](http://localhost:3000). The included JSON is ready for use
 
 Try **MDMA for PTSD**, follow a numbered source, then ask about a condition outside the collection. Open the Oregon policy page by entering **97201**. Export a PDF and use it offline. In Civic Action, the unconfigured local server displays fictional samples. You can also enter a verified office manually.
 
-## Scope of the first edition
+## Reviewed library and tools
 
 | Area | Included |
 | --- | --- |
 | Compound profiles | Psilocybin, MDMA, LSD, ketamine, ibogaine, DMT, mescaline, ayahuasca, 5-MeO-DMT and esketamine. Each profile covers pharmacology, trial evidence, targets and risks. |
 | Research | 28 primary papers, 14 reviews and 4 FDA documents. The 66 searchable passages and abstract digests are original summaries. The linked records contain the published material. |
-| Policy | Dated psilocybin profiles for CA, CO, ID, MI, NM, NY and OR plus a federal baseline. All 50 states and DC are selectable. The other jurisdictions explicitly display federal information only. |
+| Policy | Dated psilocybin profiles for CA, CO, ID, MI, NM, NY and OR. Other jurisdictions use the federal baseline for the editorial summary. Daily source checks appear separately. |
 | Legislation | Four reviewed excerpts with three-point summaries and status as of December 25, 2026. Edited text loses its preassigned status. |
 | Civic tools | Five topics, two formats, editable drafts, copy and mailto. A ZIP is an approximate area. Confirm the district and official before use. |
 | Offline use | Download a one-page US Letter PDF from each compound or policy page. The downloaded document works offline. Source links require a connection. The integrated API version requires a Next.js server. |
@@ -50,7 +65,7 @@ The legal profiles are an editorial snapshot. A municipality’s enforcement pri
 
 ## Code map
 
-- `app/` holds the Next.js App Router pages and API route handlers. Secret-bearing API calls run on the server. The public build handles model inference in the browser.
+- `app/` holds the Next.js App Router pages and API route handlers. Secret-bearing API calls run on the server. The live static build calls the volunteer AI service from the browser.
 - `components/` contains the accessible map and equivalent state picker, research question form, compound grid and list, saved profiles, source filters, bill reader and outreach editor.
 - `lib/rag/` normalizes English synonyms, matches topic tags and ranks curated passages. `lib/safety.ts` and `lib/llm.ts` implement shared safety rules and OpenAI-compatible chat completions.
 - `lib/civic/` implements the ZIP index, OpenStates adapter, directory links, draft validation and mailto builder. `lib/bills.ts` handles bill text and LegiScan metadata. `lib/brief.ts` renders linked PDFs with pdf-lib.
@@ -76,7 +91,7 @@ Copy `.env.example` to `.env.local` only if enabling integrations. Restart Next.
 
 For a locally running OpenAI-compatible endpoint, set `LLM_BASE_URL=http://127.0.0.1:11434/v1` and set `LLM_MODEL` to an installed model name. For vLLM, Together or Fireworks, use the API root and model ID from the service operator. Verify support for [chat completions](https://platform.openai.com/docs/api-reference/chat/create) and structured JSON responses. External providers can charge for usage. A remote server's loopback points to that server.
 
-## How evidence and safeguards work
+## How evidence and safeguards work on the optional server
 
 1. A shared English intent filter runs before model-based drafting, research search and analysis of custom bills. Every model request includes a hardcoded refusal instruction covering acquisition, purchasing, manufacture, extraction and personalized dosing. Treat these controls as defense in depth. They can miss novel wording or reject legitimate education questions.
 2. Research retrieval uses the checked-in PubMed and FDA digests. It abstains for unsupported subjects. An optional model selects up to three passage indices from the candidate list. The application reconstructs answers and URLs exclusively from stored entries. Invalid output falls back to local ranking. An empty selection abstains. The search can miss synonyms and return only partial information. It is not a systematic review.
@@ -99,6 +114,7 @@ Questions are limited to 480 characters and bill excerpts to 16,000. Draft forma
 
 ## Maintain the library
 
+- **Daily feeds** — To reproduce the checks after `npm ci`, install `curl`, `unzip` and Poppler’s `pdftotext`. Run `npx tsx scripts/updates/research.ts`, then repeat with `bills.ts`, `federal.ts` and `laws.ts`. These scripts update `public/updates/` locally. Run `npx tsx scripts/updates/check.ts` to validate the bundle. Inspect partial checks and publication notices before revising reviewed claims.
 - **New PubMed records** — Follow the [review and ingestion guide](scripts/PUBMED.md). For example, run `npm run ingest -- 34743319`, review the privately staged abstract, fill in the digest and tagged statements, then run `npm run ingest -- --approve review/34743319.reviewed.json`. Staging alone never adds a paper to public search. Keep raw abstracts out of release bundles.
 - **Compound or policy changes** — Update each claim with direct source IDs. Check dates, jurisdiction, limitations, legislative version and links. Keep the review date accurate. Verify the one-page PDF still fits. The check suite detects broken internal references, not medical or legal errors.
 - **State law** — Add a two-letter code and its sources to `data/policies.json`. Keep separate possession, facilitation and spore/cultivation sections. Use the tier keys in `lib/tiers.ts`. An unreviewed state falls back to the federal profile automatically. Each bill entry needs an official URL, date, excerpt, status and three neutral points.
@@ -151,7 +167,7 @@ To include the hosted test in a fresh Chrome session, add `LIVE_GENERATION=1`. T
 PLAYWRIGHT_CHANNEL=chrome LIVE_GENERATION=1 LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e
 ```
 
-The separate browser suite switches off hosted AI to exercise offline fallback. It permits read-only requests to specific Census and public roster URLs. They exercise real inference, citations, a representative lookup, draft creation, a blocked model and unavailable directories. They also check for unexpected network requests. After publishing, verify the public deployment with `LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e`. Office changes or provider outages can require reviewing the expected results.
+The separate browser suite switches off hosted AI to exercise local fallback. It permits read-only requests to the daily feed and specific Census and public roster URLs. It checks on-device inference, citations, a representative lookup, draft creation, a blocked model, unavailable directories and unexpected network requests. After publishing, verify the public deployment with `LIVE_PAGES=1 PAGES_URL=https://graytomas11-crypto.github.io/PsychNet/ npm run test:e2e`. Office changes or provider outages can require reviewing the expected results.
 
 The public project uses [GitHub Pages branch publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site). Publish only the contents of `out/`, including `.nojekyll`, at the root of the separate `gh-pages` branch. Keep source code on `main`. Changing `main` alone does not publish a new website. Review the output and verify the live URL after each release. To roll back, revert the relevant deployment commit on `gh-pages`.
 
@@ -165,6 +181,7 @@ Before opening access, set rate limits and body-size limits upstream, cap provid
 
 Original project code is under the [MIT license](LICENSE). See the [bundled third-party notices](public/third-party-notices.txt). Third-party publications, regulatory documents and legislative materials retain their own rights. See [NCBI policies](https://www.ncbi.nlm.nih.gov/home/about/policies/). No copied full-text papers are distributed.
 
+- PsychNet filters, tags and classifies bill records adapted from [Govbot (Chi Hack Night)](https://getgovbot.org/). Its [downloadable data](https://github.com/chihacknight/govbot/blob/main/LICENSE-DATA) is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - [GeoNames postal data](https://www.geonames.org/) was filtered and rearranged under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - U.S. boundaries use a simplified Albers projection derived from [U.S. Atlas](https://github.com/topojson/us-atlas) and U.S. Census data. The [license notice](data/us-atlas-LICENSE.txt) is included.
 - The ayahuasca illustration identifies a mixture with variable composition. Individual molecular diagrams were rendered with RDKit from [PubChem](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest) structure records linked in `data/structures.json`. The decorative [botanical illustration](public/field-study-silver.png) was generated with the built-in imagegen tool using [this prompt](ARTWORK.md). It is unsuitable for species identification.

@@ -1,3 +1,6 @@
+import { currentData } from '../current'
+import { livePages } from '../hosting'
+import { isWithdrawn } from '../updates'
 import { enabled, generate, modelName } from '../ai/generator'
 import { groundedClaims, synthesize } from '../ai/research'
 import { rank } from '../ai/rank'
@@ -19,7 +22,12 @@ function result(claims: Claim[], mode: string): Answer {
 }
 export async function answer(question: string): Promise<Answer> {
   if (unsafe(question)) return empty(refusal)
-  const retrieved = retrieve(question)
+  let retrieved = retrieve(question)
+  if (livePages && retrieved.length && typeof window !== 'undefined') {
+    const notices = (await currentData())?.research.audit.notices ?? []
+    const flagged = new Set(notices.filter((row) => isWithdrawn(row.type)).map((row) => row.id))
+    retrieved = retrieved.filter((c) => !c.sources.some((id) => flagged.has(id)))
+  }
   const candidates = enabled() ? groundedClaims(retrieved) : retrieved
   if (!candidates.length) return empty(abstain)
   if (enabled()) {

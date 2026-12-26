@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-12-26T05:39:23.155Z",
+  "asOf": "2026-12-22",
+  "status": "ok",
+  "compounds": {
+    "psilocybin": {
+      "term": "Psilocybin",
+      "code": "7437",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    "mdma": {
+      "term": "3,4-methylenedioxymethamphetamine",
+      "code": "7405",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    "lsd": {
+      "term": "Lysergic acid diethylamide",
+      "code": "7315",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    "ketamine": {
+      "term": "Ketamine",
+      "code": "7285",
+      "schedule": "III",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.13"
+    },
+    "ibogaine": {
+      "term": "Ibogaine",
+      "code": "7260",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    "dmt": {
+      "term": "Dimethyltryptamine",
+      "code": "7435",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    "mescaline": {
+      "term": "Mescaline",
+      "code": "7381",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    "ayahuasca": {
+      "term": "Dimethyltryptamine",
+      "code": "7435",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11",
+      "relation": "DMT is a possible constituent. This listing alone does not establish the status of a particular preparation."
+    },
+    "5-meo-dmt": {
+      "term": "5-methoxy-N,N-dimethyltryptamine",
+      "code": "7431",
+      "schedule": "I",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.11"
+    },
+    "esketamine": {
+      "term": "Ketamine",
+      "code": "7285",
+      "schedule": "III",
+      "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1308/section-1308.13",
+      "relation": "The ketamine entry covers isomers. Check the exact product and applicable medical rules."
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { RelatedResearch } from '@/components/Updates'
 import { compounds, profileSources } from '@/lib/content'
 import { Structure } from '@/components/Explorer'
 import { Save } from '@/components/Saves'
@@ -50,6 +51,7 @@ export default async function Compound({ params }: Params) {
           <Save {...p} full />
         </aside>
       </div>
+      <RelatedResearch slug={p.slug} ids={profileSources(p).map((s) => s.id)} />
     </div>
   )
 }

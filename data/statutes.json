@@ -1,0 +1,549 @@
+{
+  "AK": [
+    {
+      "anchor": "psiloc",
+      "kind": "guidance",
+      "title": "Alaska Department of Health · Psychedelics",
+      "url": "https://health.alaska.gov/en/education/next-move/get-the-facts/psychedelics/"
+    },
+    {
+      "anchor": "psiloc",
+      "kind": "republication",
+      "title": "Alaska Statutes § 11.71.150 · Legislative Observer",
+      "url": "https://legislative.observer/statutes/11.71.150/"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "republication",
+      "title": "Alaska Statutes § 11.71.170 · Legislative Observer",
+      "url": "https://legislative.observer/statutes/11.71.170/"
+    }
+  ],
+  "AL": [
+    {
+      "anchor": "psiloc",
+      "kind": "guidance",
+      "title": "Alabama Department of Public Health · Controlled substances guidance",
+      "url": "https://www.alabamapublichealth.gov/pharmacy/controlled-substances.html"
+    },
+    {
+      "anchor": "psiloc",
+      "kind": "republication",
+      "title": "Alabama Administrative Code · 420-7-2-A, Cornell LII",
+      "url": "https://www.law.cornell.edu/regulations/alabama/Ala-Admin-Code-420-ch-420-7-2-app-Effective-6-14-2025-Controlled-Substances-List"
+    },
+    {
+      "anchor": "esketamine",
+      "kind": "guidance",
+      "title": "Alabama Board of Medical Examiners · Ketamine position statement and guidelines",
+      "url": "https://www.albme.gov/uploads/pdfs/Ketamine_Position_Statement_and_Guidelines-_Jan_15_26_Revised.pdf"
+    }
+  ],
+  "AR": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Arkansas Department of Health · Controlled substances",
+      "url": "https://codeofarrules.arkansas.gov/Rules/PartDocument?partID=705"
+    }
+  ],
+  "AZ": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Arizona Revised Statutes § 13-3401 · Drug definitions",
+      "url": "https://www.azleg.gov/ars/13/03401.htm"
+    }
+  ],
+  "CA": [
+    {
+      "anchor": "psiloc",
+      "kind": "republication",
+      "title": "California HSC § 11054 · Public.Law",
+      "url": "https://california.public.law/codes/health_and_safety_code_section_11054"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "republication",
+      "title": "California HSC § 11056 · Public.Law",
+      "url": "https://california.public.law/codes/health_and_safety_code_section_11056"
+    }
+  ],
+  "CO": [
+    {
+      "anchor": "psiloc",
+      "kind": "edition",
+      "title": "Colorado Revised Statutes · Title 18, 2026",
+      "url": "https://olls.info/crs/crs2026-title-18.htm",
+      "annual": 2026
+    }
+  ],
+  "CT": [
+    {
+      "anchor": "psiloc",
+      "kind": "guidance",
+      "title": "Connecticut DCP · Drug schedules enforcement guide, December 2026",
+      "url": "https://portal.ct.gov/-/media/dcp/drug_control/pdf/controlleddrugschedulesviolationspenaltiespdf.pdf"
+    }
+  ],
+  "DE": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Delaware Code · Title 16, Ch. 47, Subchapter II",
+      "url": "https://delcode.delaware.gov/title16/c047/sc02/"
+    }
+  ],
+  "FL": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Florida Statutes § 893.03",
+      "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0800-0899/0893/Sections/0893.03.html"
+    }
+  ],
+  "GA": [
+    {
+      "anchor": "psiloc",
+      "kind": "edition",
+      "title": "Georgia Code · Title 16, 2025 supplement",
+      "url": "https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t16-ch12-17-%28v14b%29-pdf.pdf"
+    }
+  ],
+  "HI": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Hawaii Revised Statutes § 329-14",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329/HRS_0329-0014.htm"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Hawaii Revised Statutes § 329-18",
+      "url": "https://data.capitol.hawaii.gov/hrscurrent/Vol06_Ch0321-0344/HRS0329/HRS_0329-0018.htm"
+    }
+  ],
+  "IA": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Iowa Code Ch. 124",
+      "url": "https://www.legis.iowa.gov/docs/code/124.pdf"
+    }
+  ],
+  "ID": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Idaho Code § 37-2705",
+      "url": "https://legislature.idaho.gov/statutesrules/idstat/Title37/T37CH27/SECT37-2705/"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Idaho Code § 37-2709",
+      "url": "https://legislature.idaho.gov/statutesrules/idstat/Title37/T37CH27/SECT37-2709/"
+    }
+  ],
+  "IL": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Illinois Controlled Substances Act · 720 ILCS 570/204",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K204.htm"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Illinois Controlled Substances Act · 720 ILCS 570/208",
+      "url": "https://www.ilga.gov/Documents/legislation/ilcs/documents/072005700K208.htm"
+    },
+    {
+      "anchor": "controlled substances",
+      "kind": "guidance",
+      "title": "Illinois Sentencing Policy Advisory Council · Controlled substances overview",
+      "url": "https://spac.illinois.gov/content/dam/soi/en/web/spac/documents/101s/controlled-substances-101.pdf"
+    }
+  ],
+  "IN": [
+    {
+      "anchor": "psiloc",
+      "kind": "republication",
+      "title": "Indiana Administrative Code 856 IAC 2-2-2 · Cornell LII",
+      "url": "https://www.law.cornell.edu/regulations/indiana/856-IAC-2-2-2"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "republication",
+      "title": "Indiana Administrative Code 856 IAC 2-2-4 · Cornell LII",
+      "url": "https://www.law.cornell.edu/regulations/indiana/856-IAC-2-2-4"
+    }
+  ],
+  "KS": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Kansas Statutes § 65-4105",
+      "url": "https://ksrevisor.gov/statutes/chapters/ch65/065_041_0005.html"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Kansas Statutes § 65-4109",
+      "url": "https://ksrevisor.gov/statutes/chapters/ch65/065_041_0009.html"
+    }
+  ],
+  "KY": [
+    {
+      "anchor": "federal government",
+      "kind": "code",
+      "title": "Kentucky regulations 902 KAR 55:015",
+      "url": "https://apps.legislature.ky.gov/law/kar/titles/902/055/015/"
+    }
+  ],
+  "LA": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Louisiana Revised Statutes § 40:964",
+      "url": "https://legis.la.gov/legis/Law.aspx?d=170799"
+    }
+  ],
+  "MA": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Massachusetts General Laws Ch. 94C § 31",
+      "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94C/Section31"
+    }
+  ],
+  "MD": [
+    {
+      "anchor": "federal government",
+      "kind": "edition",
+      "title": "Maryland Criminal Law § 5-402 · 2026 edition",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Google/gcr/5-402.pdf",
+      "annual": 2026
+    },
+    {
+      "anchor": "federal government",
+      "kind": "edition",
+      "title": "Maryland Criminal Law § 5-404 · 2026 edition",
+      "url": "https://mgaleg.maryland.gov/2026RS/Statute_Google/gcr/5-404.pdf",
+      "annual": 2026
+    }
+  ],
+  "ME": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Maine Revised Statutes Title 17-A § 1102",
+      "url": "https://www.legislature.maine.gov/statutes/17-A/title17-Asec1102.html"
+    }
+  ],
+  "MI": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Michigan Compiled Laws § 333.7212",
+      "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-333-7212.pdf"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Michigan Compiled Laws § 333.7216",
+      "url": "https://www.legislature.mi.gov/documents/mcl/pdf/mcl-333-7216.pdf"
+    }
+  ],
+  "MN": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Minnesota Statutes § 152.02",
+      "url": "https://www.revisor.mn.gov/statutes/cite/152.02"
+    }
+  ],
+  "MO": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Missouri Revised Statutes § 195.017",
+      "url": "https://revisor.mo.gov/main/OneSection.aspx?section=195.017"
+    }
+  ],
+  "MS": [
+    {
+      "anchor": "psiloc",
+      "kind": "edition",
+      "title": "Mississippi Uniform Controlled Substances Law · March 2023 edition",
+      "url": "https://pmp.mbp.ms.gov/sites/default/files/2023-09/Article%203-%20Uniform%20Controlled%20Substances%20Law%20%28Schedule%20Control%20Substance%29.pdf"
+    }
+  ],
+  "MT": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Montana Code § 50-32-222",
+      "url": "https://mca.legmt.gov/bills/mca/title_0500/chapter_0320/part_0020/section_0220/0500-0320-0020-0220.html"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Montana Code § 50-32-226",
+      "url": "https://mca.legmt.gov/bills/mca/title_0500/chapter_0320/part_0020/section_0260/0500-0320-0020-0260.html"
+    }
+  ],
+  "NC": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "North Carolina General Statutes § 90-89",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-89.html"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "North Carolina General Statutes § 90-91",
+      "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_90/GS_90-91.html"
+    }
+  ],
+  "ND": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "North Dakota Century Code Ch. 19-03.1",
+      "url": "https://ndlegis.gov/prod/cencode/t19c03-1.pdf"
+    }
+  ],
+  "NE": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Nebraska Revised Statutes § 28-405",
+      "url": "https://www.nebraskalegislature.gov/laws/statutes.php?statute=28-405"
+    }
+  ],
+  "NH": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "New Hampshire Revised Statutes § 318-B:1",
+      "url": "https://gc.nh.gov/rsa/html/xxx/318-b/318-b-1.htm"
+    },
+    {
+      "anchor": "federal",
+      "kind": "code",
+      "title": "New Hampshire Revised Statutes § 318-B:1-a",
+      "url": "https://gc.nh.gov/rsa/html/XXX/318-B/318-B-1-a.htm"
+    }
+  ],
+  "NJ": [
+    {
+      "anchor": "psiloc",
+      "kind": "enactment",
+      "title": "New Jersey P.L. 2024, ch. 73 · § 24:21-5 amendment",
+      "url": "https://pub.njleg.state.nj.us/Bills/2024/PL24/73_.HTM"
+    }
+  ],
+  "NM": [
+    {
+      "anchor": "psiloc",
+      "kind": "enactment",
+      "title": "New Mexico Medical Psilocybin Act",
+      "url": "https://www.nmlegis.gov/Sessions/25%20Regular/final/SB0219.pdf"
+    }
+  ],
+  "NV": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Nevada Administrative Code Ch. 453",
+      "url": "https://www.leg.state.nv.us/NAC/NAC-453.html"
+    }
+  ],
+  "NY": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "New York Public Health Law § 3306",
+      "url": "https://legislation.nysenate.gov/pdf/laws/PBH3306"
+    }
+  ],
+  "OH": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Ohio Administrative Code 4729:9-1-01",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:9-1-01"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Ohio Administrative Code 4729:9-1-03",
+      "url": "https://codes.ohio.gov/ohio-administrative-code/rule-4729:9-1-03"
+    }
+  ],
+  "OK": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Oklahoma Statutes 63 § 2-204",
+      "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=98866"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Oklahoma Statutes Title 63 § 2-208",
+      "url": "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=98870"
+    }
+  ],
+  "OR": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Oregon Revised Statutes Ch. 475A · Psilocybin services",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors475a.html"
+    },
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Oregon Revised Statutes Ch. 475",
+      "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors475.html"
+    }
+  ],
+  "PA": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Pennsylvania · Act 64 of 1972",
+      "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1972/0/0064..HTM"
+    }
+  ],
+  "RI": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Rhode Island General Laws § 21-28-2.08",
+      "url": "https://webserver.rilegislature.gov/Statutes/TITLE21/21-28/21-28-2.08.htm"
+    }
+  ],
+  "SC": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "South Carolina Code · Title 44, Chapter 53",
+      "url": "https://www.scstatehouse.gov/code/t44c053.php"
+    }
+  ],
+  "SD": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "South Dakota Codified Laws Ch. 34-20B",
+      "url": "https://sdlegislature.gov/api/Statutes/34-20B.html?all=true"
+    }
+  ],
+  "TN": [
+    {
+      "anchor": "ketamine",
+      "kind": "republication",
+      "title": "Tennessee Rule 0940-06-01-.03 · Cornell LII",
+      "url": "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-0940-06-01-.03"
+    },
+    {
+      "anchor": "psiloc",
+      "kind": "republication",
+      "title": "Tennessee Rule 0940-06-01-.01 · Cornell LII",
+      "url": "https://www.law.cornell.edu/regulations/tennessee/Tenn-Comp-R-Regs-0940-06-01-.01"
+    }
+  ],
+  "TX": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Texas Health & Safety Code Ch. 481",
+      "url": "https://tcss.legis.texas.gov/docs/HS/htm/HS.481.htm"
+    }
+  ],
+  "UT": [
+    {
+      "anchor": "psiloc",
+      "kind": "edition",
+      "title": "Utah Code Ch. 58-37 · July 2026 edition",
+      "url": "https://le.utah.gov/xcode/Title58/Chapter37/C58-37_2026050620260701.pdf"
+    }
+  ],
+  "VA": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Code of Virginia § 54.1-3446",
+      "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3446/"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Code of Virginia § 54.1-3450",
+      "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3450/"
+    }
+  ],
+  "VT": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Vermont Department of Health · Regulated Drugs Rule",
+      "url": "https://www.healthvermont.gov/sites/default/files/document/reg-regulated-drugs.pdf"
+    }
+  ],
+  "WA": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Revised Code of Washington § 69.50.204",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.204"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Revised Code of Washington § 69.50.208",
+      "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=69.50.208"
+    }
+  ],
+  "WI": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Wisconsin Statutes § 961.14(4) · Hallucinogens",
+      "url": "https://docs.legis.wisconsin.gov/document/statutes/961.14(4)(r)"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "Wisconsin Statutes § 961.18",
+      "url": "https://docs.legis.wisconsin.gov/statutes/statutes/961/ii/18"
+    }
+  ],
+  "WV": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "West Virginia Code § 60A-2-204",
+      "url": "https://code.wvlegislature.gov/60A-2-204/"
+    },
+    {
+      "anchor": "ketamine",
+      "kind": "code",
+      "title": "West Virginia Code § 60A-2-208",
+      "url": "https://code.wvlegislature.gov/60A-2-208/"
+    }
+  ],
+  "WY": [
+    {
+      "anchor": "psiloc",
+      "kind": "code",
+      "title": "Wyoming Statutes · Title 35",
+      "url": "https://wyoleg.gov/statutes/compress/title35.pdf"
+    }
+  ]
+}

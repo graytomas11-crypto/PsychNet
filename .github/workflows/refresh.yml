@@ -1,0 +1,56 @@
+name: Refresh public sources
+on:
+  schedule:
+    - cron: '37 9 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-public-data
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'graytomas11-crypto/PsychNet' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked refresh tools
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          command -v unzip
+      - name: Load last known publication
+        run: |
+          git clone -q --depth 1 --single-branch --branch data-live "https://github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/live"
+          test -f "$RUNNER_TEMP/live/current.json" && test ! -L "$RUNNER_TEMP/live/current.json"
+          node_modules/.bin/tsx scripts/updates/check.ts restore "$RUNNER_TEMP/live/current.json"
+      - name: Refresh independent feeds
+        shell: bash
+        run: |
+          for feed in research bills federal laws; do
+            cp "public/updates/$feed.json" "$RUNNER_TEMP/$feed.previous"
+            if ! timeout 300 node_modules/.bin/tsx "scripts/updates/$feed.ts"; then
+              echo "::warning::Failed $feed, retaining its original timestamps"
+              cp "$RUNNER_TEMP/$feed.previous" "public/updates/$feed.json"
+            fi
+          done
+      - name: Reject invalid or incomplete updates
+        run: node_modules/.bin/tsx scripts/updates/check.ts publish "$RUNNER_TEMP/live/current.json"
+      - name: Publish only the validated data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/live"
+          git add -- current.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Refresh cited records for $(date -u +%F)"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/data-live

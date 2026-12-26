@@ -1,3 +1,4 @@
+import { dailyURL } from '../lib/updates'
 import { test, expect } from '@playwright/test'
 import { url as modelUrl, model, modelName } from '../lib/ai/generator'
 
@@ -61,7 +62,7 @@ if (process.env.PAGES_URL && process.env.LIVE_PAGES === '1' && process.env.LIVE_
           target.href === 'https://unitedstates.github.io/congress-legislators/legislators-current.csv')
       if (
         !['GET', 'HEAD'].includes(request.method()) ||
-        (target.origin !== origin && !roster) ||
+        (target.origin !== origin && !roster && target.href !== dailyURL) ||
         /\.gguf|\.onnx|wllama|\/ai\/v[12]\//i.test(target.pathname) ||
         /Test Person|rural veterans|disclose personal|MDMA for PTSD/i.test(
           decodeURIComponent(target.href),

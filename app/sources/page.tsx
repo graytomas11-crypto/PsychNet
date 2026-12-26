@@ -14,6 +14,11 @@ export default function Sources() {
       <p className="lead">
         Read short digests and follow each citation to the paper or regulatory document.
       </p>
+      <div className="watch-links policy-live-links">
+        <Link href="/updates/">Recent publications</Link>
+        <Link href="/updates/?view=laws">State law sources</Link>
+        <Link href="/updates/?view=bills">Bill activity</Link>
+      </div>
       <div className="source-layout">
         <Library
           studies={studies.map(({ id, venue, title, url, kind, year, abstract, compounds }) => ({
@@ -29,6 +34,21 @@ export default function Sources() {
         />
         <aside className="panel bg-[#f5f7f4] text-[15px] space-y-4">
           <h2 className="text-[26px]">How it works</h2>
+          <p>
+            Daily checks cover PubMed via Europe PMC, federal schedules in the eCFR, state documents and
+            Govbot legislative records. The{' '}
+            <Link href="/updates/" className="underline">
+              Updates page
+            </Link>{' '}
+            lists source links, dates and gaps. Reviewed profiles and PDFs are dated separately.
+          </p>
+          {livePages && (
+            <p>
+              For updates, GitHub receives a request for the same public file from every visitor,
+              including their IP address. Questions, compound selections and location filters stay out of
+              that request.
+            </p>
+          )}
           <p>
             PsychNet uses a curated selection of studies, reviews and FDA documents. Study descriptions
             are original summaries. Check the population, comparison group and follow-up before drawing

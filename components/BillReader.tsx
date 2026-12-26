@@ -1,4 +1,5 @@
 'use client'
+import { BillUpdate } from './Updates'
 import ModelControl from './ModelControl'
 import { submitRequest } from '@/lib/transport'
 import { pagesBase, livePages } from '@/lib/hosting'
@@ -72,6 +73,7 @@ export default function BillReader({ initial = bills[0].id }: { initial?: string
                 <option value="">Paste my own text</option>
               </select>
             </label>
+            {bill && <BillUpdate code={bill.code} url={bill.url} />}
             <label className="block">
               Legislative text
               <textarea

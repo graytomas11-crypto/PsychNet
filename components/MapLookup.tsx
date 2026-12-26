@@ -1,6 +1,7 @@
 'use client'
 import { useId, useState } from 'react'
 import Link from 'next/link'
+import { StateDigest } from './Updates'
 import { ArrowRight, Search, MapPinned } from 'lucide-react'
 import states from '@/data/states.json'
 import profiles from '@/data/policies.json'
@@ -204,6 +205,7 @@ export default function MapLookup() {
             {profile ? 'View policy details' : 'View federal baseline'}
             <ArrowRight size={17} />
           </Link>
+          <StateDigest code={code} key={code} />
         </div>
       </div>
     </div>

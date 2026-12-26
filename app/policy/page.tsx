@@ -1,3 +1,4 @@
+import { Activity } from 'lucide-react'
 import { federal } from '@/lib/policy'
 import { policies } from '@/lib/content'
 import MapLookup from '@/components/MapLookup'
@@ -12,11 +13,17 @@ export default function PolicyTracker() {
         <span />
         Policy Tracker
       </div>
-      <h1>Psilocybin laws by state</h1>
+      <h1>U.S. policy tracker</h1>
       <p className="lead">
-        Compare {policies.length - 1} reviewed states and the federal baseline. A city’s enforcement
-        policy may cover only part of a state. Verify the latest rules with the linked authorities.
+        Track source documents and legislation across all 50 states and 10 compounds. The map shows
+        separately reviewed psilocybin profiles for {policies.length - 1} states and the federal
+        baseline.
       </p>
+      <div className="watch-links policy-live-links">
+        <Activity aria-hidden size={17} />
+        <Link href="/updates/?view=laws">Browse state law sources</Link>
+        <Link href="/updates/?view=bills&status=active">Potentially active bills</Link>
+      </div>
       <MapLookup />
       <div className="federal">
         <Link className="text-link" href="/policy/us">

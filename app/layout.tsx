@@ -10,6 +10,7 @@ import '@fontsource/ibm-plex-mono/latin-400.css'
 import './globals.css'
 import './monochrome.css'
 import './inside.css'
+import './updates.css'
 
 export const metadata: Metadata = {
   title: { default: 'PsychNet · Science Explorer', template: '%s · PsychNet' },

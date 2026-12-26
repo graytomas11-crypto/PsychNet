@@ -1,0 +1,149 @@
+import { z } from 'zod'
+import compounds from '@/data/compounds.json'
+import states from '@/data/states.json'
+
+export const dailyURL =
+  'https://raw.githubusercontent.com/graytomas11-crypto/PsychNet/data-live/current.json'
+export const feeds = ['laws', 'bills', 'research', 'federal'] as const
+export type Feed = (typeof feeds)[number]
+export const allStates = states.map((x) => x.code).filter((x) => x !== 'DC')
+export const slugs = compounds.map((x) => x.slug)
+const slug = z.string().refine((x) => slugs.includes(x))
+const url = z
+  .string()
+  .max(2200)
+  .refine((s) => {
+    try {
+      const u = new URL(s)
+      return /^https?:$/.test(u.protocol) && !u.username && !u.password && !!u.hostname
+    } catch {
+      return false
+    }
+  })
+const time = z.iso.datetime({ offset: true })
+const check = {
+  checkedAt: time.nullable(),
+  status: z.enum(['ok', 'unavailable', 'stale', 'partial']),
+  note: z.string().max(900).optional(),
+}
+const federal = z.object({
+  ...check,
+  asOf: z.iso.date(),
+  compounds: z.record(
+    slug,
+    z.object({
+      code: z.string(),
+      term: z.string(),
+      relation: z.string().optional(),
+      schedule: z.enum(['I', 'II', 'III', 'IV', 'V']),
+      url,
+    }),
+  ),
+})
+const notice = z.object({ id: z.string(), url, type: z.string().max(100) })
+const research = z.object({
+  checkedAt: time,
+  audit: z.object({ ...check, checked: z.number(), total: z.number(), notices: z.array(notice) }),
+  compounds: z.record(
+    slug,
+    z.object({
+      ...check,
+      url,
+      items: z
+        .array(
+          z.object({
+            id: z.string(),
+            title: z.string().min(1).max(1800),
+            url,
+            date: z.string(),
+            journal: z.string(),
+            kind: z.string(),
+            doi: z.string().optional(),
+          }),
+        )
+        .max(100),
+    }),
+  ),
+})
+const laws = z.object({
+  checkedAt: time,
+  states: z.record(
+    z.string().regex(/^[A-Z]{2}$/),
+    z.object({
+      ...check,
+      sources: z
+        .array(
+          z.object({
+            ...check,
+            title: z.string().min(1),
+            url,
+            changedAt: time.nullish(),
+            matches: z.array(slug),
+            terms: z.record(slug, z.string()).optional(),
+            digest: z.string().optional(),
+          }),
+        )
+        .min(1)
+        .max(50),
+    }),
+  ),
+})
+const bill = z.object({
+  key: z.string().optional(),
+  textOnly: z.array(slug).optional(),
+  id: z.string().min(1),
+  title: z.string().min(1).max(2500),
+  url,
+  date: z.string(),
+  action: z.string(),
+  session: z.string().optional(),
+  textUrl: url.optional(),
+  compounds: z.array(slug),
+  status: z.enum(['active', 'enacted', 'closed', 'unknown']),
+})
+const bills = z.object({
+  checkedAt: time,
+  states: z.record(
+    z.string().regex(/^[A-Z]{2}$/),
+    z.object({
+      ...check,
+      url,
+      session: z.string().optional(),
+      sourceAt: time.nullish(),
+      latestAction: z.string().nullish(),
+      scanned: z.number().optional(),
+      items: z.array(bill).max(5000),
+    }),
+  ),
+})
+export const shape = z.object({ research, bills, laws, federal })
+export type Snapshot = z.infer<typeof shape>
+export type Check = Pick<Snapshot['federal'], 'status' | 'checkedAt'>
+export type BillItem = z.infer<typeof bill>
+export function parseUpdates(raw: unknown) {
+  const item = shape.parse(raw)
+  for (const code of allStates) {
+    if (!item.laws.states[code]?.sources.length || !item.bills.states[code])
+      throw Error('Missing state ' + code)
+  }
+  for (const name of slugs) if (!item.research.compounds[name]) throw Error('Missing compound ' + name)
+  for (const feed of feeds) {
+    const checked = item[feed].checkedAt
+    if (!checked || Date.parse(checked) > Date.now() + 86400000)
+      throw Error('Invalid check date for ' + feed)
+  }
+  return item
+}
+export const outdated = (at: string | null | undefined, now = Date.now()) =>
+  !at || !Number.isFinite(Date.parse(at)) || now - Date.parse(at) > 48 * 3600 * 1000
+export function statusText(source: Check, now = Date.now()) {
+  if (source.status === 'unavailable' || !source.checkedAt) return 'Unavailable'
+  if (source.status === 'stale' || outdated(source.checkedAt, now)) return 'Last known data'
+  return source.status === 'partial' ? 'Partial check' : 'Checked'
+}
+export const newest = (data: Snapshot) =>
+  feeds
+    .map((key) => data[key].checkedAt || '')
+    .sort()
+    .at(-1)!
+export const isWithdrawn = (type: string) => /retract|withdraw|expression of concern/i.test(type)

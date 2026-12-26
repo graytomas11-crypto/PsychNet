@@ -1,3 +1,4 @@
+import { dailyURL } from '../lib/updates'
 import { readFile } from 'node:fs/promises'
 import { test as base, expect, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
@@ -31,7 +32,7 @@ const test = base.extend({
         const request = route.request()
         const target = new URL(request.url())
         if (
-          (target.origin !== origin && !(live && isDirectory(target))) ||
+          (target.origin !== origin && !(live && (isDirectory(target) || target.href === dailyURL))) ||
           !['GET', 'HEAD'].includes(request.method()) ||
           /Test Person|Our town|disclose personal|depression|ketamine/i.test(
             decodeURIComponent(target.search),
@@ -232,6 +233,7 @@ test('sources filter by topic, ID and document type', async ({ page }) => {
   ).toBeVisible()
 })
 const paths = [
+  '/updates',
   '/',
   '/policy',
   '/compounds/mdma',

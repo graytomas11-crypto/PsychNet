@@ -1,3 +1,4 @@
+import { StateDigest } from '@/components/Updates'
 import { federal, jurisdiction } from '@/lib/policy'
 import { tiers } from '@/lib/tiers'
 import { bills } from '@/lib/content'
@@ -63,6 +64,7 @@ export default async function Policy({ params }: Params) {
           </Link>
         </aside>
       </div>
+      <StateDigest code={code} expanded />
       {bill && <BillReader initial={bill.id} />}
     </div>
   )

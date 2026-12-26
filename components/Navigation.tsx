@@ -2,13 +2,14 @@
 import { asset } from '@/lib/hosting'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Bookmark, BookOpen, FlaskConical, Landmark, Map, ShieldCheck } from 'lucide-react'
+import { Bookmark, BookOpen, FlaskConical, Activity, Landmark, Map, ShieldCheck } from 'lucide-react'
 import { useSaves } from './Saves'
 import Image from 'next/image'
 
 const navigation = [
   { label: 'Science Explorer', short: 'Science', href: '/', Icon: FlaskConical },
   { label: 'Policy Tracker', short: 'Policy', href: '/policy', Icon: Map },
+  { label: 'Updates', short: 'Updates', href: '/updates', Icon: Activity },
   { label: 'Civic Action', short: 'Civic', href: '/civic', Icon: Landmark },
   { label: 'Sources', short: 'Sources', href: '/sources', Icon: BookOpen },
 ]
