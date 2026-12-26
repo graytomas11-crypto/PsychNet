@@ -1,6 +1,6 @@
-:HL["/PsychNet/_next/static/chunks/3an2ejdq63t1w.css","style"]
+:HL["/PsychNet/_next/static/chunks/3f387r3lt4pim.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ibogaine","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"compounds","h":96,"c":"$Q2"}]]
-0:{"b":"iqwmoLUjqjA35aItbAeb_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"tMAiAUPnyi5jBhj47C73Z","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
