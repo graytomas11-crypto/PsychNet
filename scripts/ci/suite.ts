@@ -2,7 +2,7 @@ import type { JSONReport } from '@playwright/test/reporter'
 import { feeds, type Snapshot } from '../../lib/updates'
 import { cases } from './cases.mjs'
 export { cases }
-import { sourceIssues } from '../../lib/source-health'
+import { sourceIssues, sourceRows } from '../../lib/source-health'
 
 export const sites = {
   pages: 'https://graytomas11-crypto.github.io/PsychNet/',
@@ -85,6 +85,17 @@ export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: stri
     config.projects[0].retries === 0 &&
     config.projects[0].repeatEach === 1
   return { rows, passed, blocks, ok }
+}
+
+// Share the panel's review rules. Transmit only fixed jurisdiction labels,
+// never the source titles, exceptions, session names or URLs.
+export function sourceLocations(data: Snapshot, now = Date.now()) {
+  const labels = new Set<string>()
+  for (const row of sourceRows(data, now)) {
+    if (row.review && (row.feed === 'laws' || row.feed === 'bills'))
+      labels.add(row.feed + '/' + row.area)
+  }
+  return [...labels].sort()
 }
 
 // The updater deliberately preserves last good records. Report unresolved

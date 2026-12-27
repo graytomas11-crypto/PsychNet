@@ -107,6 +107,11 @@ jobs:
       revision: ${{ steps.publish.outputs.revision }}
       missing: ${{ steps.checks.outputs.missing }}
     steps: &retry-steps
+      # Two immediate attempts can hit the same temporary outage. Allow
+      # the publisher to recover before the last read, before checkout.
+      - name: Give unavailable public sources five minutes to recover
+        if: github.job == 'last_attempt' && env.OPERATION == 'refresh' && env.VERIFY_FEDERAL_BACKUP != 'true'
+        run: sleep 300
       - *checkout
       - *node
       - *install
@@ -123,7 +128,7 @@ jobs:
     if: needs.retry.outputs.missing > 0
     runs-on: ubuntu-24.04
     permissions: *publish-permissions
-    timeout-minutes: 15
+    timeout-minutes: 20 # Same 15-minute work limit plus the five-minute pause
     outputs: *recovery-outputs
     steps: *retry-steps
 

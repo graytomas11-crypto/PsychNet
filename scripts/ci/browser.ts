@@ -5,7 +5,7 @@ import { appendFileSync, existsSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { setTimeout as pause } from 'node:timers/promises'
 import { dailyURL, newest, parseUpdates } from '../../lib/updates'
-import { sites, sourceProblems, verifySuite } from './suite'
+import { sites, sourceLocations, sourceProblems, verifySuite } from './suite'
 
 async function waitForPublication(expected: Buffer) {
   // Use exactly the visitor URL, without a cache buster or an intercepted
@@ -50,7 +50,9 @@ async function run() {
     op === 'refresh' && existsSync(join(dir, 'previous.json'))
       ? parseUpdates(JSON.parse(readFileSync(join(dir, 'previous.json'), 'utf8')))
       : undefined
-  const problems = sourceProblems(data, previous, process.env.VERIFY_FEDERAL_BACKUP === 'true')
+  const now = Date.now()
+  const problems = sourceProblems(data, previous, process.env.VERIFY_FEDERAL_BACKUP === 'true', now)
+  const locations = sourceLocations(data, now)
   const label = site + '_' + mode
   console.log('Checking', label, 'against', revision, 'dated', at)
   await waitForPublication(bytes)
@@ -87,6 +89,7 @@ async function run() {
       revision,
       at,
       problems,
+      locations,
       failedCases,
     }
     appendFileSync(process.env.GITHUB_OUTPUT, label + '=' + JSON.stringify(evidence) + '\n')

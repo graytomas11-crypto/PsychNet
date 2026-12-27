@@ -2,7 +2,7 @@
 // No packages, browser output, remote page text or user inputs run here.
 import { cases } from './cases.mjs'
 import { fileURLToPath } from 'node:url'
-import { appendFileSync } from 'node:fs'
+import { appendFileSync, readFileSync } from 'node:fs'
 
 const owner = 'graytomas11-crypto'
 const repository = owner + '/PsychNet'
@@ -10,6 +10,24 @@ const root = 'https://github.com/' + repository
 const marker = '<!-- psychnet-daily-v1 -->'
 const subject = 'PsychNet daily checks need attention'
 const drillTitle = 'PsychNet notification test'
+// Construct every destination from the checked-in public map. The browser
+// runners can select a known location but cannot supply any issue text.
+const updatePage = 'https://graytomas11-crypto.github.io/PsychNet/updates/'
+const regions: { code: string; name: string }[] = JSON.parse(
+  readFileSync(new URL('../../data/states.json', import.meta.url), 'utf8'),
+)
+const locations = new Map<string, string>()
+for (const { code, name } of [...regions, { code: 'US', name: 'U.S. Congress' }]) {
+  if (code !== 'DC' && code !== 'US')
+    locations.set(
+      'laws/' + name,
+      '[State law · ' + name + '](' + updatePage + '?view=laws&state=' + code + ')',
+    )
+  locations.set(
+    'bills/' + name,
+    '[Legislation · ' + name + '](' + updatePage + '?view=bills&state=' + code + ')',
+  )
+}
 const combinations = {
   pages_snapshot: 'GitHub Pages · saved snapshots',
   pages_live: 'GitHub Pages · live data',
@@ -25,6 +43,7 @@ type Evidence = {
   revision: string
   at: string
   problems: string[]
+  locations: string[]
   failedCases: number[]
 }
 
@@ -46,6 +65,10 @@ function readEvidence(text?: string): Evidence | null {
       r.failedCases.length === cases.length - r.passed &&
       new Set(r.failedCases).size === r.failedCases.length &&
       r.failedCases.every((i: number) => Number.isSafeInteger(i) && i >= 0 && i < cases.length) &&
+      Array.isArray(r.locations) &&
+      r.locations.length <= locations.size &&
+      new Set(r.locations).size === r.locations.length &&
+      r.locations.every((key: unknown) => typeof key === 'string' && locations.has(key)) &&
       Array.isArray(r.problems) &&
       r.problems.every((s: string) => ['bills', 'research', 'laws', 'federal'].includes(s))
     )
@@ -91,6 +114,7 @@ export function summarize(jobs: Jobs, refreshing: boolean) {
     if (r) {
       at ||= r.at
       for (const feed of r.problems) problems.add('Check the ' + feed + ' feed')
+      for (const key of r.locations) problems.add(locations.get(key)!)
     }
     const ok = r && r.ok && r.passed === 19 && r.revision === revision && r.at === at
     if (!ok) {
@@ -110,10 +134,7 @@ export function summarize(jobs: Jobs, refreshing: boolean) {
   const failures = [...problems]
   if (failures.length) lines.push('', '### Needs attention', '', ...failures.map((f) => '- ' + f))
   if (failures.length)
-    lines.push(
-      '',
-      '[Inspect the public source checks](https://graytomas11-crypto.github.io/PsychNet/updates/#source-checks)',
-    )
+    lines.push('', '[Inspect the public source checks](' + updatePage + '#source-checks)')
   return { failed: failures.length > 0, summary: lines.join('\n') }
 }
 

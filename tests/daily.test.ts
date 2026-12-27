@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { JSONReport } from '@playwright/test/reporter'
-import { cases, sourceProblems, verifySuite } from '../scripts/ci/suite'
+import { cases, sourceLocations, sourceProblems, verifySuite } from '../scripts/ci/suite'
 import { deliver, summarize, type Jobs } from '../scripts/ci/notify'
 import { bundled } from '../scripts/updates/check'
 import { parseUpdates, newest } from '../lib/updates'
@@ -84,6 +84,7 @@ function jobs(): Jobs {
     revision,
     blocks: 0,
     problems: [],
+    locations: [],
     failedCases: [],
     ok: true,
     passed: 19,
@@ -229,5 +230,54 @@ test('Owner alerts name failed checks using only the trusted 19-case list', () =
     assert.equal(summary.includes(cases[14].title), valid)
     assert.equal(summary.includes(cases[1].title), valid)
     assert.doesNotMatch(summary, /@external/)
+  }
+})
+
+test('Source alerts link directly to reviewed jurisdictions and deduplicate documents and suites', async () => {
+  const data = parseUpdates(await bundled())
+  const now = Date.parse(newest(data))
+  for (const doc of data.laws.states.WI.sources) {
+    doc.status = 'stale'
+    doc.title = '@untrusted'
+  }
+  data.bills.states.DC.status = 'partial'
+  data.bills.states.US.status = 'unavailable'
+  const locations = sourceLocations(data, now)
+  assert.equal(locations.filter((k) => k === 'laws/Wisconsin').length, 1)
+  assert.ok(locations.includes('bills/District of Columbia'))
+  assert.ok(locations.includes('bills/U.S. Congress'))
+  const run = jobs()
+  for (const k of keys) {
+    run.browser.outputs[k] = JSON.stringify({
+      ...JSON.parse(run.browser.outputs[k]),
+      problems: ['laws', 'bills'],
+      locations,
+    })
+  }
+  const { failed, summary } = summarize(run, true)
+  assert.equal(failed, true)
+  assert.equal(summary.split('?view=laws&state=WI)').length, 2)
+  assert.match(summary, /view=bills&state=DC\)/)
+  assert.match(summary, /view=bills&state=US\)/)
+  assert.doesNotMatch(summary, /@untrusted/)
+})
+
+test('Unknown, injected, repeated and missing alert locations cannot produce a trusted report', () => {
+  const run = jobs()
+  const clean = JSON.parse(run.browser.outputs.pages_live)
+  for (const locations of [
+    undefined,
+    {},
+    ['@untrusted'],
+    ['laws/Wisconsin', 'laws/Wisconsin'],
+    ['laws/U.S. Congress'],
+    ['bills/Ohio](https://example.org)'],
+    [1],
+  ]) {
+    run.browser.outputs.pages_live = JSON.stringify({ ...clean, locations })
+    const result = summarize(run, true)
+    assert.equal(result.failed, true)
+    assert.match(result.summary, /Missing report/)
+    assert.doesNotMatch(result.summary, /@untrusted|example\.org/)
   }
 })

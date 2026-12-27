@@ -51,7 +51,7 @@ For an isolated verification, run **Refresh public sources** on main with **veri
 
 ### Daily browser verification and alerts
 
-After the final recovery attempt, the same workflow queues four independent Chrome jobs. They run one at a time to avoid simultaneous bursts of public directory requests. Each runs all 14 application and five update tests once. One failure never cancels another combination.
+If a source is unavailable, the first recovery runs immediately. When a second recovery is needed, it waits five minutes before checking only the remaining gaps. After recovery, the same workflow queues four independent Chrome jobs. They run one at a time to avoid simultaneous bursts of public directory requests. Each runs all 14 application and five update tests once. One failure never cancels another combination.
 
 | Public site | Saved snapshots | Live comparisons |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ After the final recovery attempt, the same workflow queues four independent Chro
 
 Both modes confirm that the browser received the exact final publication, including its check date. The runner allows up to seven minutes for the public cache to catch up. The tests still run if this wait expires. The live mode also compares all 500 state and compound pairs with the feed. A missing, repeated, skipped, substituted or failed case fails the run. Only a complete set of 76 results for one revision can pass. Keep the explicit [list of cases](scripts/ci/cases.mjs) in sync with intentional name changes.
 
-The [run summary](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml) includes individual results. A separate job assigns the repository owner a GitHub issue on failure, including failed updates, incomplete recovery and stale sources. It updates the same open thread until the next healthy full refresh closes it. Delivery outside the [GitHub inbox](https://github.com/notifications) follows the owner's [notification preferences](https://github.com/settings/notifications). If GitHub never starts a scheduled run, the workflow cannot self-report that absence.
+The [run summary](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml) includes individual results. A separate job assigns the repository owner a GitHub issue on failure, including failed updates, incomplete recovery and stale sources. The issue names failed browser cases and links to the affected state law and legislative views. Repeated failures update the same thread until the next healthy full refresh closes it. Delivery outside the [GitHub inbox](https://github.com/notifications) follows the owner's [notification preferences](https://github.com/settings/notifications). If GitHub never starts a scheduled run, the workflow cannot self-report that absence.
 
 To verify without publishing, select **Run workflow** on `main` and choose `check`. Choose `test-alert` to run the same checks and simulate a missing report on a copy of a successful result. The test creates a clearly marked notification and closes it. Neither choice writes to `data-live`. The default `refresh` updates the four feeds. The federal backup rehearsal applies only to `refresh`.
 
