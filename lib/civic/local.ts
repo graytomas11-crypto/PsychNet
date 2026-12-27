@@ -3,6 +3,7 @@
 // state:place for mayor roles whose end date has not passed. Values are
 // filename stems only. Always verify the live role before displaying it.
 import index from '../../data/local-mayors.json'
+import { directoryText } from './directory-read'
 import { fips } from './live'
 import { officeText, type Representative } from './shared'
 import { stateForZip } from './zip'
@@ -11,10 +12,7 @@ const places =
   'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4/query'
 
 async function read(url: string) {
-  const res = await fetch(url, { signal: AbortSignal.timeout(4500), redirect: 'error' })
-  if (!res.ok || Number(res.headers.get('content-length')) > 32000) return ''
-  const text = await res.text()
-  return text.length <= 32000 ? text.replace(/\r/g, '') : ''
+  return (await directoryText(url, 'municipality')).replace(/\r/g, '')
 }
 
 // Read only the simple scalars in an Open States municipality record.

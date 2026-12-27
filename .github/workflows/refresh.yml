@@ -140,6 +140,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     strategy:
+      # Avoid four cold clients hitting the same public directory at once.
+      # A failed suite never cancels any of the three others.
+      max-parallel: 1
       fail-fast: false
       matrix:
         site: [pages, chat]

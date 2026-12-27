@@ -1,3 +1,4 @@
+import { directoryRead } from './directory-read'
 import type { Representative } from './shared'
 
 type Candidate = {
@@ -46,24 +47,19 @@ export async function checkRole(
   // Server lookups use today's Open States roster directly.
   if (!asOf) return office
   // Never substitute a snapshot for an explicit departure or changed role.
-  const recentSnapshot = Date.now() - Date.parse(asOf) <= 30 * 86400000 ? office : undefined
+  const age = Date.now() - Date.parse(asOf)
+  const recentSnapshot = age >= 0 && age <= 30 * 86400000 ? office : undefined
   if (!candidate.slug || !/^[\w-]+$/.test(candidate.slug)) return recentSnapshot
   const path = `data/${state.toLowerCase()}/legislature/${candidate.slug}-${candidate.id.slice(-36)}.yml`
-  try {
-    const res = await fetch('https://raw.githubusercontent.com/openstates/people/main/' + path, {
-      signal: AbortSignal.timeout(3500),
-      redirect: 'error',
-    })
-    if (res.status === 404 || res.status === 410) return
-    if (!res.ok) return recentSnapshot
-    const record = (await res.text()).replace(/\r/g, '')
-    if (record.length > 64000 || !matches(record, state, candidate)) return
-    return {
-      ...office,
-      sourceName: 'Open States',
-      sourceUrl: 'https://github.com/openstates/people/blob/main/' + path,
-    }
-  } catch {
-    return recentSnapshot
+  const response = await directoryRead(
+    'https://raw.githubusercontent.com/openstates/people/main/' + path,
+    'role',
+  )
+  if (response.status === 'unavailable') return recentSnapshot
+  if (response.status !== 'read' || !matches(response.text.replace(/\r/g, ''), state, candidate)) return
+  return {
+    ...office,
+    sourceName: 'Open States',
+    sourceUrl: 'https://github.com/openstates/people/blob/main/' + path,
   }
 }

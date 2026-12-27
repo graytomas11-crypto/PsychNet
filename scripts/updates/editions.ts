@@ -1,3 +1,4 @@
+import { virginia } from './virginia'
 import { newMexico } from './new-mexico'
 import { georgiaCode } from './georgia-code'
 import { georgiaConditions } from './georgia-conditions'
@@ -36,6 +37,7 @@ export async function resolveEdition(
   raw: Read,
   clean: Clean,
 ): Promise<Edition> {
+  if (id === 'VA1' || id === 'VA3') return virginia(id, source, get, raw, clean)
   if (id === 'NM219') return newMexico(get, raw)
   if (id === 'GACODE') return georgiaCode(get, raw)
   if (id === 'GA382') return georgiaConditions(get, raw)

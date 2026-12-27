@@ -318,11 +318,18 @@ export async function checkSource(
     }
     const digest = documentDigest(text)
     const checkedAt = new Date().toISOString()
-    const comparable = previous?.digest?.startsWith('v1:')
-    const changedAt = comparable
-      ? previous?.digest !== digest
+    // Older Virginia readings included a variable page footer. For the
+    // one-time transition, preserve the last change date unless the actual
+    // matched terms changed. Subsequent checks compare the entire section,
+    // including legislative history, across both government formats.
+    const migrating = (resolver === 'VA1' || resolver === 'VA3') && !previous?.resolver
+    const changed = migrating
+      ? JSON.stringify(previous?.terms) !== JSON.stringify(terms)
+      : previous?.digest !== digest
+    const changedAt = previous?.digest?.startsWith('v1:')
+      ? changed
         ? checkedAt
-        : previous?.changedAt
+        : previous.changedAt
       : undefined
     const note = read.note ?? source.note ?? notes[kind]
     return {

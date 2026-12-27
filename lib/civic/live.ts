@@ -1,3 +1,4 @@
+import { directoryText } from './directory-read'
 import { checkRole } from './live-roles'
 import { asset } from '../hosting'
 import { officeText, validEmail, type Representative } from './shared'
@@ -11,16 +12,8 @@ export const fips = (
 const census = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer'
 const congress = 'https://unitedstates.github.io/congress-legislators/legislators-current.csv'
 
-async function read(url: string) {
-  try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(5500), redirect: 'error' })
-    if (!res.ok || Number(res.headers.get('content-length')) > 2_000_000) return ''
-    const text = await res.text()
-    return text.length <= 2_000_000 ? text : ''
-  } catch {
-    // A single provider outage should not hide matches from other providers.
-    return ''
-  }
+function read(url: string) {
+  return directoryText(url, 'directory')
 }
 
 type District = {

@@ -609,12 +609,14 @@
     {
       "anchor": "psiloc",
       "kind": "code",
+      "resolver": "VA1",
       "title": "Code of Virginia § 54.1-3446",
       "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3446/"
     },
     {
       "anchor": "ketamine",
       "kind": "code",
+      "resolver": "VA3",
       "title": "Code of Virginia § 54.1-3450",
       "url": "https://law.lis.virginia.gov/vacode/title54.1/chapter34/section54.1-3450/"
     }
