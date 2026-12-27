@@ -36,6 +36,15 @@ test('research, daily law checks and bill actions are filterable and sourced', a
     await expect(panel).toHaveAttribute('data-origin', 'daily')
     await expect(panel.locator('time')).toHaveAttribute('datetime', newest(data))
     if (process.env.EXPECT_UPDATE) expect(newest(data)).toBe(process.env.EXPECT_UPDATE)
+    if (process.env.EXPECT_FEED) {
+      const same = (await response.body()).equals(readFileSync(process.env.EXPECT_FEED))
+      expect(same, 'The browser must receive the exact published file').toBe(true)
+      expect(new URL(page.url()).origin).toBe(new URL(process.env.PAGES_URL!).origin)
+      test.info().annotations.push({
+        type: 'publication',
+        description: [new URL(page.url()).origin, live ? 'live' : 'snapshot', newest(data)].join(' '),
+      })
+    }
     console.log('Validated the live download on', new URL(page.url()).origin, newest(data))
   }
   const compound = panel.getByRole('combobox', { name: 'Compound' })

@@ -1,5 +1,7 @@
 # PsychNet
 
+[![Daily refresh and browser checks](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml/badge.svg?branch=main&event=schedule)](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml?query=event%3Aschedule) · [Browser check history](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml) · [Open verification alerts](https://github.com/graytomas11-crypto/PsychNet/issues?q=is%3Aopen+is%3Aissue+author%3Aapp%2Fgithub-actions)
+
 [Open PsychNet](https://graytomas11-crypto.github.io/PsychNet/) · [Daily updates](https://graytomas11-crypto.github.io/PsychNet/updates/) · [Policy tracker](https://graytomas11-crypto.github.io/PsychNet/policy/) · [Civic action](https://graytomas11-crypto.github.io/PsychNet/civic/)
 
 PsychNet is an open-source reference app for psychedelic research, U.S. law and legislation, and individual civic outreach. It tracks 10 compounds and monitors public records across all 50 states. It provides educational and civic information only. It does not provide medical or legal advice.
@@ -42,6 +44,23 @@ For an isolated verification, run **Refresh public sources** on main with **veri
 **Freshness.** When a state document or federal schedule is unavailable, up to two fresh GitHub runners retry only the missing checks. A failed federal check retains the prior records and check date with a stale label. Visible pages poll every five minutes during recovery and return to hourly checks when current. Each recovery publishes only after validation and keeps all successful check dates intact. Failed checks retain prior records and dates where available. The interface flags partial, unavailable and stale sources, including checks older than 48 hours. If a live download fails, the browser tries the last valid copy in memory or the [bundled snapshot](public/updates/). The server edition and default static export use the bundled files. On live sites, **Refresh** retries the published feed. Check [workflow runs](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml) and [data history](https://github.com/graytomas11-crypto/PsychNet/commits/data-live/) for delays. [GitHub can disable schedules after 60 days of repository inactivity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 
 **Privacy.** GitHub receives the visitor’s IP address when serving the shared feed. The request omits credentials and referrer and includes no ZIP, question or filter selections. Filters run locally and can appear in shared page URLs.
+
+### Daily browser verification and alerts
+
+After the final recovery attempt, the same workflow starts four independent Chrome jobs. Each runs all 14 application and five update tests once. One failure never cancels another combination.
+
+| Public site | Saved snapshots | Live comparisons |
+| --- | --- | --- |
+| [GitHub Pages](https://graytomas11-crypto.github.io/PsychNet/) | 19 checks | 19 checks |
+| [ChatGPT Site](https://psychnet.graysontomas.chatgpt.site/PsychNet/) | 19 checks | 19 checks |
+
+Both modes confirm that the browser received the exact final publication, including its check date. The runner allows up to seven minutes for the public cache to catch up. The tests still run if this wait expires. The live mode also compares all 500 state and compound pairs with the feed. A missing, repeated, skipped, substituted or failed case fails the run. Only a complete set of 76 results for one revision can pass. Keep the explicit [list of cases](scripts/ci/suite.ts) in sync with intentional name changes.
+
+The [run summary](https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml) includes individual results. A separate job assigns the repository owner a GitHub issue on failure, including failed updates, incomplete recovery and stale sources. It updates the same open thread until the next healthy full refresh closes it. Delivery outside the [GitHub inbox](https://github.com/notifications) follows the owner's [notification preferences](https://github.com/settings/notifications). If GitHub never starts a scheduled run, the workflow cannot self-report that absence.
+
+To verify without publishing, select **Run workflow** on `main` and choose `check`. Choose `test-alert` to run the same checks and simulate a missing report on a copy of a successful result. The test creates a clearly marked notification and closes it. Neither choice writes to `data-live`. The default `refresh` updates the four feeds. The federal backup rehearsal applies only to `refresh`.
+
+Verification uses standard Ubuntu runners on this public repository. The browser jobs have read-only repository access. Only the report job can manage issues. The jobs upload no browser artifacts, use no stored notification credentials and never invoke hosted AI or send draft messages. The GitHub issue contains only fixed status labels, counts, timestamps and links. Run the [local read-only commands](#read-only-checks-on-both-public-hosts) to investigate a specific failure.
 
 ## How the live edition works
 

@@ -4,24 +4,33 @@ on:
     - cron: '37 9 * * *'
   workflow_dispatch:
     inputs:
+      operation:
+        description: "Refresh, check both sites without publishing, or test notifications without publishing"
+        type: choice
+        options: [refresh, check, test-alert]
+        default: refresh
       verify_federal_backup:
         description: "Exercise a federal timeout and publish only a successful live backup check"
         type: boolean
         default: false
 env:
+  OPERATION: ${{ inputs.operation || 'refresh' }}
   VERIFY_FEDERAL_BACKUP: ${{ github.event_name == 'workflow_dispatch' && inputs.verify_federal_backup || false }}
-permissions:
-  contents: write
+permissions: {}
 concurrency:
   group: daily-public-data
   cancel-in-progress: false
 jobs:
   refresh:
     if: github.repository == 'graytomas11-crypto/PsychNet' && github.ref == 'refs/heads/main' && github.event.repository.private == false
+    permissions: &publish-permissions
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     outputs:
-      missing: ${{ steps.inspect.outputs.missing }}
+      previous: ${{ steps.restore.outputs.revision }}
+      revision: ${{ steps.publish.outputs.revision }}
+      missing: ${{ steps.checks.outputs.missing }}
     steps:
       - &checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -42,13 +51,15 @@ jobs:
           fi
           command -v unzip
       - &restore
+        id: restore
         name: Load last known publication
         run: |
           git clone -q --depth 1 --single-branch --branch data-live "https://github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/live"
           test -f "$RUNNER_TEMP/live/current.json" && test ! -L "$RUNNER_TEMP/live/current.json"
+          echo "revision=$(git -C "$RUNNER_TEMP/live" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           node_modules/.bin/tsx scripts/updates/check.ts restore "$RUNNER_TEMP/live/current.json"
       - name: Refresh independent feeds
-        if: env.VERIFY_FEDERAL_BACKUP != 'true'
+        if: env.OPERATION == 'refresh' && env.VERIFY_FEDERAL_BACKUP != 'true'
         shell: bash
         run: |
           for feed in research bills federal laws; do
@@ -62,14 +73,19 @@ jobs:
             fi
           done
       - name: Reject invalid or incomplete updates
-        if: env.VERIFY_FEDERAL_BACKUP != 'true'
+        if: env.OPERATION == 'refresh' && env.VERIFY_FEDERAL_BACKUP != 'true'
         run: node_modules/.bin/tsx scripts/updates/check.ts publish "$RUNNER_TEMP/live/current.json"
       - name: Count pending state and federal checks
-        id: inspect
+        id: checks
+        if: env.OPERATION == 'refresh'
         run: node_modules/.bin/tsx scripts/updates/retry-laws.ts inspect
       - &publish
+        id: publish
         name: Publish only the validated data branch
-        if: (github.job == 'refresh' && env.VERIFY_FEDERAL_BACKUP != 'true') || (github.job != 'refresh' && steps.recover.outputs.recovered > 0)
+        if: >-
+          env.OPERATION == 'refresh' &&
+          ((github.job == 'refresh' && env.VERIFY_FEDERAL_BACKUP != 'true') ||
+          (github.job != 'refresh' && steps.checks.outputs.recovered > 0))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -77,6 +93,7 @@ jobs:
           git add -- current.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -qm "Refresh cited records for $(date -u +%F)"
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:refs/heads/data-live
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   # Temporary access failures differ between runners. A maximum of two
   # additional passes can touch failed law sources. All other data is reused.
@@ -84,24 +101,105 @@ jobs:
     needs: refresh
     if: needs.refresh.outputs.missing > 0
     runs-on: ubuntu-24.04
+    permissions: *publish-permissions
     timeout-minutes: 10
-    outputs:
-      missing: ${{ steps.recover.outputs.missing }}
+    outputs: &recovery-outputs
+      revision: ${{ steps.publish.outputs.revision }}
+      missing: ${{ steps.checks.outputs.missing }}
     steps: &retry-steps
       - *checkout
       - *node
       - *install
       - *restore
       - name: Retry only unavailable state and federal checks
-        id: recover
+        id: checks
         run: node_modules/.bin/tsx scripts/updates/retry-laws.ts
       - name: Validate recovered records
-        if: steps.recover.outputs.recovered != '0'
+        if: steps.checks.outputs.recovered != '0'
         run: node_modules/.bin/tsx scripts/updates/check.ts publish "$RUNNER_TEMP/live/current.json"
       - *publish
   last_attempt:
     needs: retry
     if: needs.retry.outputs.missing > 0
     runs-on: ubuntu-24.04
+    permissions: *publish-permissions
     timeout-minutes: 10
+    outputs: *recovery-outputs
     steps: *retry-steps
+
+  # Optional recovery jobs can be skipped. Even a failed update should leave
+  # us with checks of the last publication, plus a separate refresh alert.
+  browser:
+    name: Browser / ${{ matrix.site }} / ${{ matrix.mode }}
+    needs: [refresh, retry, last_attempt]
+    if: >-
+      !cancelled() && github.repository == 'graytomas11-crypto/PsychNet' &&
+      github.ref == 'refs/heads/main' && github.event.repository.private == false
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [pages, chat]
+        mode: [snapshot, live]
+    # Each combination emits exactly one distinct output. The last job to
+    # finish cannot overwrite the results of its siblings.
+    outputs:
+      pages_snapshot: ${{ steps.suite.outputs.pages_snapshot }}
+      pages_live: ${{ steps.suite.outputs.pages_live }}
+      chat_snapshot: ${{ steps.suite.outputs.chat_snapshot }}
+      chat_live: ${{ steps.suite.outputs.chat_live }}
+    steps:
+      - *checkout
+      - *node
+      - name: Install locked test tools and confirm Chrome
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          google-chrome --version
+      - name: Pin the final publication after all recovery attempts
+        env:
+          PREVIOUS: ${{ needs.refresh.outputs.previous }}
+          REVISION: ${{ needs.last_attempt.outputs.revision || needs.retry.outputs.revision || needs.refresh.outputs.revision || needs.refresh.outputs.previous }}
+        shell: bash
+        run: |
+          git fetch --quiet --no-tags --depth=4 origin refs/heads/data-live
+          head=$(git rev-parse FETCH_HEAD)
+          # At most three publications per refresh, plus the original.
+          if [[ -n "$PREVIOUS" ]]; then
+            [[ "$PREVIOUS" =~ ^[0-9a-f]{40}$ ]]
+            git show "$PREVIOUS:current.json" > "$RUNNER_TEMP/previous.json"
+          fi
+          if [[ -n "$REVISION" && "$REVISION" != "$head" ]]; then
+            echo "::error::The data branch moved outside this run"
+            exit 1
+          fi
+          git show "$head:current.json" > "$RUNNER_TEMP/current.json"
+          echo "PUBLICATION=$head" >> "$GITHUB_ENV"
+      - name: Check all 19 cases against the public site
+        id: suite
+        env:
+          SITE: ${{ matrix.site }}
+          MODE: ${{ matrix.mode }}
+        run: node_modules/.bin/tsx scripts/ci/browser.ts
+
+  report:
+    name: Check coverage and notify the owner
+    needs: [refresh, retry, last_attempt, browser]
+    if: >-
+      always() && github.repository == 'graytomas11-crypto/PsychNet' &&
+      github.ref == 'refs/heads/main' && github.event.repository.private == false
+    permissions:
+      contents: read
+      issues: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - *checkout
+      - *node
+      - name: Summarize all four runs and report failures
+        env:
+          JOBS: ${{ toJSON(needs) }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/ci/notify.ts
