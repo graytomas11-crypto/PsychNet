@@ -1,6 +1,6 @@
-:HL["/PsychNet/_next/static/chunks/3yfp7u5s03564.css","style"]
+:HL["/PsychNet/_next/static/chunks/0mftfeodnhfkj.css","style"]
 :HC["/",""]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"code","t":"d","k":"ca","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"policy","h":96,"c":"$Q2"}]]
-0:{"b":"mmFtxTjAxnufHtpl7cEpO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"lNnrxkpi2TaEsS-ZkGF4x","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
