@@ -1,4 +1,4 @@
-import { directoryRead } from './directory-read'
+import { publicRead } from '../public-read'
 import type { Representative } from './shared'
 
 type Candidate = {
@@ -51,7 +51,7 @@ export async function checkRole(
   const recentSnapshot = age >= 0 && age <= 30 * 86400000 ? office : undefined
   if (!candidate.slug || !/^[\w-]+$/.test(candidate.slug)) return recentSnapshot
   const path = `data/${state.toLowerCase()}/legislature/${candidate.slug}-${candidate.id.slice(-36)}.yml`
-  const response = await directoryRead(
+  const response = await publicRead(
     'https://raw.githubusercontent.com/openstates/people/main/' + path,
     'role',
   )

@@ -1,11 +1,12 @@
-// Only for the public GETs made by the directory adapters. Two sequential
+// Only for the app’s public data and directory GETs. Two sequential lookup
 // stages (districts, then roles) share a maximum of 13.25 seconds.
 const limits = {
+  feed: { bytes: 4_000_000, attempt: 6800, total: 12000 },
   directory: { bytes: 2000000, attempt: 5500, total: 7500 },
   role: { bytes: 64000, attempt: 3500, total: 5750 },
   municipality: { bytes: 32000, attempt: 4500, total: 7500 },
 }
-type Directory = keyof typeof limits
+type PublicSource = keyof typeof limits
 type Reading = { status: 'read'; text: string } | { status: 'unavailable' | 'invalid' }
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 
@@ -16,13 +17,15 @@ function delayFor(response: Response) {
   return Number.isFinite(ms) ? Math.max(300, ms) : Infinity
 }
 
-// Retry a temporary connection failure once at the exact same public URL.
+// Retry temporary failures only at the exact same public URL. A feed read
+// can make up to three attempts within its original 12-second deadline.
 // Do not retry an explicit removal or accept a redirected, oversized or
-// malformed record. The caller must still verify the role and jurisdiction.
-export async function directoryRead(url: string, source: Directory, pause = wait): Promise<Reading> {
+// malformed record. Callers still validate the feed, role or jurisdiction.
+export async function publicRead(url: string, source: PublicSource, pause = wait): Promise<Reading> {
   const limit = limits[source]
   const until = performance.now() + limit.total
-  for (let attempt = 0; attempt < 2; attempt++) {
+  const attempts = source === 'feed' ? 3 : 2
+  for (let attempt = 0; attempt < attempts; attempt++) {
     const remaining = Math.floor(until - performance.now())
     if (remaining < 200) break
     let delay = 300
@@ -63,13 +66,15 @@ export async function directoryRead(url: string, source: Directory, pause = wait
     } catch {
       // Includes interrupted response bodies, offline transitions and timeouts.
     }
-    if (attempt || !Number.isFinite(delay) || performance.now() + delay + 200 > until) break
+    if (attempt) delay = Math.max(delay, 850)
+    if (attempt + 1 >= attempts || !Number.isFinite(delay) || performance.now() + delay + 200 > until)
+      break
     await pause(delay)
   }
   return { status: 'unavailable' }
 }
 
-export async function directoryText(url: string, source: Directory) {
-  const result = await directoryRead(url, source)
+export async function publicText(url: string, source: PublicSource) {
+  const result = await publicRead(url, source)
   return result.status === 'read' ? result.text : ''
 }

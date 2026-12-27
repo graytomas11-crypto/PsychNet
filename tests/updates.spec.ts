@@ -187,8 +187,28 @@ if (process.env.LIVE_PAGES === '1')
     await expect(page.locator('.fed-block')).toContainText('Ayahuasca')
     await page.unroute(dailyURL)
     if (live) {
-      await page.getByRole('button', { name: 'Refresh', exact: true }).click()
+      // Interrupt only the first GET after the sustained outage. The next
+      // response has to come directly from the live feed and pass validation.
+      let interrupted = false
+      await page.route(
+        dailyURL,
+        async (r) => {
+          interrupted = r.request().method() === 'GET'
+          await r.abort('connectionreset')
+        },
+        { times: 1 },
+      )
+      const [recovered] = await Promise.all([
+        page.waitForResponse((r) => r.url() === dailyURL && r.status() === 200),
+        page.getByRole('button', { name: 'Refresh', exact: true }).click(),
+      ])
       await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'daily')
+      expect(interrupted).toBe(true)
+      expect(recovered.request().method()).toBe('GET')
+      expect(recovered.request().redirectedFrom()).toBeNull()
+      expect(await recovered.request().headerValue('referer')).toBeNull()
+      if (process.env.EXPECT_FEED)
+        expect((await recovered.body()).equals(readFileSync(process.env.EXPECT_FEED))).toBe(true)
       // Keep the last confirmed records offline, then recover automatically
       // on the browser's own online event, without a manual refresh.
       await page.context().setOffline(true)

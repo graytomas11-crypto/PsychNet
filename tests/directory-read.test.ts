@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { directoryRead } from '../lib/civic/directory-read'
+import { publicRead } from '../lib/public-read'
 import { checkRole } from '../lib/civic/live-roles'
 import type { Representative } from '../lib/civic/shared'
 
@@ -28,7 +28,7 @@ test('A temporary directory failure gets a single fresh credential-free GET at t
     attempts.length = 0
     delays.length = 0
     assert.deepEqual(
-      await directoryRead(url, 'role', async (ms) => {
+      await publicRead(url, 'role', async (ms) => {
         delays.push(ms)
       }),
       { status: 'read', text: 'current' },
@@ -57,7 +57,7 @@ test('A permanent, excessive or deferred response is never silently retried', as
     return replies[index]
   })
   for (index = 0; index < replies.length; index++) {
-    const read = await directoryRead(url, 'role', async () => assert.fail('unexpected retry'))
+    const read = await publicRead(url, 'role', async () => assert.fail('unexpected retry'))
     assert.equal(read.status, index >= 7 ? 'unavailable' : 'invalid')
     assert.equal(calls, index + 1)
   }
@@ -75,7 +75,7 @@ test('Outages stop after two attempts, including an interrupted response body', 
       }),
     )
   })
-  const result = await directoryRead(url, 'directory', async () => {})
+  const result = await publicRead(url, 'directory', async () => {})
   assert.equal(result.status, 'unavailable')
   assert.equal(calls, 2)
 })
@@ -125,5 +125,51 @@ test('Streamed directory limits apply to bytes, including split requests with no
     },
   })
   t.mock.method(globalThis, 'fetch', async () => new Response(body))
-  assert.deepEqual(await directoryRead(url, 'municipality'), { status: 'read', text: original })
+  assert.deepEqual(await publicRead(url, 'municipality'), { status: 'read', text: original })
+})
+
+test('A dropped feed and a 503 recover only from the same exact public GET with no credentials', async (t) => {
+  const requests: { url: string; init: RequestInit }[] = []
+  const delays: number[] = []
+  const feed = 'https://example.org/current.json'
+  t.mock.method(globalThis, 'fetch', async (url: string, init: RequestInit) => {
+    requests.push({ url, init })
+    if (requests.length === 1) throw Error('connection reset')
+    if (requests.length === 2) return new Response(null, { status: 503 })
+    return Response.json({ record: 42 })
+  })
+  const data = await publicRead(feed, 'feed', async (delay) => {
+    delays.push(delay)
+  })
+  assert.deepEqual(data, { status: 'read', text: '{"record":42}' })
+  assert.deepEqual(delays, [300, 850])
+  assert.equal(requests.length, 3)
+  for (const req of requests) {
+    assert.equal(req.url, feed)
+    assert.equal(req.init.method, 'GET')
+    assert.equal(req.init.redirect, 'error')
+    assert.equal(req.init.referrerPolicy, 'no-referrer')
+    assert.equal(req.init.credentials, 'omit')
+    assert.equal(req.init.cache, 'no-store')
+    assert.ok(req.init.signal)
+  }
+})
+
+test('Public data stops after three failures and honors a long deferral without repeating a request', async (t) => {
+  let calls = 0,
+    waits = 0
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++
+    if (calls < 4) return new Response(null, { status: 502 })
+    return new Response(null, { status: 429, headers: { 'Retry-After': '3600' } })
+  })
+  const pause = async () => {
+    waits++
+  }
+  assert.equal((await publicRead(url, 'feed', pause)).status, 'unavailable')
+  assert.equal(calls, 3)
+  assert.equal(waits, 2)
+  assert.equal((await publicRead(url, 'feed', pause)).status, 'unavailable')
+  assert.equal(calls, 4)
+  assert.equal(waits, 2)
 })

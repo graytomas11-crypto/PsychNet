@@ -2,6 +2,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { asset, livePages } from './hosting'
 import { dailyURL, feeds, parseUpdates, type Snapshot } from './updates'
+import { publicRead } from './public-read'
 import { movesBackward, sourceIssues } from './source-health'
 
 type Loaded = {
@@ -26,17 +27,9 @@ function subscribe(cb: () => void) {
   }
 }
 async function json(path: string) {
-  const res = await fetch(path, {
-    credentials: 'omit',
-    cache: 'no-store',
-    referrerPolicy: 'no-referrer',
-    redirect: 'error',
-    signal: AbortSignal.timeout(12000),
-  })
-  if (!res.ok || Number(res.headers.get('content-length')) > 4_000_000) throw Error('No current feed')
-  const raw = await res.text()
-  if (raw.length > 4_000_000) throw Error('Invalid size')
-  return JSON.parse(raw)
+  const response = await publicRead(path, 'feed')
+  if (response.status !== 'read') throw Error('No current feed')
+  return JSON.parse(response.text)
 }
 async function read() {
   emit({ ...state, busy: true })

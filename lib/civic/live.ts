@@ -1,4 +1,4 @@
-import { directoryText } from './directory-read'
+import { publicText } from '../public-read'
 import { checkRole } from './live-roles'
 import { asset } from '../hosting'
 import { officeText, validEmail, type Representative } from './shared'
@@ -13,7 +13,7 @@ const census = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Le
 const congress = 'https://unitedstates.github.io/congress-legislators/legislators-current.csv'
 
 function read(url: string) {
-  return directoryText(url, 'directory')
+  return publicText(url, 'directory')
 }
 
 type District = {
