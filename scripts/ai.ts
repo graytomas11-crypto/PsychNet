@@ -1,3 +1,4 @@
+import { modelFiles } from '../lib/ai/model-files'
 import { build } from 'esbuild'
 import { copyFile, mkdir, readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
@@ -5,23 +6,14 @@ import { createHash } from 'node:crypto'
 export async function buildAI(root = 'out') {
   const dest = root + '/ai/v1'
   await mkdir(dest, { recursive: true })
-  for (const [file, hash] of Object.entries({
-    'tinybert.onnx': '7497b40504d425ef6482693039690106dca4f1f8d88fb5c4aedd63e73ed6ef68',
-    'vocab.txt': '07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3',
-  })) {
-    if (
-      createHash('sha256')
-        .update(await readFile('data/ai/' + file))
-        .digest('hex') !== hash
-    )
+  for (const [file, { size, digest }] of Object.entries(modelFiles)) {
+    const src = (file.endsWith('.wasm') ? 'node_modules/onnxruntime-web/dist/' : 'data/ai/') + file
+    const bytes = await readFile(src)
+    if (bytes.byteLength !== size || createHash('sha256').update(bytes).digest('hex') !== digest)
       throw Error('Model asset mismatch: ' + file)
-    await copyFile('data/ai/' + file, dest + '/' + file)
+    await copyFile(src, dest + '/' + file)
   }
   await copyFile('data/ai/LICENSE', dest + '/LICENSE.txt')
-  await copyFile(
-    'node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm',
-    dest + '/ort-wasm-simd-threaded.wasm',
-  )
   await build({
     entryPoints: ['lib/ai/worker.ts'],
     outfile: dest + '/rank.js',

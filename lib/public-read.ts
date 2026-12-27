@@ -10,7 +10,9 @@ type PublicSource = keyof typeof limits
 type Reading = { status: 'read'; text: string } | { status: 'unavailable' | 'invalid' }
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
 
-function delayFor(response: Response) {
+// A permanent HTTP response is invalid. An unreadable Retry-After holds the request.
+export function retryDelay(response: Response) {
+  if (![408, 425, 429, 500, 502, 503, 504].includes(response.status)) return null
   const value = response.headers.get('Retry-After')?.trim()
   if (!value) return response.status === 429 ? 1000 : 300
   const ms = /^\d+$/.test(value) ? Number(value) * 1000 : Date.parse(value) - Date.now()
@@ -61,8 +63,9 @@ export async function publicRead(url: string, source: PublicSource, pause = wait
         return { status: 'read', text: text + decoder.decode() }
       }
       await response.body?.cancel().catch(() => {})
-      if (![408, 425, 429, 500, 502, 503, 504].includes(response.status)) return { status: 'invalid' }
-      delay = delayFor(response)
+      const next = retryDelay(response)
+      if (next === null) return { status: 'invalid' }
+      delay = next
     } catch {
       // Includes interrupted response bodies, offline transitions and timeouts.
     }

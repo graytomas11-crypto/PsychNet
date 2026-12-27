@@ -1,23 +1,28 @@
 import { InferenceSession, Tensor, env } from 'onnxruntime-web/wasm'
+import { modelFile } from './model-files'
 import { tokenizer } from './tokens'
 
 const directory = new URL('.', self.location.href).href
 env.wasm.numThreads = 1
-env.wasm.wasmPaths = { wasm: directory + 'ort-wasm-simd-threaded.wasm' }
 env.logLevel = 'error'
 async function loadModel() {
-  const [model, vocab] = await Promise.all(
-    ['tinybert.onnx', 'vocab.txt'].map(async (name) => {
-      const response = await fetch(directory + name, { credentials: 'omit', redirect: 'error' })
-      if (!response.ok) throw Error('Model unavailable')
-      return response
-    }),
-  )
-  const encode = tokenizer(await vocab.text())
-  const session = await InferenceSession.create(await model.arrayBuffer(), {
-    executionProviders: ['wasm'],
-  })
-  return { session, encode }
+  // Fetch concurrently only after a supported local request. Keep the
+  // parent worker's existing 22-second ceiling, including inference.
+  const downloads = new AbortController()
+  try {
+    const [model, vocab, wasm] = await Promise.all([
+      modelFile(directory, 'tinybert.onnx', downloads.signal),
+      modelFile(directory, 'vocab.txt', downloads.signal),
+      modelFile(directory, 'ort-wasm-simd-threaded.wasm', downloads.signal),
+    ])
+    const encode = tokenizer(new TextDecoder().decode(vocab))
+    env.wasm.wasmBinary = wasm
+    const session = await InferenceSession.create(model, { executionProviders: ['wasm'] })
+    return { session, encode }
+  } finally {
+    downloads.abort()
+    delete env.wasm.wasmBinary
+  }
 }
 let ready: ReturnType<typeof loadModel> | undefined
 self.onmessage = async ({ data }: { data: { id: number; query: string; texts: string[] } }) => {
