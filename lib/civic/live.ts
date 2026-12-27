@@ -38,7 +38,7 @@ async function districts(lat: number, lng: number, state: string): Promise<Areas
     imageDisplay: '400,400,96',
     layers: 'all:0,1,2,4,5,6,8,9,10',
   })
-  const { results } = JSON.parse(await read(`${census}/identify?${query}`))
+  const { results } = JSON.parse(await publicText(`${census}/identify?${query}`, 'district'))
   if (!Array.isArray(results)) return {}
   const now = Date.now()
   const year = new Date(now).getUTCFullYear()
@@ -173,7 +173,7 @@ type Roster = {
 
 async function roster(state: string): Promise<Roster> {
   if (typeof window === 'undefined') return { state, offices: stateOffices(await read(stateCsv(state))) }
-  const data = JSON.parse(await read(asset(`/officials/${state}.json`)))
+  const data = JSON.parse(await publicText(asset(`/officials/${state}.json`), 'roster'))
   if (data?.state !== state || !Array.isArray(data.offices) || !/^\d{4}-\d{2}-\d{2}$/.test(data.asOf))
     throw new Error('Invalid state roster')
   return data

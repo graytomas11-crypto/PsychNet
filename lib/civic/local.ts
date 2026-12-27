@@ -73,7 +73,7 @@ export async function localOfficials(
   const path = 'data/' + region + '/municipalities/' + file + '.yml'
   try {
     const [geo, record] = await Promise.all([
-      read(places + '?' + query),
+      publicText(places + '?' + query, 'place'),
       read('https://raw.githubusercontent.com/openstates/people/main/' + path),
     ])
     const { features } = JSON.parse(geo)
