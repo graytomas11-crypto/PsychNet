@@ -3,4 +3,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"ketamine","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"compounds","h":96,"c":"$Q2"}]]
-0:{"b":"OA4cx1ZHxcNzahd0r-Xx1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"1r0kPxGnxzRNdH2pN_MQD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
