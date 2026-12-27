@@ -280,12 +280,14 @@
     {
       "anchor": "psiloc",
       "kind": "code",
+      "resolver": "KS1",
       "title": "Kansas Statutes § 65-4105",
       "url": "https://ksrevisor.gov/statutes/chapters/ch65/065_041_0005.html"
     },
     {
       "anchor": "ketamine",
       "kind": "code",
+      "resolver": "KS3",
       "title": "Kansas Statutes § 65-4109",
       "url": "https://ksrevisor.gov/statutes/chapters/ch65/065_041_0009.html"
     }
@@ -592,6 +594,7 @@
     {
       "anchor": "psiloc",
       "kind": "code",
+      "resolver": "TX481",
       "title": "Texas Health & Safety Code Ch. 481",
       "url": "https://tcss.legis.texas.gov/docs/HS/htm/HS.481.htm"
     }

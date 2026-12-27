@@ -1,3 +1,4 @@
+import { kansas, texas } from './statute-pages'
 import { virginia } from './virginia'
 import { newMexico } from './new-mexico'
 import { georgiaCode } from './georgia-code'
@@ -37,6 +38,8 @@ export async function resolveEdition(
   raw: Read,
   clean: Clean,
 ): Promise<Edition> {
+  if (id === 'KS1' || id === 'KS3') return kansas(id, source, get)
+  if (id === 'TX481') return texas(source, get)
   if (id === 'VA1' || id === 'VA3') return virginia(id, source, get, raw, clean)
   if (id === 'NM219') return newMexico(get, raw)
   if (id === 'GACODE') return georgiaCode(get, raw)
