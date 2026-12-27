@@ -42,8 +42,11 @@ type Region = {
   session?: string
   note?: string
   items: Item[]
+  pending?: string[]
+  candidates?: number
 }
-type Feed = { checkedAt: string; states: Record<string, Region> }
+export type BillFeed = { checkedAt: string; states: Record<string, Region>; retryAfter?: string }
+type Feed = BillFeed
 
 const manifestSchema = z.object({
   generated_at: z.string().datetime(),
@@ -291,7 +294,7 @@ async function scan(zip: string, columns: string[]) {
   return { groups, count }
 }
 
-// Retry only the three bulk inputs, never all of the supplemental records.
+// A missing bulk input prevents validation of the entire release.
 const catalogAPI = 'https://api.github.com/repos/chihacknight/govbot/contents/catalog.json?ref=main'
 export async function readBulk(
   key: 'manifest' | 'archive' | 'catalog',
@@ -318,6 +321,14 @@ export async function readBulk(
   }
   throw Error('Unable to load legislative ' + key + ' after three attempts')
 }
+class Unavailable extends Error {
+  constructor(
+    readonly status: number,
+    readonly retry: string | null,
+  ) {
+    super('Source unavailable ' + status)
+  }
+}
 async function download(url: string, limit: number) {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(limit > 10000000 ? 55000 : 15000),
@@ -327,8 +338,10 @@ async function download(url: string, limit: number) {
       ...(url === catalogAPI ? { Accept: 'application/vnd.github.raw+json' } : {}),
     },
   })
-  if (!response.ok || !response.body || Number(response.headers.get('Content-Length')) > limit)
-    throw Error('Source unavailable ' + response.status)
+  if (!response.ok || !response.body || Number(response.headers.get('Content-Length')) > limit) {
+    await response.body?.cancel().catch(() => {})
+    throw new Unavailable(response.status, response.headers.get('Retry-After'))
+  }
   const chunks: Uint8Array[] = []
   let size = 0
   const reader = response.body.getReader()
@@ -462,23 +475,63 @@ export function endedSession(code: string, session: string, at: string) {
   return false
 }
 
+export function retryTime(header: string | null, now = Date.now()) {
+  const target = header && /^\d+$/.test(header) ? now + Number(header) * 1000 : Date.parse(header || '')
+  return Number.isFinite(target) && target > now && target < 8640000000000000 ? target : now + 60000
+}
+
+// Respect rate limits across workers and recovery runners. Log aggregate
+// failure categories only, never response bodies or source-controlled strings.
+function detailReader() {
+  let until = 0
+  const counts = new Map<string, number>()
+  function record(reason: string) {
+    counts.set(reason, (counts.get(reason) ?? 0) + 1)
+  }
+  async function read(url: string, limit: number) {
+    if (until > Date.now()) throw Error('Backoff')
+    try {
+      return await download(url, limit)
+    } catch (e) {
+      if (e instanceof Unavailable && (e.status === 429 || e.retry))
+        until = Math.max(until, retryTime(e.retry))
+      throw e
+    }
+  }
+  return { read, record, counts, until: () => until }
+}
+function keyFor(row: Pick<Row, 'code' | 'id' | 'session'>) {
+  return [row.code, row.session, compact(row.id)].join(':')
+}
 async function parseItem(
   row: Row,
   catalog: Catalog,
   sourceAt: string,
+  details: ReturnType<typeof detailReader>,
 ): Promise<{ item?: Item; verified: boolean }> {
   const { code, id, session } = row
   const entry = catalogEntry(catalog, row)
   let data: z.infer<typeof metadataSchema> | undefined
   if (entry) {
     try {
-      const parsed = metadataSchema.parse(JSON.parse((await download(entry.url, 2000000)).toString()))
+      const parsed = metadataSchema.parse(
+        JSON.parse((await details.read(entry.url, 2000000)).toString()),
+      )
       if (compact(parsed.identifier) === compact(id) && parsed.legislative_session === session)
         data = parsed
-    } catch {
-      /* keep the dated CSV record, never invent a match */
+      else details.record('identity')
+    } catch (e) {
+      details.record(
+        e instanceof Unavailable
+          ? 'HTTP ' + e.status
+          : e instanceof z.ZodError || e instanceof SyntaxError
+            ? 'invalid record'
+            : e instanceof Error && e.message === 'Backoff'
+              ? 'backoff'
+              : 'network',
+      )
     }
-  }
+  } else details.record('catalog')
   const title = clean(data?.title || row.title)
   const match = title + ' ' + row.topics + ' ' + (data?.abstracts || []).map((x) => x.abstract).join(' ')
   const compounds = matchCompounds(match)
@@ -495,7 +548,7 @@ async function parseItem(
   const textOnly: string[] = []
   if (entry?.session === 'session') {
     try {
-      const body = await download(entry.url.replace(/metadata\.json$/, 'substance.jsonl'), 4000000)
+      const body = await details.read(entry.url.replace(/metadata\.json$/, 'substance.jsonl'), 4000000)
       for (const slug of textMatches(body.toString(), row))
         if (!compounds.includes(slug)) textOnly.push(slug)
     } catch {
@@ -507,7 +560,7 @@ async function parseItem(
     data?.sources?.map((s) => official(s.url)).find(Boolean) ||
     (/^https:\/\/explorebills\.getgovbot\.org\/#bill=/.test(row.fallback) ? row.fallback : '')
   if (!title || !url || !session || !id) throw Error('Missing bill identity')
-  const key = [code, session, compact(id)].join(':')
+  const key = keyFor(row)
   // This measure's original title survived the strike-everything amendment.
   const amended = key === 'AZ:57th-1st-regular:SB1555'
   const textUrl = amended
@@ -559,7 +612,38 @@ export function retainLaws(current: Item[], previous: Item[] = []) {
   for (const b of previous) if (b.status === 'enacted' && !map.has(b.key)) map.set(b.key, b)
   return [...map.values()].sort((a, b) => b.date.localeCompare(a.date) || a.key.localeCompare(b.key))
 }
-async function refresh(checkedAt: string, previous: Feed | undefined, dir: string) {
+function pending(region?: Region) {
+  return !region?.checkedAt || region.status !== 'ok' || !!region.pending?.length
+}
+export function pendingBills(feed: Feed) {
+  return codes.filter((code) => pending(feed.states[code])).length
+}
+
+// A retry never constructs a URL from stored identifiers. Derive the queue
+// from the freshly validated public CSV. Reuse successes only for that release.
+export function recoveryRows<T extends Pick<Row, 'code' | 'session' | 'id'>>(
+  rows: T[],
+  old: Region | undefined,
+  sourceAt: string,
+  scanned: number,
+) {
+  const ids = new Set(old?.pending)
+  if (
+    old?.status === 'partial' &&
+    ids.size &&
+    ids.size === old.pending?.length &&
+    old.sourceAt === sourceAt &&
+    old.scanned === scanned &&
+    old.candidates === rows.length
+  ) {
+    const remaining = rows.filter((row) => ids.has(keyFor(row)))
+    if (remaining.length === ids.size && new Set(remaining.map(keyFor)).size === ids.size)
+      return { queue: remaining, items: old.items.filter((item) => !ids.has(item.key)) }
+  }
+  return { queue: rows, items: [] as Item[] }
+}
+
+async function refresh(checkedAt: string, previous: Feed | undefined, dir: string, retry = false) {
   const manifest = manifestSchema.parse(JSON.parse((await readBulk('manifest')).toString()))
   const sourceAt = manifest.generated_at
   const age = Date.parse(checkedAt) - Date.parse(sourceAt)
@@ -576,6 +660,10 @@ async function refresh(checkedAt: string, previous: Feed | undefined, dir: strin
   for (const code of codes) {
     const g = groups.get(code)!
     const old = previous?.states[code]
+    if (retry && old && !pending(old)) {
+      output.states[code] = old
+      continue
+    }
     const expected = manifest.jurisdictions.find((j) => stateCode(j.jurisdiction) === code)?.rows
     if (
       !g.count ||
@@ -586,6 +674,8 @@ async function refresh(checkedAt: string, previous: Feed | undefined, dir: strin
       output.states[code] = unavailable(old)
       continue
     }
+    const rows = [...g.hits, ...g.extra]
+    const planned = recoveryRows(rows, retry ? old : undefined, sourceAt, g.count)
     output.states[code] = {
       checkedAt,
       status: age > 2 * DAY ? 'stale' : 'ok',
@@ -594,9 +684,10 @@ async function refresh(checkedAt: string, previous: Feed | undefined, dir: strin
       session: [...g.sessions].sort().join(', '),
       latestAction: g.latest,
       scanned: g.count,
-      items: [],
+      items: planned.items,
+      candidates: rows.length,
     }
-    queue.push(...g.hits, ...g.extra)
+    queue.push(...planned.queue)
   }
   // Limit requests even when upstream exports grow unexpectedly.
   if (queue.length > 3000) throw Error('Unexpected candidate volume')
@@ -611,17 +702,19 @@ async function refresh(checkedAt: string, previous: Feed | undefined, dir: strin
   )
   let next = 0,
     verified = 0
-  const misses = new Map<string, number>()
+  const details = detailReader()
   const deadline = Date.now() + 5 * 60000
   async function worker() {
     while (next < queue.length) {
       if (Date.now() > deadline) throw Error('Govbot details timed out')
       const row = queue[next++]
       const region = output.states[row.code]
-      const { item, verified: ok } = await parseItem(row, catalog, sourceAt)
+      if (details.until() <= Date.now()) await pause(150)
+      const { item, verified: ok } = await parseItem(row, catalog, sourceAt, details)
       if (ok) verified++
       else {
-        misses.set(row.code, (misses.get(row.code) || 0) + 1)
+        region.pending ??= []
+        region.pending.push(keyFor(row))
         // Preserve a previous metadata-only hit when its date and action
         // are unchanged. Use current evidence to label its procedural status.
         const old = previous?.states[row.code]?.items.find(
@@ -652,22 +745,92 @@ async function refresh(checkedAt: string, previous: Feed | undefined, dir: strin
       if (item) region.items.push(item)
     }
   }
-  const results = await Promise.allSettled(Array.from({ length: 5 }, worker))
+  const results = await Promise.allSettled(Array.from({ length: retry ? 3 : 4 }, worker))
   if (results.some((r) => r.status === 'rejected')) throw Error('Govbot supplemental processing failed')
   for (const code of codes) {
     const r = output.states[code]
     if (r.checkedAt !== checkedAt) continue
-    if (misses.has(code)) {
+    if (r.pending?.length) {
+      r.pending.sort()
       if (r.status === 'ok') r.status = 'partial'
       r.note =
         'All exported titles and topics scanned. Supplemental details unavailable for ' +
-        misses.get(code) +
+        r.pending.length +
         ' candidate(s). Unchanged records may retain earlier details.'
     }
     r.items = retainLaws(r.items, previous?.states[code]?.items)
   }
+  if (details.until() > Date.now()) output.retryAfter = new Date(details.until()).toISOString()
+  if (details.counts.size)
+    console.warn('Incomplete supplemental records:', Object.fromEntries(details.counts))
   console.log('Retrieved supplemental details for', verified, 'of', queue.length, 'records.')
   return output
+}
+
+// Replace only validated improvements. A second outage must never erase
+// a success, move an edition backward or substitute a fresh timestamp.
+export function mergeBills(previous: Feed, attempt: Feed) {
+  if (!(Date.parse(attempt.checkedAt) > Date.parse(previous.checkedAt))) return 0
+  let recovered = 0
+  for (const code of codes) {
+    const old = previous.states[code]
+    const next = attempt.states[code]
+    if (
+      !pending(old) ||
+      !next?.checkedAt ||
+      next.checkedAt !== attempt.checkedAt ||
+      !next.sourceAt ||
+      !next.scanned ||
+      (old?.sourceAt && Date.parse(next.sourceAt) < Date.parse(old.sourceAt)) ||
+      (old?.checkedAt && Date.parse(next.checkedAt) <= Date.parse(old.checkedAt))
+    )
+      continue
+    const fewer =
+      next.status === 'partial' &&
+      old?.status === 'partial' &&
+      old.sourceAt === next.sourceAt &&
+      old.scanned === next.scanned &&
+      old.candidates === next.candidates &&
+      !!next.pending?.length &&
+      !!old.pending?.length &&
+      next.pending.length < old.pending.length &&
+      next.pending.every((key) => old.pending!.includes(key))
+    if (pending(next) && !fewer) continue
+    previous.states[code] = next
+    recovered++
+  }
+  if (recovered) {
+    previous.checkedAt = attempt.checkedAt
+    previous.retryAfter = attempt.retryAfter
+  }
+  return recovered
+}
+export async function retryBills(inspect: boolean) {
+  const previous: Feed = JSON.parse(await readFile(file, 'utf8'))
+  const count = pendingBills(previous)
+  let recovered = 0
+  if (!inspect && count) {
+    const delay = Date.parse(previous.retryAfter || '') - Date.now()
+    if (delay > 90000) return { count, recovered, remaining: count }
+    if (delay > 0) await pause(delay)
+    const dir = await mkdtemp(resolve(tmpdir(), 'psychnet-bills-retry-'))
+    try {
+      const next = await refresh(new Date().toISOString(), previous, dir, true)
+      recovered = mergeBills(previous, next)
+      if (recovered) {
+        await writeFile(file + '.tmp', JSON.stringify(previous) + '\n')
+        await rename(file + '.tmp', file)
+      }
+    } catch {
+      // Keep other successful recoveries independent of this source.
+      console.warn('Legislative recovery failed. Preserving the previous checks.')
+      recovered = 0
+      return { count, recovered, remaining: count }
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  }
+  return { count, recovered, remaining: pendingBills(previous) }
 }
 
 async function main() {

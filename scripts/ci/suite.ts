@@ -1,5 +1,8 @@
 import type { JSONReport } from '@playwright/test/reporter'
-import { feeds, outdated, type Check, type Snapshot } from '../../lib/updates'
+import { feeds, type Snapshot } from '../../lib/updates'
+import { cases } from './cases.mjs'
+export { cases }
+import { sourceIssues } from '../../lib/source-health'
 
 export const sites = {
   pages: 'https://graytomas11-crypto.github.io/PsychNet/',
@@ -7,55 +10,6 @@ export const sites = {
 }
 export type Site = keyof typeof sites
 export type Mode = 'snapshot' | 'live'
-
-// Keep the names independent of discovery so a missing, renamed or substituted
-// test cannot turn a green run of fewer (or different) checks into a release.
-export const cases = [
-  { file: 'browser.spec.ts', title: 'ask a question, open its evidence, abstain, refuse, search again' },
-  { file: 'browser.spec.ts', title: 'compound class, layout, bookmarks across reload, dossier and PDF' },
-  {
-    file: 'browser.spec.ts',
-    title: 'expanded profiles have distinct evidence and printable references',
-  },
-  {
-    file: 'browser.spec.ts',
-    title: 'map by pointer and keyboard, fallback state, ZIP and policy export',
-  },
-  { file: 'browser.spec.ts', title: 'reviewed bill and new pasted clauses stay separate' },
-  {
-    file: 'browser.spec.ts',
-    title: 'draft an email and phone script with local personal details and no delivery',
-  },
-  { file: 'browser.spec.ts', title: 'sources filter by topic, ID and document type' },
-  { file: 'browser.spec.ts', title: 'no browser errors or overflow at 320' },
-  { file: 'browser.spec.ts', title: 'no browser errors or overflow at 390' },
-  { file: 'browser.spec.ts', title: 'no browser errors or overflow at 768' },
-  { file: 'browser.spec.ts', title: 'no browser errors or overflow at 1280' },
-  { file: 'browser.spec.ts', title: 'automated WCAG A and AA checks for main templates' },
-  {
-    file: 'browser.spec.ts',
-    title:
-      'loads genuine model weights after the first supported question and refuses unsafe requests before inference',
-  },
-  { file: 'browser.spec.ts', title: 'reports a missing model and unavailable directories honestly' },
-  {
-    file: 'updates.spec.ts',
-    title: 'research, daily law checks and bill actions are filterable and sourced',
-  },
-  { file: 'updates.spec.ts', title: 'a failed daily download leaves dated site snapshots usable' },
-  {
-    file: 'updates.spec.ts',
-    title: 'Alaska and Illinois show their official sections and dated comparison copies',
-  },
-  {
-    file: 'updates.spec.ts',
-    title: 'Primary law sources, edition notes and agency guide matches stay separate',
-  },
-  {
-    file: 'updates.spec.ts',
-    title: 'Georgia conditions and New Mexico session checks show their evidence on mobile',
-  },
-]
 
 export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: string) {
   const specs = report.suites.flatMap((s) => s.specs)
@@ -141,8 +95,7 @@ export function sourceProblems(
   federalOnly = false,
   now = Date.now(),
 ) {
-  const problems = new Set<string>()
-  const failed = (item: Check) => item.status !== 'ok' || outdated(item.checkedAt, now)
+  const problems = new Set(sourceIssues(data, now))
   for (const feed of feeds) {
     if (
       previous &&
@@ -150,22 +103,6 @@ export function sourceProblems(
       Date.parse(data[feed].checkedAt!) <= Date.parse(previous[feed].checkedAt!)
     )
       problems.add(feed)
-  }
-  if (failed(data.federal)) problems.add('federal')
-  if (failed(data.research.audit) || Object.values(data.research.compounds).some(failed))
-    problems.add('research')
-  if (Object.values(data.bills.states).some(failed)) problems.add('bills')
-  for (const state of Object.values(data.laws.states)) {
-    for (const doc of state.sources) {
-      // A dated guide is intentionally partial because it is not a statute.
-      if (
-        failed(doc) ||
-        doc.retryable ||
-        (doc.guide &&
-          (outdated(doc.guide.checkedAt, now) || !['ok', 'partial'].includes(doc.guide.status)))
-      )
-        problems.add('laws')
-    }
   }
   return [...problems].sort()
 }

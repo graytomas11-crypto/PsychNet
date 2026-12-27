@@ -79,7 +79,15 @@ test('A failed test surfaces its name and source line without including raw page
 
 const keys = ['pages_snapshot', 'pages_live', 'chat_snapshot', 'chat_live']
 function jobs(): Jobs {
-  const output = JSON.stringify({ at, revision, blocks: 0, problems: [], ok: true, passed: 19 })
+  const output = JSON.stringify({
+    at,
+    revision,
+    blocks: 0,
+    problems: [],
+    failedCases: [],
+    ok: true,
+    passed: 19,
+  })
   return {
     refresh: { result: 'success', outputs: { previous: before, revision, missing: '0' } },
     retry: { result: 'skipped', outputs: {} },
@@ -197,4 +205,29 @@ test('A single owner-assigned incident receives follow-ups and recovery. Human i
     ),
     /delivery failed/,
   )
+})
+
+test('Owner alerts name failed checks using only the trusted 19-case list', () => {
+  const run = jobs()
+  const current = JSON.parse(run.browser.outputs.chat_live)
+  for (const [indexes, valid] of [
+    [[14, 1], true],
+    [[-1, 14], false],
+    [[1, 19], false],
+    [[1, 1], false],
+    [['@external', 2], false],
+    [[2], false],
+  ] as const) {
+    run.browser.outputs.chat_live = JSON.stringify({
+      ...current,
+      ok: false,
+      passed: 17,
+      failedCases: indexes,
+    })
+    const { failed, summary } = summarize(run, true)
+    assert.equal(failed, true)
+    assert.equal(summary.includes(cases[14].title), valid)
+    assert.equal(summary.includes(cases[1].title), valid)
+    assert.doesNotMatch(summary, /@external/)
+  }
 })

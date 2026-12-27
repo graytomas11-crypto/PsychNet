@@ -47,6 +47,31 @@ test('research, daily law checks and bill actions are filterable and sourced', a
     }
     console.log('Validated the live download on', new URL(page.url()).origin, newest(data))
   }
+  const ledger = panel.locator('.source-health')
+  await expect(ledger).toHaveAttribute('data-edition', response ? 'daily' : 'saved')
+  await ledger.locator('summary').first().press('Enter')
+  await expect(ledger.locator('[data-feed]')).toHaveCount(4)
+  await expect(ledger.getByRole('link', { name: 'Browser test history' })).toHaveAttribute(
+    'href',
+    'https://github.com/graytomas11-crypto/PsychNet/actions/workflows/refresh.yml',
+  )
+  const [log] = await Promise.all([
+    page.waitForEvent('download'),
+    ledger.getByRole('button', { name: 'Download source checks (CSV)' }).click(),
+  ])
+  expect(log.suggestedFilename()).toBe('PsychNet-source-checks-' + newest(data).slice(0, 10) + '.csv')
+  const csv = readFileSync(await log.path(), 'utf8')
+  const docs = Object.values(data.laws.states).flatMap((state) => state.sources)
+  const count =
+    docs.length +
+    docs.filter((d) => d.guide).length +
+    Object.keys(data.bills.states).length +
+    slugs.length * 2 +
+    1
+  expect(csv.trim().split('\r\n')).toHaveLength(count + 1)
+  expect(csv).toContain(data.research.compounds.psilocybin.url)
+  expect(csv).toContain(response ? 'Daily feed' : 'Saved snapshot')
+  await ledger.locator('summary').first().press('Enter')
   const compound = panel.getByRole('combobox', { name: 'Compound' })
   const state = panel.getByRole('combobox', { name: 'Jurisdiction' })
   await expect(panel.locator('.feed-results > li')).toHaveCount(12)
@@ -152,15 +177,31 @@ test('research, daily law checks and bill actions are filterable and sourced', a
 if (process.env.LIVE_PAGES === '1')
   test('a failed daily download leaves dated site snapshots usable', async ({ page }) => {
     await page.route(dailyURL, (r) => r.abort())
-    await page.goto(route + '?view=laws&state=CA&compound=ayahuasca')
+    await page.goto(route + '?view=laws&state=CA&compound=ayahuasca#source-checks')
     await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'bundled')
     await expect(page.locator('.feed-sync')).toContainText('Saved snapshot')
+    await expect(page.locator('#source-checks')).toHaveJSProperty('open', true)
+    await expect(page.locator('#source-checks')).toHaveAttribute('data-edition', 'saved')
+    await expect(page.locator('#source-checks [data-feed]')).toHaveCount(4)
     await expect(page.locator('.law-results>li')).toContainText('California')
     await expect(page.locator('.fed-block')).toContainText('Ayahuasca')
     await page.unroute(dailyURL)
     if (live) {
       await page.getByRole('button', { name: 'Refresh', exact: true }).click()
       await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'daily')
+      // Keep the last confirmed records offline, then recover automatically
+      // on the browser's own online event, without a manual refresh.
+      await page.context().setOffline(true)
+      try {
+        await page.getByRole('button', { name: 'Refresh', exact: true }).click()
+        await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'cached')
+        await expect(page.locator('.source-health')).toHaveAttribute('data-edition', 'saved')
+        await expect(page.locator('.law-results>li')).toContainText('California')
+      } finally {
+        await page.context().setOffline(false)
+      }
+      await expect(page.locator('.watch')).toHaveAttribute('data-origin', 'daily')
+      await expect(page.locator('.source-health')).toHaveAttribute('data-edition', 'daily')
     }
   })
 

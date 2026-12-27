@@ -1,5 +1,6 @@
 // This is the only job with issue permissions. Use Node's built-ins only.
 // No packages, browser output, remote page text or user inputs run here.
+import { cases } from './cases.mjs'
 import { fileURLToPath } from 'node:url'
 import { appendFileSync } from 'node:fs'
 
@@ -24,6 +25,7 @@ type Evidence = {
   revision: string
   at: string
   problems: string[]
+  failedCases: number[]
 }
 
 function readEvidence(text?: string): Evidence | null {
@@ -40,6 +42,10 @@ function readEvidence(text?: string): Evidence | null {
       /^[a-f0-9]{40}$/.test(r.revision) &&
       typeof r.at === 'string' &&
       new Date(r.at).toISOString() === r.at &&
+      Array.isArray(r.failedCases) &&
+      r.failedCases.length === cases.length - r.passed &&
+      new Set(r.failedCases).size === r.failedCases.length &&
+      r.failedCases.every((i: number) => Number.isSafeInteger(i) && i >= 0 && i < cases.length) &&
       Array.isArray(r.problems) &&
       r.problems.every((s: string) => ['bills', 'research', 'laws', 'federal'].includes(s))
     )
@@ -87,7 +93,12 @@ export function summarize(jobs: Jobs, refreshing: boolean) {
       for (const feed of r.problems) problems.add('Check the ' + feed + ' feed')
     }
     const ok = r && r.ok && r.passed === 19 && r.revision === revision && r.at === at
-    if (!ok) problems.add(name)
+    if (!ok) {
+      if (!r?.failedCases.length) problems.add(name)
+      // Index only into the trusted list, never include test or page text
+      // supplied by a runner in the notification.
+      else for (const index of r.failedCases) problems.add(name + ' — ' + cases[index].title)
+    }
     const status = !r ? 'Missing report' : ok ? 'Passed' : 'Check run'
     lines.push(
       '| ' + name + ' | ' + (r?.passed ?? '—') + '/19 | ' + (r?.blocks ?? '—') + ' | ' + status + ' |',
@@ -98,6 +109,11 @@ export function summarize(jobs: Jobs, refreshing: boolean) {
     lines.push('', '[Published data ' + revision.slice(0, 8) + '](' + root + '/commit/' + revision + ')')
   const failures = [...problems]
   if (failures.length) lines.push('', '### Needs attention', '', ...failures.map((f) => '- ' + f))
+  if (failures.length)
+    lines.push(
+      '',
+      '[Inspect the public source checks](https://graytomas11-crypto.github.io/PsychNet/updates/#source-checks)',
+    )
   return { failed: failures.length > 0, summary: lines.join('\n') }
 }
 

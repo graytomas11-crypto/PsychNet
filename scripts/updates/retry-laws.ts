@@ -1,5 +1,6 @@
 // Later runners sometimes reach state servers that timed out on the first
 // runner. Request only missing readings and only URLs in the trusted registry.
+import { retryBills } from './bills'
 import { readFederal, refreshFederal, retainFederal, saveFederal } from './federal'
 import { federalText, type Federal, type Read } from './schedule'
 import { appendFile, readFile, writeFile } from 'node:fs/promises'
@@ -123,7 +124,10 @@ async function main() {
   }
   const count = verify ? 0 : missing(feed)
   const initial = pendingFederal(federal)
-  const recoveredLaws = inspect || verify ? 0 : await recover(feed)
+  const [recoveredLaws, bills] = await Promise.all([
+    inspect || verify ? 0 : recover(feed),
+    verify ? { count: 0, remaining: 0, recovered: 0 } : retryBills(inspect),
+  ])
   if (recoveredLaws) await writeFile(file, JSON.stringify(feed) + '\n')
   let federalRecovered = false
   if (!inspect && initial) {
@@ -135,8 +139,17 @@ async function main() {
       await saveFederal(federal)
     }
   }
-  const remaining = (verify ? 0 : missing(feed)) + Number(pendingFederal(federal))
-  const recovered = recoveredLaws + Number(federalRecovered)
+  const remaining = (verify ? 0 : missing(feed)) + Number(pendingFederal(federal)) + bills.remaining
+  const recovered = recoveredLaws + Number(federalRecovered) + bills.recovered
+  if (bills.count)
+    console.log(
+      'Incomplete legislative indexes:',
+      bills.count,
+      'Improved:',
+      bills.recovered,
+      'Remaining:',
+      bills.remaining,
+    )
   console.log(
     'Missing state documents:',
     count,
@@ -148,7 +161,7 @@ async function main() {
     remaining,
   )
   if (!inspect && remaining)
-    console.warn('::warning::Some legal sources are still unavailable. See the individual check dates.')
+    console.warn('::warning::Some source checks are still incomplete. See the individual check dates.')
   if (process.env.GITHUB_OUTPUT)
     await appendFile(
       process.env.GITHUB_OUTPUT,

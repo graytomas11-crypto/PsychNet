@@ -414,3 +414,178 @@
 .condition dt {
   color: #aaa;
 }
+
+/* The source ledger describes the whole publication, regardless of filters. */
+.source-health {
+  scroll-margin-top: 86px;
+  border-top: 1px solid var(--line);
+  background: linear-gradient(100deg, #161616, #101010);
+  font-size: 1rem;
+}
+.source-health > summary,
+.health-actions,
+.health-actions > *,
+.health-heading {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+.source-health > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.4rem 1.25rem;
+  padding: 0.85rem 1rem;
+  list-style: none;
+}
+.source-health > summary::-webkit-details-marker {
+  display: none;
+}
+.source-health > summary:hover {
+  background: #202020;
+}
+.health-heading {
+  font-weight: 600;
+}
+.health-state,
+.health-item,
+.health-body > p {
+  font-size: 0.9375rem;
+  color: #cacaca;
+}
+.source-health[open] .health-chevron {
+  transform: rotate(180deg);
+}
+.health-body {
+  padding: 0.15rem 1rem 1.15rem;
+}
+.health-body > p {
+  max-width: 82ch;
+  margin: 0;
+}
+.health-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block: 1px solid #404040;
+  margin: 1rem 0;
+}
+.health-item {
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  border-left: 1px solid #404040;
+}
+.health-item:first-child {
+  border: 0;
+  padding-left: 0;
+}
+.health-item:last-child {
+  padding-right: 0;
+}
+.health-item h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  color: white;
+  letter-spacing: -0.02em;
+}
+.health-count {
+  font-size: 1rem;
+  color: #e2e2e2;
+}
+.health-count strong {
+  font: 500 1.8rem/1.25 var(--display);
+  color: white;
+}
+.health-date {
+  font: 0.875rem/1.55 var(--readout);
+  color: #c7c7c7;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+.health-flag {
+  color: white;
+  font-size: 0.9375rem;
+}
+.health-actions {
+  flex-wrap: wrap;
+  gap: 0.6rem 1.6rem;
+}
+.health-actions > * {
+  font-size: 0.9375rem;
+  min-height: 2.75rem;
+  text-align: left;
+}
+.health-actions button {
+  border: 1px solid #737373;
+  border-radius: 1.55rem;
+  padding: 0.45rem 1rem;
+}
+.health-actions button:hover {
+  background: #282828;
+}
+.health-actions a,
+.health-exceptions a {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+.health-exceptions {
+  margin-bottom: 1rem;
+}
+.health-exceptions summary {
+  min-height: 2.75rem;
+  padding-block: 0.55rem;
+}
+.health-exceptions li {
+  overflow-wrap: anywhere;
+  border-top: 1px solid #383838;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.25fr;
+  gap: 0.35rem 1.5rem;
+  font-size: 0.9375rem;
+  padding-block: 0.8rem;
+}
+.health-exceptions li span {
+  color: #ccc;
+}
+@media (max-width: 1000px) {
+  .health-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .health-item:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+  .health-item:nth-child(even) {
+    padding-right: 0;
+  }
+  .health-item:nth-child(n + 3) {
+    border-top: 1px solid #404040;
+  }
+  .health-exceptions li {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .source-health > summary {
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 0.5rem;
+  }
+  .health-state {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+  .health-grid {
+    display: block;
+  }
+  .health-item:nth-child(n) {
+    padding: 0.9rem 0;
+    border-left: 0;
+    gap: 0.2rem;
+  }
+  .health-item:nth-child(n + 2) {
+    border-top: 1px solid #404040;
+  }
+  .health-date {
+    padding-top: 0.25rem;
+  }
+}

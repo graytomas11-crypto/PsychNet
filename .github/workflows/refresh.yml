@@ -75,7 +75,7 @@ jobs:
       - name: Reject invalid or incomplete updates
         if: env.OPERATION == 'refresh' && env.VERIFY_FEDERAL_BACKUP != 'true'
         run: node_modules/.bin/tsx scripts/updates/check.ts publish "$RUNNER_TEMP/live/current.json"
-      - name: Count pending state and federal checks
+      - name: Count pending legal and legislative checks
         id: checks
         if: env.OPERATION == 'refresh'
         run: node_modules/.bin/tsx scripts/updates/retry-laws.ts inspect
@@ -96,13 +96,13 @@ jobs:
           echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   # Temporary access failures differ between runners. A maximum of two
-  # additional passes can touch failed law sources. All other data is reused.
+  # additional passes can touch incomplete legal and bill checks.
   retry:
     needs: refresh
     if: needs.refresh.outputs.missing > 0
     runs-on: ubuntu-24.04
     permissions: *publish-permissions
-    timeout-minutes: 10
+    timeout-minutes: 15
     outputs: &recovery-outputs
       revision: ${{ steps.publish.outputs.revision }}
       missing: ${{ steps.checks.outputs.missing }}
@@ -111,7 +111,7 @@ jobs:
       - *node
       - *install
       - *restore
-      - name: Retry only unavailable state and federal checks
+      - name: Retry incomplete law and bill checks
         id: checks
         run: node_modules/.bin/tsx scripts/updates/retry-laws.ts
       - name: Validate recovered records
@@ -123,7 +123,7 @@ jobs:
     if: needs.retry.outputs.missing > 0
     runs-on: ubuntu-24.04
     permissions: *publish-permissions
-    timeout-minutes: 10
+    timeout-minutes: 15
     outputs: *recovery-outputs
     steps: *retry-steps
 

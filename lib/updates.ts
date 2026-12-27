@@ -159,6 +159,7 @@ const bill = z.object({
   status: z.enum(['active', 'enacted', 'closed', 'unknown']),
 })
 const bills = z.object({
+  retryAfter: time.optional(),
   checkedAt: time,
   states: z.record(
     z.string().regex(/^[A-Z]{2}$/),
@@ -168,7 +169,9 @@ const bills = z.object({
       session: z.string().optional(),
       sourceAt: time.nullish(),
       latestAction: z.string().nullish(),
-      scanned: z.number().optional(),
+      scanned: z.number().int().nonnegative().optional(),
+      candidates: z.number().int().nonnegative().max(3000).optional(),
+      pending: z.array(z.string().min(1).max(350)).min(1).max(3000).optional(),
       items: z.array(bill).max(5000),
     }),
   ),
@@ -191,6 +194,19 @@ export function parseUpdates(raw: unknown) {
   for (const code of allStates) {
     if (!item.laws.states[code]?.sources.length || !item.bills.states[code])
       throw Error('Missing state ' + code)
+  }
+  for (const code of ['DC', 'US'])
+    if (!item.bills.states[code]) throw Error('Missing legislature ' + code)
+  for (const [code, region] of Object.entries(item.bills.states)) {
+    if (
+      region.pending &&
+      (region.status === 'ok' ||
+        !region.candidates ||
+        region.pending.length > region.candidates ||
+        region.pending.some((key) => !key.startsWith(code + ':')) ||
+        new Set(region.pending).size !== region.pending.length)
+    )
+      throw Error('Inconsistent pending bills for ' + code)
   }
   for (const source of item.laws.states.GA.sources) {
     if (source.resolver !== 'GA382' || source.status !== 'ok') continue

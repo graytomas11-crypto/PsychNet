@@ -17,6 +17,7 @@ import {
   isWithdrawn,
 } from '@/lib/updates'
 import { livePages } from '@/lib/hosting'
+import { SourceHealth } from './SourceHealth'
 
 const tabs = ['research', 'laws', 'bills'] as const
 type Tab = (typeof tabs)[number]
@@ -618,7 +619,7 @@ function Bills({
 }
 
 export function Updates() {
-  const { data, origin } = useCurrent()
+  const { data, origin, observedAt } = useCurrent()
   const [tab, view] = useState<Tab>('research')
   const [slug, select] = useState('')
   const [code, region] = useState('')
@@ -692,6 +693,7 @@ export function Updates() {
         </div>
         <Freshness />
       </div>
+      {data && <SourceHealth data={data} now={observedAt} daily={origin === 'daily'} />}
       <div className="feed-tools">
         <label>
           Compound

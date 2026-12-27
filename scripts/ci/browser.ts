@@ -79,7 +79,16 @@ async function run() {
     )
     const result = verifySuite(JSON.parse(readFileSync(output, 'utf8')), site, mode, at)
     const ok = child.status === 0 && !child.error && result.ok
-    const evidence = { ok, passed: result.passed, blocks: result.blocks, revision, at, problems }
+    const failedCases = result.rows.flatMap((row, i) => (row.status === 'Pass' ? [] : [i]))
+    const evidence = {
+      ok,
+      passed: result.passed,
+      blocks: result.blocks,
+      revision,
+      at,
+      problems,
+      failedCases,
+    }
     appendFileSync(process.env.GITHUB_OUTPUT, label + '=' + JSON.stringify(evidence) + '\n')
     const header = '[' + sites[site] + '](' + sites[site] + ') · ' + mode
     const detail = [
