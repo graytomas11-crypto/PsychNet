@@ -1,11 +1,10 @@
 import { fdaProducts } from './fda-products'
 import { readSchedule } from './schedule'
-import { georgiaIndex } from './georgia-code'
+import { georgiaIndex, hb382 } from './georgia-code'
 import type { Link } from './editions'
 import type { GeorgiaEvidence } from '../../lib/updates'
 
 type Read = (url: string) => Promise<string>
-const signed = 'https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download'
 const code = 'https://uscode.house.gov/us/usc/t21/s812/'
 const register = 'https://www.federalregister.gov/api/v1/documents.json?'
 const targets = {
@@ -180,7 +179,7 @@ async function rules(raw: Read, today: string) {
 }
 
 export async function georgiaConditions(get: Read, raw: Read, screen = fdaProducts) {
-  const body = await get(signed)
+  const body = await get(hb382)
   actConditions(body, await get(georgiaIndex))
   const today = new Date().toISOString().slice(0, 10)
   const {
@@ -226,13 +225,13 @@ export async function georgiaConditions(get: Read, raw: Read, screen = fdaProduc
   const partial = keys.some((k) => Object.values(conditions[k]).some(Boolean))
   return {
     body,
-    url: signed,
+    url: hb382,
     title: 'Georgia · Act 476 (HB 382) · Conditional effective dates',
     partial,
     conditions,
     note: 'July 1, 2026 is the general effective date. Sections 2 and 3 each require FDA approval under § 505, DEA scheduling and federal listing under 21 U.S.C. § 812 for the specified product. The two conditions operate independently.',
     citations: [
-      { title: 'Georgia · § 8(a) and (b), signed act', url: signed + '#page=6' },
+      { title: 'Georgia · § 8(a) and (b), signed act', url: hb382 + '#page=6' },
       { title: 'Legislative Counsel · Act 476 effective dates', url: georgiaIndex + '#page=18' },
       { title: 'Drugs@FDA · application data', url: fda.url },
       {

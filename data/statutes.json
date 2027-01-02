@@ -106,14 +106,14 @@
   "CA": [
     {
       "title": "California Board of Pharmacy · HSC § 11054",
-      "url": "https://www.pharmacy.ca.gov/laws_regs/lawbook.pdf#page=634",
+      "url": "https://www.pharmacy.ca.gov/laws_regs/lawbook.pdf#page=643",
       "kind": "code",
       "anchor": "psiloc",
       "resolver": "CA1"
     },
     {
       "title": "California Board of Pharmacy · HSC § 11056",
-      "url": "https://www.pharmacy.ca.gov/laws_regs/lawbook.pdf#page=643",
+      "url": "https://www.pharmacy.ca.gov/laws_regs/lawbook.pdf#page=652",
       "kind": "code",
       "anchor": "ketamine",
       "resolver": "CA3"
@@ -171,7 +171,7 @@
     },
     {
       "title": "Georgia · HB 382 (2026) · § 16-13-25 amendment",
-      "url": "https://gov.georgia.gov/document/2026-signed-legislation/hb-382/download",
+      "url": "https://www.legis.ga.gov/api/legislation/document/20252026/248539",
       "kind": "code",
       "anchor": "psilocybin",
       "requires": [

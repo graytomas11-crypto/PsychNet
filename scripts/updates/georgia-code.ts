@@ -9,11 +9,17 @@ const governor = 'https://gov.georgia.gov'
 const sessions = governor + '/executive-action/legislation/signed-legislation'
 const regular = sessions + '/2026'
 const special = regular + '-special-session'
-const bills = governor + '/document/2026-signed-legislation/'
-const hb382 = bills + 'hb-382/download'
-const hb1329 = bills + 'hb-1329/download'
-const sb220 = bills + 'sb-220/download'
-const sb3ex = governor + '/document/2026-special-session-signed-legislation/sb-3ex/download'
+// The governor's index identifies signed instruments. Fetch the identical
+// as-passed PDFs from fixed General Assembly records, never from index links.
+const documentBase = 'https://www.legis.ga.gov/api/legislation/document/'
+const hb1329 = documentBase + '20252026/246942'
+export const hb382 = documentBase + '20252026/248539'
+const sb220 = documentBase + '20252026/247231'
+const sb3ex = documentBase + '2026EX/249745'
+const signed = ['hb-382', 'hb-1329', 'sb-220'].map(
+  (bill) => '/document/2026-signed-legislation/' + bill + '/download',
+)
+const specialDocument = '/document/2026-special-session-signed-legislation/sb-3ex/download'
 
 const citations = [
   { title: 'Legislative Counsel · 2026 Code index, PDF p. 64', url: georgiaIndex + '#page=64' },
@@ -70,8 +76,8 @@ async function checkSessions(raw: Read) {
     !first.includes('page=1') ||
     !second.includes('page=0') ||
     new Set(all).size < 352 ||
-    ![hb382, hb1329, sb220].every((url) => all.includes(url.slice(governor.length))) ||
-    !ex.includes(sb3ex.slice(governor.length))
+    !signed.every((path) => all.includes(path)) ||
+    !ex.includes(specialDocument)
   )
     throw Error('Incomplete Georgia signed legislation index')
   // Fingerprint of all 352 sorted relative paths on the two 2026 regular pages.
@@ -119,10 +125,10 @@ export async function georgiaCode(get: Read, raw: Read) {
   const third = await get(sb220)
   const specialAct = await get(sb3ex)
   if (
-    !first.includes('House Bill 1329') ||
-    !second.includes('House Bill 382') ||
-    !third.includes('Senate Bill 220') ||
-    !specialAct.includes('Senate Bill 3EX') ||
+    !first.startsWith('26 LC 65 0071/AP House Bill 1329 (AS PASSED HOUSE AND SENATE)') ||
+    !second.startsWith('26 LC 46 1487S/AP House Bill 382 (AS PASSED HOUSE AND SENATE)') ||
+    !third.startsWith('26 SB 220/AP Senate Bill 220 ') ||
+    !specialAct.startsWith('26 LC 47 4417S Senate Bill 3EX ') ||
     !specialAct.includes('Chapter 2 of Title 21') ||
     !specialAct.includes('SECTION 6.')
   )

@@ -3,12 +3,13 @@ import { govInfoUrl } from './govinfo'
 import { resolveEdition, type Link, type Edition } from './editions'
 import { illinoisPage, readSection, type Section, type Reading } from './sections'
 import type { Verification } from '../../lib/updates'
-import { execFile, execFileSync } from 'node:child_process'
+import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { promisify } from 'node:util'
+import { californiaBaseline } from './california'
+import { lawRequest, maxText } from './law-request'
 import laws from '../../data/statutes.json'
 import states from '../../data/states.json'
 
@@ -40,6 +41,7 @@ type Page = Pick<Source, 'title' | 'url'> & {
   retryable?: boolean
   resolver?: string
   edition?: string
+  copyAsOf?: string
   guide?: Page
   related?: Link
 }
@@ -47,8 +49,6 @@ type State = { checkedAt: string | null; status: Status; sources: Page[]; note?:
 export type Feed = { checkedAt: string; states: Record<string, State> }
 const registry: Record<string, Source[]> = laws
 const file = 'public/updates/laws.json'
-const run = promisify(execFile)
-const maxBuffer = 20_000_000
 const notes: Record<string, string> = {
   edition: 'Dated edition. Later amendments may be published separately.',
   enactment: 'Enacted text. Check the consolidated code for later changes.',
@@ -92,12 +92,12 @@ export function lawText(data: Buffer) {
       encoding: 'utf8',
       input: data,
       timeout: 30000,
-      maxBuffer,
+      maxBuffer: maxText,
       stdio: 'pipe',
     })
   } else {
     // Several state sites publish HTML in UTF-16LE.
-    const utf16 = data[1] === 0 || data.readUInt16LE(0) === 0xfeff
+    const utf16 = data.length >= 2 && (data[1] === 0 || data.readUInt16LE(0) === 0xfeff)
     text = data
       .toString(utf16 ? 'utf16le' : 'utf8')
       .replace(/<(style|script|head|noscript|nav|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, ' ')
@@ -123,30 +123,7 @@ async function fetchBytes(url: string) {
       /* Retry against the system's normal HTTPS chain below. */
     }
   }
-  const { stdout } = await run(
-    'curl',
-    [
-      '-q',
-      '-fsSL',
-      '--compressed',
-      '--proto',
-      '=https',
-      '--proto-redir',
-      '=https',
-      '--max-filesize',
-      String(maxBuffer),
-      '--max-time',
-      '50',
-      '--connect-timeout',
-      '15',
-      '--max-redirs',
-      '5',
-      '-A',
-      'PsychNet/2.0 (+https://github.com/graytomas11-crypto/PsychNet)',
-      url,
-    ],
-    { encoding: 'buffer', maxBuffer, timeout: 55000 },
-  )
+  const stdout = await lawRequest(url)
   // Older legislature HTML sometimes uses single-byte punctuation.
   if (
     ['www.akleg.gov', 'olls.info', 'billstatus.ls.state.ms.us'].includes(new URL(url).hostname) &&
@@ -171,6 +148,7 @@ function reuse(read: (url: string) => Promise<string>) {
         's3.amazonaws.com',
         'drxya2s1hkmtl.cloudfront.net',
         'billstatus.lbo.ms.gov',
+        'billstatus.ls.state.ms.us',
       ].includes(new URL(url).hostname)
     )
       return read(url)
@@ -283,7 +261,7 @@ export async function checkSource(
   const { kind, anchor, resolver } = source
   try {
     const read: Edition = resolver
-      ? await resolveEdition(resolver, source, get, raw, lawText)
+      ? await resolveEdition(resolver, source, get, raw, lawText, previous)
       : { title: source.title, url: source.url, body: await get(source.url) }
     const text = read.body
     if (previous?.edition && (!read.edition || read.edition < previous.edition))
@@ -316,27 +294,32 @@ export async function checkSource(
       } else if (lastMonthly && evidence.reportDate < lastMonthly)
         throw Error('Older FDA monthly report')
     }
-    const digest = documentDigest(text)
+    const digest = read.digest ?? documentDigest(text)
     const checkedAt = new Date().toISOString()
     // Older Virginia readings included a variable page footer. For the
     // one-time transition, preserve the last change date unless the actual
     // matched terms changed. Subsequent checks compare the entire section,
     // including legislative history, across both government formats.
     const migrating = (resolver === 'VA1' || resolver === 'VA3') && !previous?.resolver
+    const baseline = read.digest?.startsWith('ca-v1:')
+      ? californiaBaseline(previous?.digest)
+      : previous?.digest
     const changed = migrating
       ? JSON.stringify(previous?.terms) !== JSON.stringify(terms)
-      : previous?.digest !== digest
-    const changedAt = previous?.digest?.startsWith('v1:')
-      ? changed
-        ? checkedAt
-        : previous.changedAt
-      : undefined
+      : baseline !== digest
+    const changedAt =
+      previous?.digest && /^(ca-)?v1:/.test(previous.digest)
+        ? changed
+          ? checkedAt
+          : previous.changedAt
+        : undefined
     const note = read.note ?? source.note ?? notes[kind]
     return {
       title: read.title,
       url: read.url,
       resolver,
       edition: read.edition,
+      copyAsOf: read.copyAsOf,
       related: read.related ?? source.related,
       citations: read.citations,
       conditions: read.conditions,

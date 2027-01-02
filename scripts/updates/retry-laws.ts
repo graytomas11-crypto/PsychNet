@@ -69,13 +69,25 @@ export async function recover(feed: Feed, read = checkEdition) {
           [old],
         )
         if (old.guide && !needsRead(old.guide)) next.guide = old.guide
-        if (needsRead(next) || !next.checkedAt || (old.checkedAt && old.checkedAt >= next.checkedAt)) {
+        // A dated partial reading improves a missing or stale one, but
+        // must remain in the retry queue. Keep an existing partial reading
+        // if another attempt still cannot complete it.
+        const improved =
+          (old.status === 'stale' || old.status === 'unavailable') &&
+          next.status === 'partial' &&
+          next.retryable &&
+          registered(source, next)
+        if (
+          (needsRead(next) && !improved) ||
+          !next.checkedAt ||
+          (old.checkedAt && old.checkedAt >= next.checkedAt)
+        ) {
           console.warn('Still unavailable', code, source.title)
           continue
         }
         state.sources[index] = next
         recovered++
-        console.log('Recovered', code, source.title)
+        console.log(improved ? 'Partial reading, still pending' : 'Recovered', code, source.title)
       }
       feed.states[code] = summarize(state.sources)
     }
@@ -153,7 +165,7 @@ async function main() {
   console.log(
     'Missing state documents:',
     count,
-    'Recovered:',
+    'Improved:',
     recoveredLaws,
     'Federal:',
     initial ? (federalRecovered ? 'recovered' : 'pending') : 'current',

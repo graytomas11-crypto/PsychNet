@@ -11,6 +11,10 @@ const billNumbers = {
   sr: '624',
 }
 
+const archive = 'https://www.legis.ga.gov/api/legislation/document/'
+const records = ['20252026/246942', '20252026/248539', '20252026/247231', '2026EX/249745'].map(
+  (id) => archive + id,
+)
 function fixtures() {
   const directory = 'https://gov.georgia.gov/executive-action/legislation/signed-legislation'
   const regular = directory + '/2026'
@@ -36,20 +40,22 @@ function fixtures() {
       ['HB 1329', 'HB 382', 'SB 220']
         .map((bill) => 'Code Section 16-13-25; amended ........' + bill)
         .join(' '),
-    [signed('hb-1329')]:
-      'House Bill 1329 SECTION 1. 16-13-25 subparagraph (E) of paragraph (16) alkyl, halide, cyano SECTION 2. unrelated text',
-    [signed('hb-382')]:
-      'House Bill 382 SECTION 2. 16-13-25 lysergide tartrate SECTION 3. crystalline polymorph psilocybin SECTION 4. unrelated text SECTION 8. Section 2 Section 3 effective only if Food and Drug Administration Drug Enforcement Administration 21 U.S.C. Section 812 SECTION 9.',
-    [signed('sb-220')]:
-      'Senate Bill 220 SECTION 3-9. 16-13-25 subparagraph (P) of paragraph (3) medical cannabis SECTION 3-10.',
-    [sb3ex]: 'Senate Bill 3EX Chapter 2 of Title 21 unrelated text SECTION 6.',
+    [records[0]]:
+      '26 LC 65 0071/AP House Bill 1329 (AS PASSED HOUSE AND SENATE) SECTION 1. 16-13-25 subparagraph (E) of paragraph (16) alkyl, halide, cyano SECTION 2. unrelated text',
+    [records[1]]:
+      '26 LC 46 1487S/AP House Bill 382 (AS PASSED HOUSE AND SENATE) SECTION 2. 16-13-25 lysergide tartrate SECTION 3. crystalline polymorph psilocybin SECTION 4. unrelated text SECTION 8. Section 2 Section 3 effective only if Food and Drug Administration Drug Enforcement Administration 21 U.S.C. Section 812 SECTION 9.',
+    [records[2]]:
+      '26 SB 220/AP Senate Bill 220 SECTION 3-9. 16-13-25 subparagraph (P) of paragraph (3) medical cannabis SECTION 3-10.',
+    [records[3]]: '26 LC 47 4417S Senate Bill 3EX Chapter 2 of Title 21 unrelated text SECTION 6.',
   }
   const supplement =
     'OFFICIAL CODE OF GEORGIA ANNOTATED 2025 Supplement 16-13-25. Schedule I. The controlled substances (I) Lysergic acid diethylamide (N) Psilocybin (P) Tetrahydrocannabinol (16) The N-substituted benzimidazole ' +
     'test '.repeat(3700) +
     '(22) Flubromazolam. History. unrelated text'
-  const get = async (url: string) =>
-    url.endsWith('t16-ch12-17-%28v14b%29-pdf.pdf') ? supplement : documents[url]
+  const get = async (url: string) => {
+    assert.equal(new URL(url).origin, 'https://www.legis.ga.gov')
+    return url.endsWith('t16-ch12-17-%28v14b%29-pdf.pdf') ? supplement : documents[url]
+  }
   const run = () => georgiaCode(get, async (url) => pages[url])
   return { run, pages, documents, directory, regular, special, signed, anchor }
 }
@@ -67,6 +73,8 @@ test('Georgia isolates the Schedule I baseline, indexed clauses and conditional 
   ])
     assert.ok(r.body.includes(part))
   assert.ok(r.citations.some((c) => c.url.startsWith(georgiaIndex)))
+  for (const record of records) assert.ok(r.citations.some((c) => c.url.split('#')[0] === record))
+  assert.ok(r.citations.every((c) => !c.url.endsWith('/download')))
   assert.match(r.note, /2025.*2026.*HB 382/)
 })
 
@@ -91,15 +99,26 @@ test('Georgia surfaces additional sessions, signed documents or amendments witho
 })
 
 test('Georgia fails closed on an empty second page, a missing index entry or missing conditional text', async () => {
-  const { run, regular, pages, signed, documents } = fixtures()
+  const { run, regular, pages, documents } = fixtures()
   pages[regular + '?page=1'] = 'Server unavailable'
   await assert.rejects(run(), /index|list/)
   for (const [key, marker] of [
     [georgiaIndex, 'amended ........SB 220'],
-    [signed('hb-382'), 'effective only if'],
+    [records[1], 'effective only if'],
   ]) {
     const next = fixtures()
     next.documents[key] = documents[key].replace(marker, '')
     await assert.rejects(next.run(), /Georgia/)
   }
+})
+
+test('Georgia rejects substituted Assembly drafts and same-size changes to the governor list', async () => {
+  for (const url of records) {
+    const { documents, run } = fixtures()
+    documents[url] = documents[url].replace(/^26 /, '25 ')
+    await assert.rejects(run(), /Incorrect Georgia act/)
+  }
+  const { pages, regular, run } = fixtures()
+  pages[regular] = pages[regular].replace('/hb-115/download', '/hb-116/download')
+  assert.equal((await run()).partial, true)
 })

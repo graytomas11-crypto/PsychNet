@@ -4,13 +4,15 @@ import { newMexico } from './new-mexico'
 import { georgiaCode } from './georgia-code'
 import { georgiaConditions } from './georgia-conditions'
 import type { GeorgiaEvidence } from '../../lib/updates'
-import { california } from './california'
+import { california, type PriorCalifornia } from './california'
 import { mississippi } from './mississippi'
 import { rule } from './rules'
 
 export type Link = { url: string; title: string }
 export type Edition = Link & {
   body: string
+  digest?: string
+  copyAsOf?: string
   edition?: string
   related?: Link
   note?: string
@@ -37,6 +39,7 @@ export async function resolveEdition(
   get: Read,
   raw: Read,
   clean: Clean,
+  previous?: PriorCalifornia,
 ): Promise<Edition> {
   if (id === 'KS1' || id === 'KS3') return kansas(id, source, get)
   if (id === 'TX481') return texas(source, get)
@@ -44,7 +47,7 @@ export async function resolveEdition(
   if (id === 'NM219') return newMexico(get, raw)
   if (id === 'GACODE') return georgiaCode(get, raw)
   if (id === 'GA382') return georgiaConditions(get, raw)
-  if (id === 'CA1' || id === 'CA3') return california(id === 'CA1' ? '11054' : '11056', get)
+  if (id === 'CA1' || id === 'CA3') return california(id === 'CA1' ? '11054' : '11056', get, previous)
   if (['IN1', 'IN3', 'TN1', 'TN3'].includes(id)) return rule(id, get, raw, clean)
   if (['MS1', 'MS3', 'MSP'].includes(id)) return mississippi(id, get, raw, clean)
   if (id === 'CO') {

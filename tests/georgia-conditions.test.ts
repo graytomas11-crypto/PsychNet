@@ -38,7 +38,7 @@ const usc =
   date +
   '), except for Public Law 119-155. §812. Schedules of controlled substances Schedule I (a) (9) Lysergic acid diethylamide. (15) Psilocybin. Schedule II (a)'
 const read = async (url: string) =>
-  url.includes('uscode.') ? usc : url.includes('legis.ga') ? summary : text
+  url.includes('uscode.') ? usc : url.includes('general-statutes/') ? summary : text
 const catalog = async () => ({
   asOf: day,
   latestSubmission: day,
@@ -123,6 +123,8 @@ test('Both section 8 clauses and the exception to July 1 must survive extraction
 test('A parent schedule does not activate either Georgia exception', async () => {
   const record = await georgiaConditions(read, raw, catalog)
   assert.equal(record.partial, false)
+  assert.equal(record.url, 'https://www.legis.ga.gov/api/legislation/document/20252026/248539')
+  assert.equal(record.citations[0].url, record.url + '#page=6')
   assert.equal(record.conditions.exception, 'Public Law 119-155')
   assert.equal(record.conditions.deaRules, 37)
   assert.equal(record.citations.length, 8)

@@ -1,3 +1,6 @@
+import { archiveIndex, archiveStatus } from './mississippi-archive'
+import type { Link } from './editions'
+
 // Session laws are separately published from the Code. Match each text to the
 // legislature's disposition and look for competing measures in the section index.
 const sessions = 'https://billstatus.lbo.ms.gov/sessions'
@@ -5,6 +8,7 @@ const documents = 'https://billstatus.ls.state.ms.us/documents'
 const measures = {
   MS1: {
     year: 2026,
+    approval: '03/13 Approved by Governor',
     chamber: 'SB',
     number: 2117,
     chapter: 325,
@@ -15,6 +19,7 @@ const measures = {
   },
   MS3: {
     year: 2023,
+    approval: '03/23 Approved by Governor',
     chamber: 'HB',
     number: 4,
     chapter: 431,
@@ -25,6 +30,7 @@ const measures = {
   },
   MSP: {
     year: 2026,
+    approval: '03/13 Approved by Governor',
     chamber: 'SB',
     number: 2056,
     chapter: 322,
@@ -35,9 +41,9 @@ const measures = {
   },
 } as const
 
-type Measure = (typeof measures)[keyof typeof measures]
-type Reader = (url: string) => Promise<string>
-type Cleaner = (html: Buffer) => string
+export type Measure = (typeof measures)[keyof typeof measures]
+export type Reader = (url: string) => Promise<string>
+export type Cleaner = (html: Buffer) => string
 
 // Reject additional pages, unknown statuses and missing rows. Only the expected
 // act may be marked Law. A pending measure also merits a review notice.
@@ -87,7 +93,7 @@ export async function mississippi(id: string, get: Reader, raw: Reader, clean: C
   const m = measures[id as keyof typeof measures]
   const bill = `${m.chamber} ${m.number}`
   const date = `July 1, ${m.year}`
-  const statusURL = `${sessions}/${m.year}/measures/${m.chamber}/${m.number}`
+  let statusURL = `${sessions}/${m.year}/measures/${m.chamber}/${m.number}`
   const body = await get(m.url)
   const chamber = m.chamber === 'HB' ? 'House' : 'Senate'
   if (
@@ -97,33 +103,58 @@ export async function mississippi(id: string, get: Reader, raw: Reader, clean: C
     !body.toLowerCase().includes(m.anchor)
   )
     throw Error('Unexpected Mississippi session law')
-  const status = await get(statusURL).catch(() => '')
+  // A substantive conflict on the primary record always requires review.
+  // Use the Legislature's XML only when the primary cannot be read.
+  const status = await get(statusURL).catch(() => undefined)
+  let disposition = false
+  if (status === undefined) {
+    const alternate = await archiveStatus(m, raw).catch(() => undefined)
+    if (alternate) {
+      statusURL = alternate.url
+      disposition = alternate.approved
+    }
+  } else {
+    disposition =
+      status.includes(`${m.year} Regular Session`) &&
+      status.includes(` ${bill} Law `) &&
+      status.includes('Approved by the Governor Current') &&
+      status.includes(`Code Sections ${m.section} A`) &&
+      status.includes('Disposition Law') &&
+      status.includes(`Effective Date ${date} Chapter ${m.chapter} `)
+  }
   const approved =
-    status.includes(`${m.year} Regular Session`) &&
-    status.includes(` ${bill} Law `) &&
-    status.includes('Approved by the Governor Current') &&
-    status.includes(`Code Sections ${m.section} A`) &&
-    status.includes('Disposition Law') &&
-    status.includes(`Effective Date ${date} Chapter ${m.chapter} `) &&
-    body.includes(`from and after ${date}.`) &&
-    Date.now() >= Date.UTC(m.year, 6, 1, 5)
+    disposition && body.includes(`from and after ${date}.`) && Date.now() >= Date.UTC(m.year, 6, 1, 5)
   const current = new Date().getUTCFullYear()
-  const range = m.year === current ? String(current) : `${m.year}–${current}`
+  const citations: Link[] = []
+  let through = current
   let indexed = true
   for (let year = m.year; year <= current; year++) {
-    const html = await raw(`${sessions}/${year}/measures?codeSection=${m.section}`).catch(() => '')
-    if (!checkIndex(m, year, html, clean)) {
+    const html = await raw(`${sessions}/${year}/measures?codeSection=${m.section}`).catch(
+      () => undefined,
+    )
+    const checked =
+      html === undefined
+        ? await archiveIndex(m, year, raw, clean, citations).catch(() => false)
+        : checkIndex(m, year, html, clean)
+    if (checked === 'not-open') through = year - 1
+    else if (!checked) {
       indexed = false
       break
     }
   }
+  const range =
+    m.year === through ? `the ${through} regular session` : `${m.year}–${through} regular sessions`
+  const partial = !approved || !indexed
   const note = [
     approved
       ? `${bill} took effect ${date}.`
       : `Verify ${bill} approval and effective date before relying on this text.`,
     indexed
-      ? `Checked the § ${m.section} index for ${range} regular sessions only.`
-      : `Review § ${m.section}. The ${range} regular-session index was incomplete or showed another measure requiring review.`,
+      ? `Checked the § ${m.section} index for ${range} only.`
+      : `Review § ${m.section}. Checks for ${range} were incomplete or found another measure requiring review.`,
+    ...(through < current
+      ? [`The ${current} regular session is not yet listed. Prefilings may be missing.`]
+      : []),
     'Special sessions and unindexed changes may be missing.',
     ...(id === 'MSP'
       ? [
@@ -136,7 +167,9 @@ export async function mississippi(id: string, get: Reader, raw: Reader, clean: C
     url: m.url,
     title: m.title,
     note,
-    partial: !approved || !indexed,
+    partial,
+    retryable: partial || undefined,
+    citations: citations.length ? citations.slice(0, 16) : undefined,
     related: { title: `${bill} · Legislative record`, url: statusURL },
     edition: `${m.year} ch. ${m.chapter}`,
   }
