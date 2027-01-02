@@ -281,3 +281,29 @@ test('Unknown, injected, repeated and missing alert locations cannot produce a t
     assert.doesNotMatch(result.summary, /@untrusted|example\.org/)
   }
 })
+
+test('A failed site document logs a bounded HTTP status and the fixed host without hiding the failure', () => {
+  for (const site of ['chat', 'pages'] as const) {
+    for (const value of [
+      '403',
+      '503',
+      '200',
+      '999',
+      '429\n::warning::private',
+      '500 https://example.test/path',
+    ]) {
+      const report = sample()
+      const first = report.suites[0].specs[0].tests[0]
+      first.annotations.push({ type: 'site document status', description: value })
+      first.results[0].errors.push({ message: 'Request included private details' })
+      const result = verifySuite(report, site, 'live', at)
+      assert.equal(result.ok, false)
+      assert.doesNotMatch(result.rows[0].status, /example|private|warning/)
+      if (value === '403' || value === '503') {
+        const host =
+          site === 'chat' ? 'psychnet.graysontomas.chatgpt.site' : 'graytomas11-crypto.github.io'
+        assert.equal(result.rows[0].status, `HTTP ${value} on ${host} at browser.spec.ts line 1`)
+      } else assert.equal(result.rows[0].status, 'Failed at browser.spec.ts line 1')
+    }
+  }
+})

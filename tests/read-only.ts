@@ -28,6 +28,21 @@ export const test = base.extend({
     }
     if (pages) {
       if (!baseURL) throw Error('A Pages test requires an explicit base URL')
+      // Keep the first failed document status for the public log. No response
+      // contents, paths, query strings or extra requests are needed.
+      const site = new URL(baseURL).origin
+      page.on('response', (response) => {
+        const request = response.request()
+        if (
+          response.status() >= 400 &&
+          request.method() === 'GET' &&
+          request.resourceType() === 'document' &&
+          new URL(response.url()).origin === site &&
+          !info.annotations.some((a) => a.type === 'site document status')
+        ) {
+          info.annotations.push({ type: 'site document status', description: String(response.status()) })
+        }
+      })
       await context.route(/^https?:/, async (route) => {
         const request = route.request()
         let result: ReturnType<typeof classify> = 'deny'

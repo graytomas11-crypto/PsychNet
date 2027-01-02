@@ -39,8 +39,14 @@ export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: stri
       attempt.error ||
       attempt.errors.length
     ) {
-      // Include source coordinates only. Error text can contain URLs, tokens
-      // or page content and must never go into a public log or issue.
+      // Reconstruct the hostname from the fixed site map. Never publish
+      // error text, response URLs or arbitrary browser annotations.
+      const statuses = entry.annotations.filter((a) => a.type === 'site document status')
+      const code = statuses[0]?.description
+      const documentError =
+        statuses.length === 1 && typeof code === 'string' && /^[45][0-9]{2}$/.test(code)
+          ? 'HTTP ' + code + ' on ' + new URL(sites[site]).hostname
+          : undefined
       const loc = attempt.errorLocation ?? attempt.errors[0]?.location
       const line = loc?.file?.endsWith('/' + file) ? loc.line : match[0].line
       const text = attempt.errors[0]?.message ?? ''
@@ -51,7 +57,7 @@ export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: stri
         [/host security request|Unexpected page errors or network requests/, 'Browser guard'],
         [/timeout|timed out/i, 'Timeout'],
       ] as const
-      const reason = category.find(([rule]) => rule.test(text))?.[1] ?? 'Failed'
+      const reason = documentError ?? category.find(([rule]) => rule.test(text))?.[1] ?? 'Failed'
       return fail(reason + ' at ' + file + ' line ' + Number(line))
     }
     if (site === 'chat') {
