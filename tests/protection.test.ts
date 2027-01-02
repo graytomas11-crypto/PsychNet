@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { Frame, Request } from '@playwright/test'
 import { dailyURL } from '../lib/updates'
-import { HostEvidence, project, site } from './host-protection'
+import { blockedByTest, HostEvidence, project, site } from './host-protection'
 import { classify } from './read-policy'
 
 // Synthetic request metadata only. No requests are sent by these tests.
@@ -140,6 +140,15 @@ test('The same destination without verified script, frame and initiator evidence
     e.failed('write', blocked)
     assert.equal(e.count(destination), 0)
   }
+})
+test('Navigation cancellation cannot substitute for a browser-confirmed block', () => {
+  const e = observed()
+  const cancelled = 'net::ERR_ABORTED'
+  assert.equal(blockedByTest(cancelled), false)
+  e.requested(post)
+  e.failed('write', cancelled)
+  e.failed('write', blocked)
+  assert.equal(e.count(destination), 0)
 })
 test('Neither a network timeout nor a received response is a confirmed test block', () => {
   const e = observed()

@@ -318,6 +318,10 @@ test('A homepage retry never excuses a later failure, a missing host guard or a 
   entry.results[0].errors.push({ message: 'Unexpected page errors or network requests' })
   assert.match(verify().rows[0].status, /Browser guard at/)
   assert.equal(verify().ok, false)
+  entry.results[0].errors[0].message =
+    'Every host security request must be script-attributed and blocked by the test'
+  assert.match(verify().rows[0].status, /Unconfirmed host block at/)
+  assert.equal(verify().ok, false)
   entry.annotations.push({ type: 'site document status', description: '403' })
   assert.match(verify().rows[0].status, /HTTP 403 on psychnet/)
   entry.results[0].errors.pop()

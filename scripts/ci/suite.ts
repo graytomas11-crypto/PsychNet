@@ -59,7 +59,8 @@ export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: stri
         [/net::ERR_/, 'Network error'],
         [/exact published file|EXPECT_UPDATE/, 'Feed mismatch'],
         [/Model files still missing/, 'Incomplete model download'],
-        [/host security request|Unexpected page errors or network requests/, 'Browser guard'],
+        [/host security request/, 'Unconfirmed host block'],
+        [/Unexpected page errors or network requests/, 'Browser guard'],
         [/timeout|timed out/i, 'Timeout'],
       ] as const
       const reason = documentError ?? category.find(([rule]) => rule.test(text))?.[1] ?? 'Failed'

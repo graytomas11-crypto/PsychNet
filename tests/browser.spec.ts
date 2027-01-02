@@ -23,6 +23,9 @@ async function visit(page: Page, path: string, reload = false) {
       ? await page.reload()
       : await page.goto(route)
   expect(response?.status(), 'Loading ' + route).toBe(200)
+  // A quick navigation can cancel a host check before Chrome reports the
+  // block. Let this document settle. The fixture still verifies every write.
+  if (live && home === sites.chat) await page.waitForLoadState('networkidle')
   // The static shell can render before the offline question handlers are attached.
   if (pages && !live && path === '/') await page.waitForLoadState('networkidle')
 }
