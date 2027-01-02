@@ -1,4 +1,5 @@
 import { test } from './read-only'
+import { openHomepage, sites } from '../scripts/ci/homepage'
 import { isDirectory } from './read-policy'
 import { readFile } from 'node:fs/promises'
 import { expect, type Page, type Request } from '@playwright/test'
@@ -11,10 +12,16 @@ test.beforeEach(async ({ page }) => {
   if (live) await page.addInitScript(() => localStorage.setItem('psychnet.hosted.v1', 'off'))
 })
 
-async function visit(page: Page, path: string) {
+async function visit(page: Page, path: string, reload = false) {
   // Relative paths preserve the GitHub project prefix in Playwright's baseURL.
   const route = pages ? '.' + path.replace(/\/?$/, '/') : path
-  const response = await page.goto(route)
+  const home = test.info().project.use.baseURL
+  const recover = live && path === '/' && home && Object.values(sites).includes(home)
+  const response = recover
+    ? await openHomepage(page, home, reload)
+    : reload
+      ? await page.reload()
+      : await page.goto(route)
   expect(response?.status(), 'Loading ' + route).toBe(200)
   // The static shell can render before the offline question handlers are attached.
   if (pages && !live && path === '/') await page.waitForLoadState('networkidle')
@@ -94,7 +101,7 @@ test('compound class, layout, bookmarks across reload, dossier and PDF', async (
   await page.getByLabel('List view').click()
   await expect(page.locator('.cards')).toHaveClass(/rows/)
   await page.getByRole('button', { name: /Save.* LSD/ }).click()
-  await page.reload()
+  await visit(page, '/', true)
   await page.getByRole('link', { name: /Saved/ }).click()
   await expect(page.locator('.compound')).toHaveCount(1)
   await page.locator('.compound-link').click()

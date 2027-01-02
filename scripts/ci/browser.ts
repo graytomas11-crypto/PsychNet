@@ -94,10 +94,20 @@ async function run() {
     }
     appendFileSync(process.env.GITHUB_OUTPUT, label + '=' + JSON.stringify(evidence) + '\n')
     const header = '[' + sites[site] + '](' + sites[site] + ') · ' + mode
+    const delays = result.homepageRetries
+    const navigation =
+      'Homepage GET retries on ' +
+      new URL(sites[site]).hostname +
+      ' · ' +
+      delays.length +
+      (delays.length ? ' (HTTP ' + delays.join(', ') + ')' : '')
+    console.log(navigation)
     const detail = [
       '### ' + header,
       '',
       result.passed + '/19 checks passed · ' + at + ' · ' + result.blocks + ' confirmed host blocks',
+      '',
+      navigation,
       '',
       '| Check | Outcome |',
       '|---|---|',

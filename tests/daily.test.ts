@@ -307,3 +307,30 @@ test('A failed site document logs a bounded HTTP status and the fixed host witho
     }
   }
 })
+
+test('A homepage retry never excuses a later failure, a missing host guard or a repeated test', () => {
+  const report = sample()
+  const entry = report.suites[0].specs[0].tests[0]
+  entry.annotations.push({ type: 'homepage retry', description: '503' })
+  const verify = () => verifySuite(report, 'chat', 'live', at)
+  assert.equal(verify().ok, true)
+  assert.deepEqual(verify().homepageRetries, [503])
+  entry.results[0].errors.push({ message: 'Unexpected page errors or network requests' })
+  assert.match(verify().rows[0].status, /Browser guard at/)
+  assert.equal(verify().ok, false)
+  entry.annotations.push({ type: 'site document status', description: '403' })
+  assert.match(verify().rows[0].status, /HTTP 403 on psychnet/)
+  entry.results[0].errors.pop()
+  entry.annotations.pop()
+  entry.results.push(entry.results[0])
+  assert.equal(verify().ok, false)
+  entry.results.pop()
+  entry.annotations.shift()
+  assert.equal(verify().ok, false)
+  assert.equal(verify().rows[0].status, 'Missing protection evidence')
+  for (const description of ['403', '503\nhidden', '503 arbitrary', 'https://private.invalid/']) {
+    entry.annotations = [{ type: 'homepage retry', description }]
+    assert.equal(verify().rows[0].status, 'Invalid homepage retry evidence')
+    assert.deepEqual(verify().homepageRetries, [])
+  }
+})

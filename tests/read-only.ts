@@ -1,5 +1,6 @@
-import { test as base, expect, type Request } from '@playwright/test'
+import { test as base, expect, type Request, type Response } from '@playwright/test'
 import { HostEvidence, blockedByTest, project } from './host-protection'
+import { documentStatus } from '../scripts/ci/homepage'
 import { classify } from './read-policy'
 
 const pages = Boolean(process.env.PAGES_URL?.trim())
@@ -11,6 +12,7 @@ export const test = base.extend({
   serviceWorkers: 'block',
   page: async ({ page, baseURL, context }, runTest, info) => {
     const errors = new Set<string>()
+    const failedDocuments: Response[] = []
     page.on('pageerror', (error) => errors.add(new URL(page.url()).pathname + ' — ' + error.message))
     const protectedSite = live && baseURL === project
     const evidence = new HostEvidence()
@@ -28,8 +30,7 @@ export const test = base.extend({
     }
     if (pages) {
       if (!baseURL) throw Error('A Pages test requires an explicit base URL')
-      // Keep the first failed document status for the public log. No response
-      // contents, paths, query strings or extra requests are needed.
+      // Collect statuses across all navigations, including a later successful retry.
       const site = new URL(baseURL).origin
       page.on('response', (response) => {
         const request = response.request()
@@ -37,10 +38,9 @@ export const test = base.extend({
           response.status() >= 400 &&
           request.method() === 'GET' &&
           request.resourceType() === 'document' &&
-          new URL(response.url()).origin === site &&
-          !info.annotations.some((a) => a.type === 'site document status')
+          new URL(response.url()).origin === site
         ) {
-          info.annotations.push({ type: 'site document status', description: String(response.status()) })
+          failedDocuments.push(response)
         }
       })
       await context.route(/^https?:/, async (route) => {
@@ -62,6 +62,7 @@ export const test = base.extend({
       })
     }
     await runTest(page)
+    for (const response of failedDocuments) info.annotations.push(documentStatus(response))
     if (protectedSite) {
       await expect
         .poll(

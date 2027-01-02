@@ -4,10 +4,8 @@ import { cases } from './cases.mjs'
 export { cases }
 import { sourceIssues, sourceRows } from '../../lib/source-health'
 
-export const sites = {
-  pages: 'https://graytomas11-crypto.github.io/PsychNet/',
-  chat: 'https://psychnet.graysontomas.chatgpt.site/PsychNet/',
-}
+import { sites, transientStatus } from './homepage'
+export { sites }
 export type Site = keyof typeof sites
 export type Mode = 'snapshot' | 'live'
 
@@ -16,6 +14,7 @@ export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: stri
   const { stats, config } = report
   const expected = [new URL(sites[site]).origin, mode, at].join(' ')
   let blocks = 0
+  const homepageRetries: number[] = []
   const rows = cases.map(({ file, title }) => {
     const match = specs.filter((s) => s.file === file && s.title === title)
     const entry = match[0]?.tests[0]
@@ -32,6 +31,12 @@ export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: stri
       attempt.retry !== 0
     )
       return fail('Skipped or repeated')
+    for (const a of entry.annotations.filter((a) => a.type === 'homepage retry')) {
+      const value = a.description
+      if (typeof value !== 'string' || !/^[45][0-9]{2}$/.test(value) || !transientStatus(Number(value)))
+        return fail('Invalid homepage retry evidence')
+      homepageRetries.push(Number(value))
+    }
     if (
       !match[0].ok ||
       entry.status !== 'expected' ||
@@ -90,7 +95,7 @@ export function verifySuite(report: JSONReport, site: Site, mode: Mode, at: stri
     config.projects.length === 1 &&
     config.projects[0].retries === 0 &&
     config.projects[0].repeatEach === 1
-  return { rows, passed, blocks, ok }
+  return { rows, passed, blocks, homepageRetries, ok }
 }
 
 // Share the panel's review rules. Transmit only fixed jurisdiction labels,
